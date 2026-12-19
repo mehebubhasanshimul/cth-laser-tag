@@ -2,12 +2,13 @@
 
 Original AR-style laser tag game by **MEHEBUB HASAN SHIMUL · CYBER TEAM HELP**.
 Inspired by the laser-tag genre only — no copied code, assets, name or artwork.
-Version **1.2.0** — same game in the browser and in the Android app.
+Version **1.3.0** — same game in the browser and in the Android app.
 
 ## Features
 - Camera background (getUserMedia, rear camera preferred) with animated aurora fallback if denied
 - Gyro aiming (deviceorientation) + drag aiming + tap-target shooting, green lock-on crosshair
-- Moving targets/enemies, boss every 3rd level, enemy return fire, hit particles
+- Virtual enemy silhouettes spawn in the camera view (no real-person detection/targeting), boss every 3rd level, enemy return fire, hit particles
+- Visible gun overlay with muzzle flash + recoil; pistol/rifle/sniper switching (different damage, fire rate, magazine), ammo counter, manual + auto reload
 - Score, combo x8, health, 60s timer, levels (+15s/+25 HP on level up), best score saved
 - WebAudio laser/hit/hurt sounds, vibration, pause (auto-pause when tab hidden), Bangla UI
 - Beautiful glass HUD, animated home card, feature chips, how-to steps, PWA manifest + icon
@@ -22,7 +23,7 @@ Version **1.2.0** — same game in the browser and in the Android app.
 - `android/` is a WebView wrapper (package `com.cyberteamhelp.lasertag`) bundling the exact same
   `index.html`/`icon.svg`/`manifest.json` from the web version — keep them in sync when editing.
 - Build with GitHub Actions: paste `docs/github-actions-build.yml` into `.github/workflows/build.yml`,
-  then the APK is released as `app-debug.apk` (tag `v1.2.0`).
+  then the APK is released as `app-debug.apk` (tag `v1.3.0`).
 - Fullscreen immersive, portrait, keep-screen-on, camera permission requested in-app.
 - Tested target: Redmi Note 12 5G (sunstone). Camera/gyro need real-phone confirmation.
 
