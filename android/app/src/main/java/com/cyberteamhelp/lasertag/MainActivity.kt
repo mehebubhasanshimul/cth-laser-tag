@@ -15,12 +15,12 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import androidx.webkit.WebViewAssetLoader
+import java.io.ByteArrayInputStream
 
 /**
  * Stable WebView host (v2.0.0 crash fix):
  * - No camera permission request at launch (only when user picks Camera mode).
- * - Assets served over https://appassets.androidplatform.net via WebViewAssetLoader
+ * - Assets served over https://appassets.androidplatform.net via shouldInterceptRequest
  *   (secure origin for getUserMedia + ES module import; no file:// universal access).
  * - Renderer-process-gone recovery instead of "keeps stopping".
  * - Nullable WebView + guarded lifecycle, safe destroy.
@@ -48,9 +48,6 @@ class MainActivity : Activity() {
     }
 
     private fun createWebView() {
-        val assetLoader = WebViewAssetLoader.Builder()
-            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
-            .build()
         val w = WebView(this)
         w.layoutParams = ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
@@ -72,7 +69,26 @@ class MainActivity : Activity() {
         w.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(
                 view: WebView, request: WebResourceRequest
-            ): WebResourceResponse? = assetLoader.shouldInterceptRequest(request.url)
+            ): WebResourceResponse? {
+                val url = request.url
+                if (url.host != "appassets.androidplatform.net") return null
+                val path = (url.path ?: "").removePrefix("/assets/")
+                if (path.isEmpty() || path.contains("..")) return null
+                return try {
+                    val mime = when {
+                        path.endsWith(".html") -> "text/html"
+                        path.endsWith(".js") -> "text/javascript"
+                        path.endsWith(".json") -> "application/json"
+                        path.endsWith(".svg") -> "image/svg+xml"
+                        else -> "application/octet-stream"
+                    }
+                    WebResourceResponse(mime, "UTF-8", assets.open(path))
+                } catch (_: Exception) {
+                    WebResourceResponse("text/plain", "UTF-8", 404, "Not Found",
+                        mapOf("Access-Control-Allow-Origin" to "*"),
+                        ByteArrayInputStream(ByteArray(0)))
+                }
+            }
 
             override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
                 // WebView renderer died (common on HyperOS) — recreate instead of crashing the app.
