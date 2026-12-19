@@ -36,6 +36,10 @@ class MainActivity : Activity() {
             displayZoomControls = false
             setSupportZoom(false)
             cacheMode = WebSettings.LOAD_DEFAULT
+            allowFileAccess = true
+            allowContentAccess = true
+            @Suppress("DEPRECATION") allowFileAccessFromFileURLs = true
+            @Suppress("DEPRECATION") allowUniversalAccessFromFileURLs = true
         }
         web.webViewClient = WebViewClient()
         web.webChromeClient = object : WebChromeClient() {

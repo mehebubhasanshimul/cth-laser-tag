@@ -202,6 +202,13 @@ body.person-home .brand{margin-top:9px}
 .personBox.headLocked{border-color:#ef4444;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 32px rgba(239,68,68,.95)}
 .personBox.down{opacity:.48;filter:grayscale(.8);border-color:#94a3b8}
 .personBox.down .pLabel{background:rgba(71,85,105,.95);border-color:#cbd5e1}
+
+/* v1.6 procedural FPS 3D viewmodel (Three.js MIT; no external model assets) */
+#viewmodelCanvas{position:fixed;right:-34px;bottom:calc(env(safe-area-inset-bottom) + 148px);width:min(82vw,430px);height:min(58vw,320px);z-index:6;pointer-events:none;opacity:0;transition:opacity .35s;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}
+body.has3d #viewmodelCanvas{opacity:1}
+body.has3d #gunWrap{opacity:0}
+#gunWrap{transition:opacity .25s}
+@media (max-width:420px){#viewmodelCanvas{right:-42px;bottom:calc(env(safe-area-inset-bottom) + 154px);width:88vw;height:62vw}}
 </style>
 </head>
 <body>
@@ -222,6 +229,7 @@ body.person-home .brand{margin-top:9px}
 <div id="hpwrap"><div id="hp"></div></div>
 <div id="scope"><i></i></div><div id="cross"><i></i><b></b></div><div id="hitmark"></div><div id="beam"></div><div id="msg"></div><div id="banner"></div><div id="hitflash"></div>
 
+<canvas id="viewmodelCanvas" aria-hidden="true"></canvas>
 <div id="gunWrap" data-w="pistol" aria-hidden="true"><div id="muzzle"></div>
 <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
  <g class="wshape w-pistol">
@@ -258,7 +266,7 @@ body.person-home .brand{margin-top:9px}
     <div class="logo">🎯</div>
     <h1>CTH Laser Tag AR</h1>
     <p class="tagline">ক্যামেরা দিয়ে আসল জায়গায় লেজার ট্যাগ খেলো!</p>
-    <div class="chips"><span class="chip">📷 ক্যামেরা AR</span><span class="chip">🧭 জাইরো এইম</span><span class="chip">👑 বস লেভেল</span><span class="chip">🔥 কম্বো x8</span><span class="chip">🔫 ৩টি গান + রিলোড</span><span class="chip">🔭 স্কোপ জুম</span><span class="chip">💥 হিট ইফেক্ট</span><span class="chip">☀ ডে ইফেক্ট</span><span class="chip">👤 Person Detection</span></div>
+    <div class="chips"><span class="chip">📷 ক্যামেরা AR</span><span class="chip">🧭 জাইরো এইম</span><span class="chip">👑 বস লেভেল</span><span class="chip">🔥 কম্বো x8</span><span class="chip">🔫 ৩টি গান + রিলোড</span><span class="chip">🔭 স্কোপ জুম</span><span class="chip">💥 হিট ইফেক্ট</span><span class="chip">☀ ডে ইফেক্ট</span><span class="chip">👤 Person Detection</span><span class="chip">🧤 FPS 3D গান + হাত</span></div>
     <div id="modeBar" role="group" aria-label="Game mode"><button class="modeBtn active" id="virtualModeBtn" type="button">👾 Virtual Mode</button><button class="modeBtn" id="personModeBtn" type="button">👤 Person Detection</button></div>
     <div id="personWarn"><label><input type="checkbox" id="consentCheck"><span>শুধু সম্মত বন্ধুদের সাথেই খেলব। অপরিচিত/অনিচ্ছুক মানুষকে টার্গেট করব না।</span></label><div>🔒 Detection ফোনেই হয় (TensorFlow.js COCO-SSD) — ভিডিও upload বা record হয় না। মডেল CDN থেকে লোড হতে ইন্টারনেট লাগতে পারে; ব্যর্থ হলে Virtual Mode চালু হবে।</div></div>
     <p id="howText">Virtual Mode-এ ক্যামেরার সামনে ভার্চুয়াল শত্রু আসবে। Person Detection Mode-এ সম্মত বন্ধুদের চারপাশে বক্স, মাথা/বডি জোন ও হেলথ দেখাবে; কার্টুন শত্রু থাকবে না। নিচে গান দেখা যাবে, পিস্তল/রাইফেল/স্নাইপার বদলানো ও রিলোড করা যাবে। ফোন ঘুরিয়ে বা স্ক্রিন টেনে এইম করো, ক্রসহেয়ার সবুজ (লক-অন) হলে <b>শুট</b> চাপো। সরাসরি টার্গেটে ট্যাপও করা যাবে।</p>
@@ -272,7 +280,7 @@ body.person-home .brand{margin-top:9px}
     <button class="big" id="startBtn">▶ ক্যামেরা দিয়ে খেলা শুরু</button>
     <button class="ghost" id="noCamBtn">ক্যামেরা ছাড়া খেলো</button>
     <div class="brand">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP</div>
-    <div class="ver">v1.5.0 · ব্রাউজার + Android অ্যাপ</div>
+    <div class="ver">v1.6.0 · ব্রাউজার + Android অ্যাপ</div>
   </div>
 </div>
 <script>
@@ -295,8 +303,8 @@ function dmgNum(x,y,txt,color,crit){const d=document.createElement('div');d.clas
 function banner(txt){const b=$('banner');b.textContent=txt;b.classList.remove('show');void b.offsetWidth;b.classList.add('show')}
 function setScope(on){if(on&&gameMode==='person'){showMsg('Person Mode-এ স্কোপ বন্ধ','#fde68a');on=false}scoped=on;document.body.classList.toggle('scoped',on);$('scopeBtn').classList.toggle('on',on);$('scopeBtn').textContent=on?'🔭 স্কোপ ON':'🔭 স্কোপ';if(on)beep(980,.08,'sine',.05)}
 function updateWeaponUI(){const w=WEAPONS[weapon];$('ammo').textContent=reloading?'↻':ammo[weapon];$('weaponName').textContent=w.name+(reloading?' · রিলোড হচ্ছে':' · গুলি');$('ammoBox').classList.toggle('low',ammo[weapon]<=Math.ceil(w.mag*.25));$('gunWrap').dataset.w=weapon;document.querySelectorAll('.wbtn').forEach(b=>b.classList.toggle('active',b.dataset.w===weapon))}
-function switchWeapon(k){if(!WEAPONS[k]||reloading)return;weapon=k;document.documentElement.style.setProperty('--accent',WEAPONS[k].color);updateWeaponUI();beep(660,.07,'square',.05);showMsg(WEAPONS[k].name+'!',WEAPONS[k].color);if(k==='sniper')setScope(true);else if(scoped)setScope(false)}
-function reload(){if(!playing||paused||reloading)return;const w=WEAPONS[weapon];if(ammo[weapon]>=w.mag){showMsg('গুলি ভরা আছে','#fde68a');return}reloading=true;$('gunWrap').classList.add('reloading');updateWeaponUI();beep(240,.09,'square',.06);setTimeout(()=>beep(520,.09,'square',.06),w.reload*.55);setTimeout(()=>{ammo[weapon]=w.mag;reloading=false;$('gunWrap').classList.remove('reloading');updateWeaponUI();beep(880,.1,'sine',.07);showMsg('রিলোড শেষ!','#a3e635')},w.reload)}
+function switchWeapon(k){if(!WEAPONS[k]||reloading)return;weapon=k;animateViewmodel('switch');document.documentElement.style.setProperty('--accent',WEAPONS[k].color);updateWeaponUI();beep(660,.07,'square',.05);showMsg(WEAPONS[k].name+'!',WEAPONS[k].color);if(k==='sniper')setScope(true);else if(scoped)setScope(false)}
+function reload(){if(!playing||paused||reloading)return;const w=WEAPONS[weapon];if(ammo[weapon]>=w.mag){showMsg('গুলি ভরা আছে','#fde68a');return}reloading=true;animateViewmodel('reload');$('gunWrap').classList.add('reloading');updateWeaponUI();beep(240,.09,'square',.06);setTimeout(()=>beep(520,.09,'square',.06),w.reload*.55);setTimeout(()=>{ammo[weapon]=w.mag;reloading=false;$('gunWrap').classList.remove('reloading');updateWeaponUI();beep(880,.1,'sine',.07);showMsg('রিলোড শেষ!','#a3e635')},w.reload)}
 const colors=['#f472b6','#22d3ee','#a3e635','#facc15','#c084fc','#fb923c'];
 const faces=['👾','🤖','👽','🎯','🛸'];
 function beep(f,d=.12,type='square',g=.08){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),v=audio.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,audio.currentTime);v.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(v).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
@@ -469,7 +477,7 @@ function shoot(){
   if(ammo[weapon]<=0){showMsg('গুলি শেষ — রিলোড!','#fca5a5');beep(180,.12,'square',.07);reload();return}
   lastShot=now;ammo[weapon]--;updateWeaponUI();
   const gw=$('gunWrap');gw.classList.remove('recoil');void gw.offsetWidth;gw.classList.add('recoil');
-  const mz=$('muzzle');mz.classList.remove('flash');void mz.offsetWidth;mz.classList.add('flash');
+  animateViewmodel('shoot');const mz=$('muzzle');mz.classList.remove('flash');void mz.offsetWidth;mz.classList.add('flash');
   beam.style.background=`linear-gradient(#fff,${w.color},transparent)`;beam.style.boxShadow=`0 0 16px ${w.color}`;
   shootSound();shakeFx(weapon==='sniper');if(navigator.vibrate)navigator.vibrate(weapon==='sniper'?70:25);
   const dx=aimX-innerWidth/2,dy=(innerHeight-122)-aimY,len=Math.hypot(dx,dy),ang=Math.atan2(dx,dy);
@@ -564,14 +572,195 @@ $('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 �
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();shoot()}if(e.code==='KeyR')reload();if(e.code==='Digit1')switchWeapon('pistol');if(e.code==='Digit2')switchWeapon('rifle');if(e.code==='Digit3')switchWeapon('sniper');if(e.code==='KeyZ')setScope(!scoped)});
 updateHud();updateWeaponUI();showBest();applyDay();setMode('virtual');setInterval(()=>{if(dayMode==='auto')applyDay()},60000);
 
+
+let viewmodelAction=()=>{};
+function animateViewmodel(action){try{viewmodelAction(action,weapon,WEAPONS[weapon]?.reload)}catch(e){}}
 if(location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname)){
   window.CTHLaserTagTest={
     startPersonDemo(){setMode('person');$('consentCheck').checked=true;startGame();personLoopToken++;updatePersonTracks([{class:'person',score:.96,bbox:[innerWidth*.28,innerHeight*.18,innerWidth*.44,innerHeight*.58]}]);setAim(innerWidth/2,innerHeight*.27);return personTracks.length},
     shootHead(){setAim(innerWidth/2,innerHeight*.27);shoot();return{score,tracks:personTracks.map(t=>({hp:t.hp,down:Date.now()<t.downUntil}))}},
     fallbackDemo(){setMode('person');startGame();fallbackToVirtual('⚠ Detection বন্ধ — Virtual Mode');return{mode:gameMode,enemies:enemies.length,personBoxes:document.querySelectorAll('.personBox').length}},
-    state(){return{mode:gameMode,playing,enemies:enemies.length,personBoxes:document.querySelectorAll('.personBox').length,score}}
+    state(){return{mode:gameMode,playing,enemies:enemies.length,personBoxes:document.querySelectorAll('.personBox').length,score,has3d:document.body.classList.contains('has3d')}}
   };
 }
+</script>
+
+<script type="module">
+/*
+  CTH procedural FPS viewmodel.
+  Geometry is generated in code (boxes/cylinders/capsules/spheres): no Sketchfab,
+  CGTrader, TurboSquid, paid, or copyrighted model/texture assets are used.
+  Three.js is MIT-licensed: https://github.com/mrdoob/three.js/blob/dev/LICENSE
+*/
+const canvas=document.getElementById('viewmodelCanvas');
+let vm=null;
+async function initViewmodel(){
+  try{
+    const THREE=await import('./three.module.min.js');
+    const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    const scene=new THREE.Scene();
+    const camera=new THREE.PerspectiveCamera(42,1.35,.1,20);
+    camera.position.set(0,.25,4.4);camera.lookAt(-.25,-.05,0);
+    scene.add(new THREE.HemisphereLight(0xbfefff,0x1e293b,2.4));
+    const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(2,3,3);scene.add(key);
+    const rim=new THREE.PointLight(0x22d3ee,12,7);rim.position.set(-2,1,2);scene.add(rim);
+    const muzzleLight=new THREE.PointLight(0xffa726,0,5);scene.add(muzzleLight);
+
+    const mat={
+      gun:new THREE.MeshStandardMaterial({color:0x182233,roughness:.38,metalness:.72}),
+      dark:new THREE.MeshStandardMaterial({color:0x090f1c,roughness:.48,metalness:.65}),
+      polymer:new THREE.MeshStandardMaterial({color:0x263449,roughness:.72,metalness:.18}),
+      accent:new THREE.MeshStandardMaterial({color:0x22d3ee,roughness:.3,metalness:.35,emissive:0x075985,emissiveIntensity:.75}),
+      glove:new THREE.MeshStandardMaterial({color:0x243447,roughness:.86,metalness:.05}),
+      gloveDark:new THREE.MeshStandardMaterial({color:0x111827,roughness:.92,metalness:.02}),
+      skin:new THREE.MeshStandardMaterial({color:0xb97852,roughness:.78,metalness:0}),
+      sleeve:new THREE.MeshStandardMaterial({color:0x164e63,roughness:.9,metalness:0}),
+      lens:new THREE.MeshStandardMaterial({color:0x67e8f9,roughness:.12,metalness:.2,emissive:0x0891b2,emissiveIntensity:1.5})
+    };
+    function mesh(geo,material,x=0,y=0,z=0,rx=0,ry=0,rz=0,parent){
+      const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);(parent||scene).add(m);return m;
+    }
+    const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+    const cyl=(rt,rb,h,seg=20)=>new THREE.CylinderGeometry(rt,rb,h,seg);
+    const cap=(r,len)=>new THREE.CapsuleGeometry(r,len,6,14);
+
+    const root=new THREE.Group();root.position.set(.18,-.18,.15);root.rotation.set(.08,-.2,-.04);scene.add(root);
+    const gun=new THREE.Group();root.add(gun);
+
+    // Receiver and top rail (procedural).
+    mesh(box(2.15,.34,.34),mat.gun,-.15,.18,0,0,0,0,gun);
+    mesh(box(1.75,.13,.42),mat.dark,-.22,.43,0,0,0,0,gun);
+    for(let i=0;i<9;i++)mesh(box(.08,.09,.48),mat.polymer,-.92+i*.19,.53,0,0,0,0,gun);
+    mesh(box(.72,.2,.4),mat.polymer,.72,.08,0,0,0,-.04,gun); // stock base
+    mesh(box(.62,.46,.34),mat.dark,1.08,-.03,0,0,0,.1,gun); // buttstock
+    mesh(box(.5,.16,.38),mat.accent,-.58,.19,.19,0,0,0,gun); // glowing side plate
+    for(let i=0;i<5;i++)mesh(cyl(.025,.025,.03,12),mat.accent,-.9+i*.28,.18,.2,Math.PI/2,0,0,gun);
+
+    // Barrel / handguard variants.
+    const barrel=new THREE.Group();gun.add(barrel);
+    mesh(cyl(.105,.12,1.25,24),mat.polymer,-1.62,.2,0,0,0,Math.PI/2,barrel);
+    mesh(cyl(.055,.055,.72,20),mat.dark,-2.42,.2,0,0,0,Math.PI/2,barrel);
+    mesh(cyl(.09,.09,.28,20),mat.gun,-2.78,.2,0,0,0,Math.PI/2,barrel);
+    for(let i=0;i<6;i++){mesh(box(.12,.05,.25),mat.dark,-2.02+i*.2,.31,0,0,0,0,barrel);mesh(box(.12,.05,.25),mat.dark,-2.02+i*.2,.09,0,0,0,0,barrel)}
+    const frontGrip=mesh(cap(.11,.34),mat.dark,-1.55,-.18,.02,0,0,.18,gun);
+
+    // Grip, trigger guard and magazine (magazine moves during reload).
+    mesh(cap(.13,.48),mat.dark,.48,-.3,.02,0,0,-.38,gun);
+    const guard=mesh(new THREE.TorusGeometry(.22,.035,10,28,Math.PI),mat.dark,.12,-.12,.03,0,0,Math.PI,gun);
+    mesh(box(.05,.25,.05),mat.accent,.13,-.13,.04,0,0,.25,gun);
+    const magazine=new THREE.Group();magazine.position.set(-.18,-.18,0);gun.add(magazine);
+    mesh(box(.3,.72,.28),mat.polymer,0,-.32,0,0,0,.16,magazine);
+    for(let i=0;i<4;i++)mesh(box(.34,.045,.31),mat.dark,-.03-i*.025,-.12-i*.16,0,0,0,.16,magazine);
+
+    // Optic / sniper scope.
+    const optic=new THREE.Group();optic.position.set(-.18,.72,0);gun.add(optic);
+    mesh(box(.16,.28,.16),mat.dark,0,-.18,0,0,0,0,optic);
+    mesh(cyl(.17,.19,.72,28),mat.dark,0,.05,0,0,0,Math.PI/2,optic);
+    mesh(cyl(.2,.2,.12,28),mat.gun,-.4,.05,0,0,0,Math.PI/2,optic);
+    mesh(cyl(.145,.145,.025,28),mat.lens,-.47,.05,0,0,0,Math.PI/2,optic);
+    mesh(cyl(.09,.09,.16,20),mat.polymer,-.05,.29,0,0,0,0,optic);
+    mesh(cyl(.075,.075,.14,20),mat.polymer,.08,.05,.24,Math.PI/2,0,0,optic);
+
+    // Gloved hands: palms, curled fingers, thumbs and sleeves (all procedural).
+    function makeHand(side){
+      const hand=new THREE.Group();
+      const palm=mesh(new THREE.SphereGeometry(.27,24,18),mat.glove,0,0,0,0,0,side*.25,hand);palm.scale.set(1.15,.82,.78);
+      for(let i=0;i<4;i++){
+        const f=mesh(cap(.065,.28),i%2?mat.gloveDark:mat.glove,-.2+i*.13,-.18,.13,1.05,0,-.25+i*.08,hand);
+        f.scale.set(1,1,.9);
+        mesh(new THREE.SphereGeometry(.07,16,12),mat.skin,-.25+i*.13,-.34,.24,0,0,0,hand);
+      }
+      mesh(cap(.075,.34),mat.glove,.28,-.05,.18,.65,0,-.85,hand); // thumb
+      mesh(cyl(.24,.31,.72,24),mat.sleeve,.38,-.48,-.12,0,0,-.72,hand); // forearm/sleeve
+      mesh(cyl(.32,.34,.16,24),mat.accent,.62,-.72,-.17,0,0,-.72,hand); // cuff
+      return hand;
+    }
+    const rightHand=makeHand(1);rightHand.position.set(.55,-.42,.18);rightHand.rotation.set(.15,-.25,-.35);root.add(rightHand);
+    const leftHand=makeHand(-1);leftHand.position.set(-1.52,-.34,.2);leftHand.rotation.set(-.1,.35,.55);leftHand.scale.setScalar(.94);root.add(leftHand);
+
+    // Muzzle flash: emissive cone + sprite-like crossed planes.
+    const flash=new THREE.Group();flash.position.set(-3.05,.2,0);flash.visible=false;gun.add(flash);
+    const flashMat=new THREE.MeshBasicMaterial({color:0xffd54f,transparent:true,opacity:.95,depthWrite:false});
+    mesh(new THREE.ConeGeometry(.28,.85,18),flashMat,-.25,0,0,0,0,Math.PI/2,flash);
+    const plane1=mesh(new THREE.PlaneGeometry(1.05,.18),new THREE.MeshBasicMaterial({color:0xfff3c4,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false}),-.3,0,0,0,0,0,flash);
+    const plane2=plane1.clone();plane2.rotation.x=Math.PI/2;flash.add(plane2);
+    muzzleLight.position.set(-2.4,.35,.5);
+
+    const state={action:'idle',started:performance.now(),weapon:'pistol',reloadMs:900};
+    const variants={
+      pistol:{rootScale:.82,barrelScale:.48,stock:false,opticScale:.72,magScale:.72,leftHand:false,accent:0x22d3ee},
+      rifle:{rootScale:1,barrelScale:1,stock:true,opticScale:.9,magScale:1,leftHand:true,accent:0xf472b6},
+      sniper:{rootScale:1.08,barrelScale:1.28,stock:true,opticScale:1.28,magScale:.82,leftHand:true,accent:0xa3e635}
+    };
+    function applyVariant(name){
+      const v=variants[name]||variants.pistol;state.weapon=name;
+      root.scale.setScalar(v.rootScale);barrel.scale.x=v.barrelScale;optic.scale.setScalar(v.opticScale);magazine.scale.setScalar(v.magScale);
+      leftHand.visible=v.leftHand;frontGrip.visible=v.leftHand;
+      gun.children.forEach(()=>{});
+      mat.accent.color.setHex(v.accent);mat.accent.emissive.setHex(v.accent);
+      rim.color.setHex(v.accent);
+      flash.position.x=name==='pistol'?-1.85:name==='sniper'?-3.55:-3.05;
+    }
+    applyVariant('pistol');
+
+    window.viewmodelAction=(action,weaponName,reloadMs)=>{
+      if(weaponName&&weaponName!==state.weapon)applyVariant(weaponName);
+      state.action=action;state.started=performance.now();
+      if(action==='reload')state.reloadMs=reloadMs||1200;
+      if(action==='shoot'){flash.visible=true;muzzleLight.intensity=22}
+    };
+    // Bridge into the main script animateViewmodel().
+    try{viewmodelAction=window.viewmodelAction}catch(e){}
+
+    function resize(){
+      const r=canvas.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height);
+      renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+    }
+    addEventListener('resize',resize);resize();
+    document.body.classList.add('has3d');
+
+    const clock=new THREE.Clock();
+    function render(){
+      requestAnimationFrame(render);
+      const t=clock.getElapsedTime(),now=performance.now(),elapsed=(now-state.started)/1000;
+      let x=.18,y=-.18,z=.15,rx=.08,ry=-.2,rz=-.04,magY=0,magRz=0;
+      // Idle breathing / sway.
+      y+=Math.sin(t*1.7)*.025;rz+=Math.sin(t*1.25)*.012;ry+=Math.sin(t*.8)*.018;
+      if(state.action==='shoot'){
+        const k=Math.max(0,1-elapsed/.22),kick=Math.sin(Math.min(1,elapsed/.22)*Math.PI);
+        x+=kick*.16;y+=kick*.05;rz+=kick*.055;rx-=kick*.035;
+        flash.scale.setScalar(.75+Math.random()*.65);flash.rotation.x=Math.random()*Math.PI;
+        muzzleLight.intensity*=k;
+        if(elapsed>.16){flash.visible=false;muzzleLight.intensity=0}
+        if(elapsed>.28)state.action='idle';
+      }else if(state.action==='reload'){
+        const total=state.reloadMs/1000,k=Math.min(1,elapsed/total),wave=Math.sin(k*Math.PI);
+        y-=wave*.34;rz-=wave*.34;rx+=wave*.22;
+        magY=-Math.sin(Math.min(1,k*1.15)*Math.PI)*.62;magRz=Math.sin(k*Math.PI)*.28;
+        leftHand.position.y=-.34-wave*.28;leftHand.position.x=-1.52+wave*.55;
+        if(k>=1){state.action='idle';leftHand.position.set(-1.52,-.34,.2)}
+      }else if(state.action==='switch'){
+        const k=Math.min(1,elapsed/.48),wave=Math.sin(k*Math.PI);
+        y-=wave*.62;rz-=wave*.22;ry-=wave*.3;
+        if(k>=1)state.action='idle';
+      }
+      root.position.set(x,y,z);root.rotation.set(rx,ry,rz);
+      magazine.position.y=-.18+magY;magazine.rotation.z=magRz;
+      rightHand.rotation.z=-.35+Math.sin(t*1.7)*.015;
+      if(leftHand.visible&&state.action!=='reload')leftHand.position.y=-.34+Math.sin(t*1.7+.5)*.018;
+      renderer.render(scene,camera);
+    }
+    render();
+    vm={THREE,renderer,scene,camera,root,state,applyVariant};
+    window.__cthViewmodel=vm;
+  }catch(err){
+    console.warn('3D viewmodel unavailable; SVG gun fallback kept.',err);
+    document.body.classList.remove('has3d');
+  }
+}
+initViewmodel();
 </script>
 </body>
 </html>
