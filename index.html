@@ -115,12 +115,69 @@ html,body{margin:0;height:100%;overflow:hidden;background:#030712;color:#fff;fon
 .enemy .core{display:none}
 @media (max-width:420px){#gunWrap{width:48vw;bottom:calc(env(safe-area-inset-bottom) + 166px)}#shoot{width:92px;height:92px}.wbtn{padding:8px 7px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){#gunWrap.recoil,#gunWrap.reloading,#muzzle.flash{animation:none}}
+
+/* v1.4 graphics */
+:root{--accent:#22d3ee}
+#cam{transition:transform .35s ease}
+body.scoped #cam{transform:scale(1.9)}
+#dayTint{position:fixed;inset:0;pointer-events:none;z-index:2;mix-blend-mode:screen;transition:background .6s,opacity .6s}
+#dayTint.day{background:radial-gradient(420px 300px at 82% 8%,rgba(253,224,71,.5),transparent 65%),linear-gradient(180deg,rgba(125,211,252,.22),transparent 55%)}
+#dayTint.sunset{background:radial-gradient(520px 340px at 78% 22%,rgba(249,115,22,.55),transparent 65%),linear-gradient(180deg,rgba(219,39,119,.18),rgba(249,115,22,.14) 70%,transparent)}
+#dayTint.night{background:radial-gradient(300px 220px at 84% 10%,rgba(191,219,254,.4),transparent 65%),linear-gradient(180deg,rgba(30,27,75,.35),transparent 60%)}
+#scan{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.16;background:repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 1px,transparent 1px 4px)}
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle,transparent 52%,rgba(0,0,0,.55) 100%)}
+#scope{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;transition:opacity .25s;background:radial-gradient(circle at 50% 50%,transparent 0 31vmin,rgba(0,0,0,.88) 32vmin)}
+#scope:before,#scope:after{content:"";position:absolute;background:rgba(163,230,53,.85)}
+#scope:before{left:50%;top:12%;width:1.5px;height:76%}
+#scope:after{top:50%;left:12%;height:1.5px;width:76%}
+#scope i{position:absolute;left:50%;top:50%;width:62vmin;height:62vmin;margin:-31vmin;border:2px solid rgba(163,230,53,.9);border-radius:50%;box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
+body.scoped #scope{opacity:1}
+body.scoped #cross{transform:scale(.72)}
+#cross{transition:filter .12s,transform .25s}
+#digital{position:fixed;top:calc(env(safe-area-inset-top) + 108px);left:14px;right:14px;max-width:612px;margin:0 auto;z-index:5;display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.08em;color:#a5f3fc;text-shadow:0 1px 6px #000;pointer-events:none}
+#digital span{background:rgba(2,6,23,.5);border:1px solid rgba(103,232,249,.35);border-radius:8px;padding:3px 8px}
+.corner{position:fixed;width:34px;height:34px;z-index:5;pointer-events:none;border-color:var(--accent);border-style:solid;opacity:.85;filter:drop-shadow(0 0 6px var(--accent))}
+.corner.tl{top:calc(env(safe-area-inset-top) + 140px);left:12px;border-width:3px 0 0 3px;border-radius:10px 0 0 0}
+.corner.tr{top:calc(env(safe-area-inset-top) + 140px);right:12px;border-width:3px 3px 0 0;border-radius:0 10px 0 0}
+.corner.bl{bottom:calc(env(safe-area-inset-bottom) + 176px);left:12px;border-width:0 0 3px 3px;border-radius:0 0 0 10px}
+.corner.br{bottom:calc(env(safe-area-inset-bottom) + 176px);right:12px;border-width:0 3px 3px 0;border-radius:0 0 10px 0}
+#hitmark{position:fixed;left:50%;top:50%;width:44px;height:44px;margin:-22px;z-index:9;pointer-events:none;opacity:0}
+#hitmark:before,#hitmark:after{content:"";position:absolute;left:50%;top:0;width:4px;height:100%;background:#fff;border-radius:4px;box-shadow:0 0 10px #facc15}
+#hitmark:before{transform:translateX(-50%) rotate(45deg)}
+#hitmark:after{transform:translateX(-50%) rotate(-45deg)}
+#hitmark.crit:before,#hitmark.crit:after{background:#ef4444;box-shadow:0 0 14px #ef4444}
+#hitmark.show{animation:hitpop .28s ease-out}
+@keyframes hitpop{0%{opacity:1;transform:scale(1.5)}100%{opacity:0;transform:scale(.8)}}
+.dmg{position:fixed;z-index:9;pointer-events:none;font-weight:900;font-size:24px;text-shadow:0 2px 10px #000,0 0 14px currentColor;transform:translate(-50%,-50%)}
+.dmg.crit{font-size:34px}
+.ringfx{position:fixed;border:3px solid currentColor;border-radius:50%;z-index:8;pointer-events:none;transform:translate(-50%,-50%)}
+.spark{position:fixed;width:16px;height:3px;border-radius:99px;z-index:8;pointer-events:none;box-shadow:0 0 8px currentColor}
+body.shake{animation:shake .22s ease-out}
+body.shakeBig{animation:shakeBig .34s ease-out}
+@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(4px,-3px)}55%{transform:translate(-4px,3px)}80%{transform:translate(2px,2px)}}
+@keyframes shakeBig{0%,100%{transform:translate(0)}20%{transform:translate(9px,-7px) rotate(.4deg)}45%{transform:translate(-9px,6px) rotate(-.4deg)}70%{transform:translate(6px,5px)}85%{transform:translate(-4px,-3px)}}
+.card h1{background-size:220% 100%;animation:titleFlow 3.2s linear infinite}
+@keyframes titleFlow{to{background-position:220% 0}}
+#msg.pop{animation:msgPop .35s cubic-bezier(.2,1.8,.4,1)}
+@keyframes msgPop{0%{transform:translateX(-50%) scale(.6)}60%{transform:translateX(-50%) scale(1.18)}100%{transform:translateX(-50%) scale(1)}}
+#banner{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);z-index:9;font-size:44px;font-weight:900;letter-spacing:.04em;pointer-events:none;opacity:0;text-align:center;white-space:nowrap;background:linear-gradient(90deg,#facc15,#f472b6,#22d3ee,#a3e635);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 16px rgba(0,0,0,.8))}
+#banner.show{animation:bannerIn 1.4s ease-out}
+@keyframes bannerIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.5);background-position:0 0}25%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}45%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) scale(1.02);background-position:220% 0}}
+.pill.fire b{color:#fb923c;text-shadow:0 0 12px #f97316;animation:pulse .5s infinite}
+.enemy .dist{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-family:ui-monospace,monospace;font-size:11px;font-weight:700;color:#fff;background:rgba(2,6,23,.65);border:1px solid currentColor;border-radius:7px;padding:1px 6px;white-space:nowrap}
+#gunWrap{filter:drop-shadow(0 14px 18px rgba(0,0,0,.65)) drop-shadow(0 0 12px var(--accent))}
+#rightBtns{display:flex;flex-direction:column;gap:8px}
+.btn.on{background:linear-gradient(90deg,#0891b2,#65a30d);border-color:#a3e635}
+@media (prefers-reduced-motion:reduce){body.shake,body.shakeBig,#msg.pop,#banner.show,.card h1{animation:none}}
 </style>
 </head>
 <body>
 <video id="cam" autoplay playsinline muted></video>
 <div id="aurora"></div><div id="stars"></div>
-<div id="grid"></div><div id="shade"></div>
+<div id="dayTint" class="day"></div>
+<div id="grid"></div><div id="shade"></div><div id="scan"></div><div id="vignette"></div>
+<span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+<div id="digital"><span id="digAim">AIM 000·000</span><span id="digDay">☀ DAY</span><span id="digFps">FPS --</span></div>
 <div id="targetLayer"></div>
 <div id="hud">
   <div class="pill"><small>স্কোর</small><b id="score">0</b></div>
@@ -129,7 +186,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#030712;color:#fff;fon
   <div class="pill"><small>কম্বো</small><b id="combo">x1</b></div>
 </div>
 <div id="hpwrap"><div id="hp"></div></div>
-<div id="cross"><i></i><b></b></div><div id="beam"></div><div id="msg"></div><div id="hitflash"></div>
+<div id="scope"><i></i></div><div id="cross"><i></i><b></b></div><div id="hitmark"></div><div id="beam"></div><div id="msg"></div><div id="banner"></div><div id="hitflash"></div>
 
 <div id="gunWrap" data-w="pistol" aria-hidden="true"><div id="muzzle"></div>
 <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
@@ -157,9 +214,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#030712;color:#fff;fon
 </svg></div>
 <div id="ammoBox"><b id="ammo">12</b><small id="weaponName">পিস্তল · গুলি</small></div>
 <div id="controls">
-  <div id="leftBtns"><button class="btn" id="pauseBtn">⏸ বিরতি</button><button class="btn" id="reloadBtn">↻ রিলোড</button></div>
+  <div id="leftBtns"><button class="btn" id="pauseBtn">⏸ বিরতি</button><button class="btn" id="scopeBtn">🔭 স্কোপ</button><button class="btn" id="reloadBtn">↻ রিলোড</button></div>
   <button id="shoot">🔫<br>শুট</button>
-  <button class="btn" id="soundBtn">🔊 শব্দ</button>
+  <div id="rightBtns"><button class="btn" id="dayBtn">☀ দিন</button><button class="btn" id="soundBtn">🔊 শব্দ</button></div>
 </div>
 <div id="weaponBar"><button class="wbtn active" data-w="pistol">🔫 পিস্তল</button><button class="wbtn" data-w="rifle">⚡ রাইফেল</button><button class="wbtn" data-w="sniper">🎯 স্নাইপার</button></div>
 <div id="overlay">
@@ -167,7 +224,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#030712;color:#fff;fon
     <div class="logo">🎯</div>
     <h1>CTH Laser Tag AR</h1>
     <p class="tagline">ক্যামেরা দিয়ে আসল জায়গায় লেজার ট্যাগ খেলো!</p>
-    <div class="chips"><span class="chip">📷 ক্যামেরা AR</span><span class="chip">🧭 জাইরো এইম</span><span class="chip">👑 বস লেভেল</span><span class="chip">🔥 কম্বো x8</span><span class="chip">🔫 ৩টি গান + রিলোড</span></div>
+    <div class="chips"><span class="chip">📷 ক্যামেরা AR</span><span class="chip">🧭 জাইরো এইম</span><span class="chip">👑 বস লেভেল</span><span class="chip">🔥 কম্বো x8</span><span class="chip">🔫 ৩টি গান + রিলোড</span><span class="chip">🔭 স্কোপ জুম</span><span class="chip">💥 হিট ইফেক্ট</span><span class="chip">☀ ডে ইফেক্ট</span></div>
     <p id="howText">ক্যামেরার সামনে ভার্চুয়াল শত্রু আসবে (আসল মানুষ ডিটেক্ট করে না)। নিচে গান দেখা যাবে, পিস্তল/রাইফেল/স্নাইপার বদলানো ও রিলোড করা যাবে। ফোন ঘুরিয়ে বা স্ক্রিন টেনে এইম করো, ক্রসহেয়ার সবুজ (লক-অন) হলে <b>শুট</b> চাপো। সরাসরি টার্গেটে ট্যাপও করা যাবে।</p>
     <div class="steps">
       <div class="step"><b>1️⃣</b>ক্যামেরা চালু করো</div>
@@ -179,7 +236,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#030712;color:#fff;fon
     <button class="big" id="startBtn">▶ ক্যামেরা দিয়ে খেলা শুরু</button>
     <button class="ghost" id="noCamBtn">ক্যামেরা ছাড়া খেলো</button>
     <div class="brand">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP</div>
-    <div class="ver">v1.3.0 · ব্রাউজার + Android অ্যাপ</div>
+    <div class="ver">v1.4.0 · ব্রাউজার + Android অ্যাপ</div>
   </div>
 </div>
 <script>
@@ -190,9 +247,17 @@ let playing=false,paused=false,sound=true,score=0,level=1,timeLeft=60,hp=100,com
 let enemies=[],spawnTimer=null,tickTimer=null,enemySeq=0,aimX=innerWidth/2,aimY=innerHeight/2,gyroBase=null;
 let audio=null;
 const WEAPONS={pistol:{name:'পিস্তল',dmg:1,rate:340,mag:12,reload:900,color:'#22d3ee'},rifle:{name:'রাইফেল',dmg:2,rate:125,mag:30,reload:1400,color:'#f472b6'},sniper:{name:'স্নাইপার',dmg:6,rate:1050,mag:5,reload:2000,color:'#a3e635'}};
-let weapon='pistol',ammo={pistol:12,rifle:30,sniper:5},reloading=false,lastShot=0,holdTimer=null;
+let weapon='pistol',ammo={pistol:12,rifle:30,sniper:5},reloading=false,lastShot=0,holdTimer=null,scoped=false,dayMode='auto';
+const DAYMODES={day:{label:'☀ দিন',dig:'☀ DAY'},sunset:{label:'🌇 সন্ধ্যা',dig:'🌇 SUNSET'},night:{label:'🌙 রাত',dig:'🌙 NIGHT'}};
+function autoDay(){const h=new Date().getHours();return h>=6&&h<16?'day':h>=16&&h<19?'sunset':'night'}
+function applyDay(){const m=dayMode==='auto'?autoDay():dayMode;$('dayTint').className=m;$('digDay').textContent=DAYMODES[m].dig+(dayMode==='auto'?'·AUTO':'');$('dayBtn').textContent=DAYMODES[m].label}
+function shakeFx(big){const c=big?'shakeBig':'shake';document.body.classList.remove('shake','shakeBig');void document.body.offsetWidth;document.body.classList.add(c);setTimeout(()=>document.body.classList.remove(c),big?360:240)}
+function hitMarker(crit){const h=$('hitmark');h.style.left=aimX+'px';h.style.top=aimY+'px';h.classList.toggle('crit',!!crit);h.classList.remove('show');void h.offsetWidth;h.classList.add('show')}
+function dmgNum(x,y,txt,color,crit){const d=document.createElement('div');d.className='dmg'+(crit?' crit':'');d.textContent=txt;d.style.left=x+'px';d.style.top=y+'px';d.style.color=color;document.body.appendChild(d);d.animate([{transform:'translate(-50%,-50%) scale(.7)',opacity:1},{transform:`translate(-50%,-190%) scale(${crit?1.25:1.05}) rotate(${(Math.random()*14-7).toFixed(1)}deg)`,opacity:0}],{duration:750,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>d.remove()}
+function banner(txt){const b=$('banner');b.textContent=txt;b.classList.remove('show');void b.offsetWidth;b.classList.add('show')}
+function setScope(on){scoped=on;document.body.classList.toggle('scoped',on);$('scopeBtn').classList.toggle('on',on);$('scopeBtn').textContent=on?'🔭 স্কোপ ON':'🔭 স্কোপ';if(on)beep(980,.08,'sine',.05)}
 function updateWeaponUI(){const w=WEAPONS[weapon];$('ammo').textContent=reloading?'↻':ammo[weapon];$('weaponName').textContent=w.name+(reloading?' · রিলোড হচ্ছে':' · গুলি');$('ammoBox').classList.toggle('low',ammo[weapon]<=Math.ceil(w.mag*.25));$('gunWrap').dataset.w=weapon;document.querySelectorAll('.wbtn').forEach(b=>b.classList.toggle('active',b.dataset.w===weapon))}
-function switchWeapon(k){if(!WEAPONS[k]||reloading)return;weapon=k;updateWeaponUI();beep(660,.07,'square',.05);showMsg(WEAPONS[k].name+'!','#67e8f9')}
+function switchWeapon(k){if(!WEAPONS[k]||reloading)return;weapon=k;document.documentElement.style.setProperty('--accent',WEAPONS[k].color);updateWeaponUI();beep(660,.07,'square',.05);showMsg(WEAPONS[k].name+'!',WEAPONS[k].color);if(k==='sniper')setScope(true);else if(scoped)setScope(false)}
 function reload(){if(!playing||paused||reloading)return;const w=WEAPONS[weapon];if(ammo[weapon]>=w.mag){showMsg('গুলি ভরা আছে','#fde68a');return}reloading=true;$('gunWrap').classList.add('reloading');updateWeaponUI();beep(240,.09,'square',.06);setTimeout(()=>beep(520,.09,'square',.06),w.reload*.55);setTimeout(()=>{ammo[weapon]=w.mag;reloading=false;$('gunWrap').classList.remove('reloading');updateWeaponUI();beep(880,.1,'sine',.07);showMsg('রিলোড শেষ!','#a3e635')},w.reload)}
 const colors=['#f472b6','#22d3ee','#a3e635','#facc15','#c084fc','#fb923c'];
 const faces=['👾','🤖','👽','🎯','🛸'];
@@ -200,8 +265,8 @@ function beep(f,d=.12,type='square',g=.08){if(!sound)return;try{audio=audio||new
 function shootSound(){beep(880,.08,'sawtooth',.06);setTimeout(()=>beep(320,.12,'sawtooth',.05),45)}
 function hitSound(){beep(1320,.1,'sine',.09);setTimeout(()=>beep(1760,.14,'sine',.08),70)}
 function hurtSound(){beep(140,.25,'triangle',.1)}
-function showMsg(t,color='#fff'){const m=$('msg');m.textContent=t;m.style.color=color;m.style.opacity=1;clearTimeout(showMsg.t);showMsg.t=setTimeout(()=>m.style.opacity=0,850)}
-function updateHud(){$('score').textContent=score;$('level').textContent=level;$('time').textContent=Math.max(0,Math.ceil(timeLeft));$('combo').textContent='x'+combo;$('hp').style.width=Math.max(0,hp)+'%';$('hp').style.background=hp>45?'linear-gradient(90deg,#22c55e,#a3e635)':'linear-gradient(90deg,#ef4444,#f97316)'}
+function showMsg(t,color='#fff'){const m=$('msg');m.textContent=t;m.style.color=color;m.style.opacity=1;m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop');clearTimeout(showMsg.t);showMsg.t=setTimeout(()=>m.style.opacity=0,850)}
+function updateHud(){$('score').textContent=score;$('level').textContent=level;$('time').textContent=Math.max(0,Math.ceil(timeLeft));$('combo').textContent='x'+combo;$('combo').parentElement.classList.toggle('fire',combo>=4);$('hp').style.width=Math.max(0,hp)+'%';$('hp').style.background=hp>45?'linear-gradient(90deg,#22c55e,#a3e635)':'linear-gradient(90deg,#ef4444,#f97316)'}
 function showBest(){const best=+(localStorage.getItem('cthLaserBest')||0);if(best>0){$('bestLine').textContent='🏆 সেরা স্কোর: '+best;$('bestLine').classList.remove('hidden')}}
 function setAim(x,y){aimX=Math.max(30,Math.min(innerWidth-30,x));aimY=Math.max(120,Math.min(innerHeight-130,y));cross.style.left=aimX+'px';cross.style.top=aimY+'px';$('grid').style.transform=`translate(${(innerWidth/2-aimX)*.04}px,${(innerHeight/2-aimY)*.04}px)`}
 setAim(aimX,aimY);
@@ -214,22 +279,26 @@ addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('deviceorientation',e=>{if(!playing||e.gamma===null)return;if(!gyroBase)gyroBase={g:e.gamma,b:e.beta};const dx=(e.gamma-gyroBase.g)*14,dy=(e.beta-gyroBase.b)*10;setAim(innerWidth/2+dx,innerHeight/2+dy)});
 async function enableGyro(){try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}}
 async function startCamera(){try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('cam').srcObject=s;$('aurora').style.opacity=.18;$('stars').style.opacity=.15;return true}catch(e){$('camNote').textContent='ক্যামেরা পাওয়া যায়নি — অ্যানিমেটেড মোডে খেলা হচ্ছে।';return false}}
-function burst(x,y,color){for(let i=0;i<14;i++){const p=document.createElement('div');p.className='particle';p.style.background=color;p.style.color=color;p.style.left=x+'px';p.style.top=y+'px';document.body.appendChild(p);const a=Math.random()*Math.PI*2,d=40+Math.random()*80;p.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d-4}px,${Math.sin(a)*d-4}px) scale(.2)`,opacity:0}],{duration:480+Math.random()*260,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>p.remove()}}
+function burst(x,y,color,big){
+  const n=big?30:16;
+  for(let i=0;i<n;i++){const p=document.createElement('div');p.className=i%3?'particle':'spark';p.style.background=i%4?'#fff':color;p.style.color=color;p.style.left=x+'px';p.style.top=y+'px';document.body.appendChild(p);const a=Math.random()*Math.PI*2,d=(big?70:45)+Math.random()*(big?150:90);p.animate([{transform:`translate(-50%,-50%) rotate(${a}rad) scale(1)`,opacity:1},{transform:`translate(${Math.cos(a)*d-4}px,${Math.sin(a)*d+34}px) rotate(${a+2}rad) scale(.15)`,opacity:0}],{duration:520+Math.random()*380,easing:'cubic-bezier(.15,.8,.3,1)'}).onfinish=()=>p.remove()}
+  for(let r=0;r<(big?2:1);r++){const ring=document.createElement('div');ring.className='ringfx';ring.style.color=color;ring.style.left=x+'px';ring.style.top=y+'px';ring.style.width='26px';ring.style.height='26px';document.body.appendChild(ring);ring.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:.95},{transform:`translate(-50%,-50%) scale(${big?7:4.4})`,opacity:0}],{duration:460+r*160,delay:r*90,easing:'ease-out'}).onfinish=()=>ring.remove()}
+}
 function spawnEnemy(){
   if(!playing||paused)return;
   const boss=level%3===0&&enemies.length===0&&Math.random()<.45;
   const el=document.createElement('div');el.className='enemy'+(boss?' boss':'');
   const color=colors[Math.floor(Math.random()*colors.length)];el.style.color=color;
   const maxHp=boss?12:(2+Math.floor(level/3)*2);
-  el.innerHTML=`<span class="ring"></span><span class="ring2"></span><span class="sil"><svg viewBox="0 0 60 90"><circle cx="30" cy="14" r="11" fill="rgba(2,6,23,.88)" stroke="currentColor" stroke-width="3"/><circle cx="26" cy="13" r="2.4" fill="#ef4444"/><circle cx="34" cy="13" r="2.4" fill="#ef4444"/><path d="M16 88 L17 40 Q30 28 43 40 L44 88 L35 88 L32 62 L28 62 L25 88 Z" fill="rgba(2,6,23,.9)" stroke="currentColor" stroke-width="3"/><path d="M18 46 L4 66 M42 46 L56 62" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>${boss?'<path d="M18 4 L24 -4 L30 4 L36 -4 L42 4 L40 10 L20 10 Z" fill="#facc15"/>':''}</svg></span><span class="ehp"><i style="width:100%"></i></span>`;
+  const distM=12+Math.floor(Math.random()*68);el.innerHTML=`<span class="dist">${distM}m</span><span class="ring"></span><span class="ring2"></span><span class="sil"><svg viewBox="0 0 60 90"><circle cx="30" cy="14" r="11" fill="rgba(2,6,23,.88)" stroke="currentColor" stroke-width="3"/><circle cx="26" cy="13" r="2.4" fill="#ef4444"/><circle cx="34" cy="13" r="2.4" fill="#ef4444"/><path d="M16 88 L17 40 Q30 28 43 40 L44 88 L35 88 L32 62 L28 62 L25 88 Z" fill="rgba(2,6,23,.9)" stroke="currentColor" stroke-width="3"/><path d="M18 46 L4 66 M42 46 L56 62" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>${boss?'<path d="M18 4 L24 -4 L30 4 L36 -4 L42 4 L40 10 L20 10 Z" fill="#facc15"/>':''}</svg></span><span class="ehp"><i style="width:100%"></i></span>`;
   const yMax=Math.max(200,innerHeight-220);
-  const e={id:++enemySeq,el,x:70+Math.random()*Math.max(60,innerWidth-140),y:175+Math.random()*Math.max(60,yMax-175),vx:(Math.random()<.5?-1:1)*(0.5+level*.12+Math.random()),vy:(Math.random()-.5)*1.2,hp:maxHp,maxHp,boss,color,shootAt:Date.now()+2200+Math.random()*2500};
+  const e={id:++enemySeq,el,x:70+Math.random()*Math.max(60,innerWidth-140),y:175+Math.random()*Math.max(60,yMax-175),vx:(Math.random()<.5?-1:1)*(0.5+level*.12+Math.random()),vy:(Math.random()-.5)*1.2,hp:maxHp,maxHp,boss,color,shootAt:Date.now()+2200+Math.random()*2500,dist:distM};
   el.style.left=e.x+'px';el.style.top=e.y+'px';
   el.addEventListener('pointerdown',ev=>{ev.stopPropagation();setAim(e.x,e.y);shoot()});
   layer.appendChild(el);enemies.push(e);
 }
 function removeEnemy(e){e.el.remove();enemies=enemies.filter(x=>x!==e)}
-function damagePlayer(n){hp-=n;$('hitflash').style.opacity=1;setTimeout(()=>$('hitflash').style.opacity=0,160);hurtSound();if(navigator.vibrate)navigator.vibrate(90);combo=1;updateHud();if(hp<=0)gameOver('💥 হেলথ শেষ!')}
+function damagePlayer(n){hp-=n;shakeFx(n>=14);$('hitflash').style.opacity=1;setTimeout(()=>$('hitflash').style.opacity=0,160);hurtSound();if(navigator.vibrate)navigator.vibrate(90);combo=1;updateHud();if(hp<=0)gameOver('💥 হেলথ শেষ!')}
 function shoot(){
   if(!playing||paused||reloading)return;
   const now=Date.now(),w=WEAPONS[weapon];if(now-lastShot<w.rate)return;
@@ -238,30 +307,32 @@ function shoot(){
   const gw=$('gunWrap');gw.classList.remove('recoil');void gw.offsetWidth;gw.classList.add('recoil');
   const mz=$('muzzle');mz.classList.remove('flash');void mz.offsetWidth;mz.classList.add('flash');
   beam.style.background=`linear-gradient(#fff,${w.color},transparent)`;beam.style.boxShadow=`0 0 16px ${w.color}`;
-  shootSound();if(navigator.vibrate)navigator.vibrate(weapon==='sniper'?70:25);
+  shootSound();shakeFx(weapon==='sniper');if(navigator.vibrate)navigator.vibrate(weapon==='sniper'?70:25);
   const dx=aimX-innerWidth/2,dy=(innerHeight-122)-aimY,len=Math.hypot(dx,dy),ang=Math.atan2(dx,dy);
   beam.style.height=len+'px';beam.style.transform=`translateX(-50%) rotate(${-ang}rad)`;beam.style.left='50%';
   setTimeout(()=>beam.style.height='0',110);
   let best=null,bestD=1e9;
   for(const e of enemies){const d=Math.hypot(e.x-aimX,e.y-aimY),r=e.boss?72:58;if(d<r&&d<bestD){best=e;bestD=d}}
   if(!best){combo=1;showMsg('মিস!','#fca5a5');updateHud();if(ammo[weapon]<=0)setTimeout(reload,180);return}
-  best.hp-=w.dmg;hitSound();burst(best.x,best.y,best.color);
+  const crit=aimY<best.y-16,dmg=w.dmg*(crit?2:1);best.hp-=dmg;hitSound();hitMarker(crit);dmgNum(best.x+(Math.random()*30-15),best.y-34,(crit?'💥 ':'')+'-'+dmg,crit?'#ef4444':'#facc15',crit);burst(best.x,best.y,best.color,best.hp<=0);
   best.el.querySelector('.ehp i').style.width=(best.hp/best.maxHp*100)+'%';
   if(best.hp<=0){
     const pts=(best.boss?300:100)*combo;score+=pts;combo=Math.min(8,combo+1);comboTimer=3;
-    showMsg('+'+pts+(best.boss?' 👑 BOSS DOWN!':''),'#a3e635');removeEnemy(best);
-    if(score>=level*700){level++;timeLeft+=15;hp=Math.min(100,hp+25);showMsg('⭐ লেভেল '+level+'! +15s','#facc15');beep(1046,.2,'sine',.1)}
-  }else showMsg('হিট!','#67e8f9');
+    showMsg('+'+pts+(best.boss?' 👑 BOSS DOWN!':crit?' 🎯 HEADSHOT!':''),'#a3e635');if(best.boss){banner('👑 BOSS DOWN!');shakeFx(true)}removeEnemy(best);
+    if(score>=level*700){level++;timeLeft+=15;hp=Math.min(100,hp+25);showMsg('⭐ লেভেল '+level+'! +15s','#facc15');banner('⭐ LEVEL '+level);beep(1046,.2,'sine',.1)}
+  }else showMsg(crit?'🎯 হেডশট হিট!':'হিট!',crit?'#fca5a5':'#67e8f9');
   updateHud();if(ammo[weapon]<=0)setTimeout(reload,180);
 }
+let fpsN=0,fpsT=performance.now();
 function loop(){
+  fpsN++;const nowMs=performance.now();if(nowMs-fpsT>=600){$('digFps').textContent='FPS '+Math.round(fpsN*1000/(nowMs-fpsT));$('digAim').textContent='AIM '+String(Math.round(aimX)).padStart(3,'0')+'·'+String(Math.round(aimY)).padStart(3,'0')+(scoped?' ·2x':'');fpsN=0;fpsT=nowMs}
   if(playing&&!paused){
     let locked=false;
     for(const e of[...enemies]){
       e.x+=e.vx;e.y+=e.vy;
       if(e.x<55||e.x>innerWidth-55)e.vx*=-1;
       if(e.y<155||e.y>innerHeight-190)e.vy*=-1;
-      e.el.style.left=e.x+'px';e.el.style.top=e.y+'px';
+      e.el.style.left=e.x+'px';e.el.style.top=e.y+'px';if(Math.random()<.01){e.dist=Math.max(6,e.dist+(Math.random()<.5?-1:1));const dl=e.el.querySelector('.dist');if(dl)dl.textContent=e.dist+'m'}
       const on=Math.hypot(e.x-aimX,e.y-aimY)<(e.boss?72:58);
       e.el.classList.toggle('locked',on);if(on)locked=true;
       if(Date.now()>e.shootAt){e.shootAt=Date.now()+2600+Math.random()*2600;damagePlayer(e.boss?14:8);showMsg('⚠ শত্রু গুলি করেছে!','#fca5a5')}
@@ -273,7 +344,7 @@ function loop(){
 requestAnimationFrame(loop);
 function startGame(){
   enemies.forEach(e=>e.el.remove());enemies=[];score=0;level=1;timeLeft=60;hp=100;combo=1;gyroBase=null;
-  weapon='pistol';ammo={pistol:12,rifle:30,sniper:5};reloading=false;lastShot=0;updateWeaponUI();playing=true;paused=false;$('pauseBtn').textContent='⏸ বিরতি';
+  weapon='pistol';ammo={pistol:12,rifle:30,sniper:5};reloading=false;lastShot=0;setScope(false);document.documentElement.style.setProperty('--accent',WEAPONS.pistol.color);updateWeaponUI();playing=true;paused=false;$('pauseBtn').textContent='⏸ বিরতি';
   $('overlay').classList.add('hidden');updateHud();showMsg('🎯 শুরু!','#a3e635');
   clearInterval(spawnTimer);clearInterval(tickTimer);
   spawnEnemy();spawnEnemy();
@@ -296,11 +367,13 @@ const shootBtn=$('shoot');
 shootBtn.addEventListener('pointerdown',e=>{e.preventDefault();shoot();clearInterval(holdTimer);holdTimer=setInterval(shoot,60)});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>shootBtn.addEventListener(ev,()=>clearInterval(holdTimer)));
 $('reloadBtn').onclick=reload;
+$('scopeBtn').onclick=()=>setScope(!scoped);
+$('dayBtn').onclick=()=>{const order=['auto','day','sunset','night'];dayMode=order[(order.indexOf(dayMode)+1)%4];applyDay();showMsg(dayMode==='auto'?'ডে ইফেক্ট: অটো':DAYMODES[dayMode].label+' ইফেক্ট','#fde68a')};
 document.querySelectorAll('.wbtn').forEach(b=>b.onclick=()=>switchWeapon(b.dataset.w));
 $('pauseBtn').onclick=()=>{if(!playing)return;paused=!paused;$('pauseBtn').textContent=paused?'▶ চালু':'⏸ বিরতি';showMsg(paused?'বিরতি':'চলছে!')};
 $('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 শব্দ':'🔇 শব্দ'};
-addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();shoot()}if(e.code==='KeyR')reload();if(e.code==='Digit1')switchWeapon('pistol');if(e.code==='Digit2')switchWeapon('rifle');if(e.code==='Digit3')switchWeapon('sniper')});
-updateHud();updateWeaponUI();showBest();
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();shoot()}if(e.code==='KeyR')reload();if(e.code==='Digit1')switchWeapon('pistol');if(e.code==='Digit2')switchWeapon('rifle');if(e.code==='Digit3')switchWeapon('sniper');if(e.code==='KeyZ')setScope(!scoped)});
+updateHud();updateWeaponUI();showBest();applyDay();setInterval(()=>{if(dayMode==='auto')applyDay()},60000);
 </script>
 </body>
 </html>
