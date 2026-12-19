@@ -43,3 +43,10 @@ Version **2.1.0** — same game in the browser and in the Android app.
 - Camera mode is now truly camera-only: no robot enemies, no 3D arena/background — only the live camera feed with the procedural hands+gun overlay.
 - Person detection restored in camera mode (TensorFlow.js COCO-SSD lite_mobilenet_v2 via CDN, on-device, consent checkbox required, consenting friends only, no upload/recording): bounding boxes mapped through the object-fit:cover crop, top-28% HEAD x2 zone vs body, per-player HP bar, floating HEADSHOT/BODY damage numbers, DOWN + 5s respawn.
 - Fallbacks: camera permission denied shows a clear Bangla message and stays on the menu (no silent arena switch); detector CDN/model failure keeps camera+hands/gun running with a status message. Exit (✕) stops the camera stream and returns to the menu; 3D Arena mode unchanged.
+
+## v2.2.0 — lobby, gun box, gun market, settings
+- Lobby screen: editable player name, level/best score, coin balance, mode buttons, bottom nav (Gun Box / Gun Market / Settings).
+- Coins (localStorage, no real money): earn on robot kills (+20, boss +100), wave clear (+50), camera-mode player DOWN (+30), daily free +100. Starter balance 500.
+- Gun Box inventory: owned weapons + skins, tap to select/equip; in-game weapon bar shows owned weapons only.
+- Gun Market: unlock SMG (800) and Shotgun (1200) plus 5 gun skins (Neon Blue/Gold/Pink/Toxic Green/Royal Purple) that recolor the 3D gun accent/body; insufficient-coins message.
+- Settings: graphics quality Low/Medium/High (pixel ratio + shadows), sound on/off, vibration on/off, aim sensitivity slider, save reset. All persisted.
