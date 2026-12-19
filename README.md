@@ -1,0 +1,31 @@
+# CTH Laser Tag AR 🎯
+
+Original AR-style laser tag game by **MEHEBUB HASAN SHIMUL · CYBER TEAM HELP**.
+Inspired by the laser-tag genre only — no copied code, assets, name or artwork.
+Version **1.2.0** — same game in the browser and in the Android app.
+
+## Features
+- Camera background (getUserMedia, rear camera preferred) with animated aurora fallback if denied
+- Gyro aiming (deviceorientation) + drag aiming + tap-target shooting, green lock-on crosshair
+- Moving targets/enemies, boss every 3rd level, enemy return fire, hit particles
+- Score, combo x8, health, 60s timer, levels (+15s/+25 HP on level up), best score saved
+- WebAudio laser/hit/hurt sounds, vibration, pause (auto-pause when tab hidden), Bangla UI
+- Beautiful glass HUD, animated home card, feature chips, how-to steps, PWA manifest + icon
+
+## Play — browser (Vercel)
+- This repo root is a static site: `index.html` + `icon.svg` + `manifest.json` + `vercel.json`.
+- Deploy: import the repo at vercel.com/new (framework: Other, root directory: `./`, no build command).
+- Camera works on the Vercel HTTPS URL; `vercel.json` sets `Permissions-Policy: camera=(self), gyroscope=(self)`.
+- Locally: open `index.html` (camera needs HTTPS or localhost).
+
+## Play — Android app
+- `android/` is a WebView wrapper (package `com.cyberteamhelp.lasertag`) bundling the exact same
+  `index.html`/`icon.svg`/`manifest.json` from the web version — keep them in sync when editing.
+- Build with GitHub Actions: paste `docs/github-actions-build.yml` into `.github/workflows/build.yml`,
+  then the APK is released as `app-debug.apk` (tag `v1.2.0`).
+- Fullscreen immersive, portrait, keep-screen-on, camera permission requested in-app.
+- Tested target: Redmi Note 12 5G (sunstone). Camera/gyro need real-phone confirmation.
+
+## Honest limits
+- This is camera-overlay AR style, not ARCore plane tracking.
+- No multiplayer yet.

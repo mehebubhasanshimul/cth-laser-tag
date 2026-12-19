@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>CTH Laser Tag AR — ক্যামেরা লেজার ট্যাগ গেম</title>
+<meta name="description" content="CTH Laser Tag AR: মোবাইল ক্যামেরা দিয়ে খেলা লেজার ট্যাগ গেম। জাইরো এইম, বস লেভেল, কম্বো স্কোর — ব্রাউজার ও Android অ্যাপে। MEHEBUB HASAN SHIMUL · CYBER TEAM HELP">
+<meta name="theme-color" content="#030712">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CTH Laser Tag AR">
+<meta property="og:description" content="ক্যামেরা দিয়ে লেজার ট্যাগ খেলো — জাইরো এইম, বস লেভেল, কম্বো স্কোর।">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#030712;color:#fff;font-family:system-ui,'Noto Sans Bengali',sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:
+ radial-gradient(600px 400px at 15% 10%,rgba(34,211,238,.35),transparent 60%),
+ radial-gradient(700px 500px at 85% 85%,rgba(217,70,239,.28),transparent 60%),
+ radial-gradient(circle at 50% 35%,#164e63,#030712 72%)}
+#aurora{position:fixed;inset:-20%;pointer-events:none;opacity:.55;background:
+ radial-gradient(420px 260px at 25% 30%,rgba(34,211,238,.28),transparent 65%),
+ radial-gradient(480px 300px at 75% 70%,rgba(163,230,53,.16),transparent 65%),
+ radial-gradient(380px 260px at 60% 15%,rgba(240,171,252,.20),transparent 65%);
+ animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-2%,-1%) scale(1)}to{transform:translate(2%,2%) scale(1.06)}}
+#stars{position:fixed;inset:0;pointer-events:none;opacity:.7;background-image:
+ radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 32% 68%,#a5f3fc,transparent),
+ radial-gradient(1.5px 1.5px at 58% 14%,#fff,transparent),radial-gradient(1px 1px at 74% 44%,#fbcfe8,transparent),
+ radial-gradient(1.5px 1.5px at 88% 78%,#fff,transparent),radial-gradient(1px 1px at 44% 88%,#bef264,transparent),
+ radial-gradient(1px 1px at 6% 82%,#a5f3fc,transparent),radial-gradient(1.5px 1.5px at 95% 10%,#fff,transparent)}
+#shade{position:fixed;inset:0;background:linear-gradient(180deg,rgba(2,6,23,.55),transparent 30%,transparent 62%,rgba(2,6,23,.7));pointer-events:none}
+#grid{position:fixed;inset:-10%;background:repeating-linear-gradient(0deg,transparent 0 47px,rgba(34,211,238,.11) 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(34,211,238,.11) 48px);pointer-events:none;transition:transform .12s linear}
+#hud{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:10px;right:10px;display:flex;gap:8px;z-index:5;max-width:640px;margin:0 auto}
+.pill{flex:1;background:rgba(2,6,23,.66);border:1px solid rgba(34,211,238,.5);border-radius:16px;padding:8px 6px;text-align:center;backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.pill small{display:block;color:#67e8f9;font-size:11px;letter-spacing:.06em}.pill b{font-size:20px;font-variant-numeric:tabular-nums}
+#hpwrap{position:fixed;top:calc(env(safe-area-inset-top) + 84px);left:14px;right:14px;max-width:612px;margin:0 auto;height:14px;border:1px solid rgba(34,211,238,.8);border-radius:99px;overflow:hidden;background:rgba(0,0,0,.55);z-index:5;box-shadow:0 0 14px rgba(34,211,238,.35)}
+#hp{height:100%;width:100%;background:linear-gradient(90deg,#22c55e,#a3e635);transition:width .25s}
+#targetLayer{position:fixed;inset:0;z-index:3}
+.enemy{position:absolute;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;display:grid;place-items:center;filter:drop-shadow(0 0 14px currentColor);animation:bob .7s ease-in-out infinite alternate;cursor:pointer}
+.enemy .ring{position:absolute;inset:0;border-radius:50%;border:4px solid currentColor;opacity:.92}
+.enemy .ring2{position:absolute;inset:15px;border-radius:50%;border:3px dashed currentColor;animation:spin 3s linear infinite}
+.enemy .core{width:34px;height:34px;border-radius:50%;background:currentColor;display:grid;place-items:center;font-size:19px;box-shadow:0 0 22px currentColor}
+.enemy .ehp{position:absolute;bottom:-12px;left:8px;right:8px;height:6px;background:rgba(0,0,0,.6);border-radius:99px;overflow:hidden}
+.enemy .ehp i{display:block;height:100%;background:#facc15;transition:width .15s}
+.enemy.boss{width:124px;height:124px;margin:-62px 0 0 -62px}
+.enemy.locked .ring{box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 26px currentColor}
+@keyframes bob{from{transform:translateY(-6px) scale(.97)}to{transform:translateY(7px) scale(1.03)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#cross{position:fixed;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;z-index:6;pointer-events:none;filter:drop-shadow(0 0 8px #22d3ee);transition:filter .12s}
+#cross:before,#cross:after{content:"";position:absolute;background:#22d3ee;transition:background .12s}
+#cross:before{left:50%;top:0;width:2px;height:100%;transform:translateX(-50%)}
+#cross:after{top:50%;left:0;height:2px;width:100%;transform:translateY(-50%)}
+#cross i{position:absolute;inset:12px;border:2px solid #22d3ee;border-radius:50%;transition:border-color .12s,transform .12s}
+#cross b{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;background:#f0abfc;border-radius:50%}
+#cross.lock{filter:drop-shadow(0 0 12px #a3e635)}
+#cross.lock:before,#cross.lock:after{background:#a3e635}
+#cross.lock i{border-color:#a3e635;transform:scale(.86)}
+#beam{position:fixed;left:50%;bottom:122px;width:4px;height:0;background:linear-gradient(#fff,#22d3ee,transparent);transform-origin:bottom;z-index:6;pointer-events:none;border-radius:99px;box-shadow:0 0 16px #22d3ee}
+.particle{position:fixed;width:8px;height:8px;border-radius:50%;z-index:8;pointer-events:none;box-shadow:0 0 10px currentColor}
+#controls{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;justify-content:space-between;align-items:flex-end;padding:0 18px;z-index:7;max-width:640px;margin:0 auto}
+.btn{border:1px solid rgba(103,232,249,.7);background:rgba(2,6,23,.72);color:#fff;border-radius:18px;padding:13px 16px;font-weight:700;font-size:15px;backdrop-filter:blur(10px);box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.btn:active{transform:scale(.96)}
+#shoot{width:106px;height:106px;border-radius:50%;font-size:19px;font-weight:900;color:#fff;background:radial-gradient(circle at 35% 30%,#f0abfc,#db2777 55%,#701a3a);border:3px solid #fbcfe8;box-shadow:0 0 30px rgba(219,39,119,.8),0 12px 28px rgba(0,0,0,.5)}
+#shoot:active{transform:scale(.93)}
+#msg{position:fixed;left:50%;top:23%;transform:translateX(-50%);z-index:8;font-size:30px;font-weight:900;text-shadow:0 2px 14px #000;opacity:0;transition:.2s;white-space:nowrap;pointer-events:none}
+#overlay{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(2,6,23,.62);backdrop-filter:blur(7px);padding:16px;overflow-y:auto}
+.card{max-width:470px;width:100%;text-align:center;background:linear-gradient(160deg,rgba(8,47,73,.95),rgba(49,10,101,.95));border:1px solid rgba(34,211,238,.85);border-radius:30px;padding:24px 20px 20px;box-shadow:0 0 44px rgba(34,211,238,.35),0 24px 60px rgba(0,0,0,.55);animation:rise .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes rise{from{transform:translateY(26px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.logo{width:92px;height:92px;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle at 35% 30%,rgba(103,232,249,.5),rgba(2,6,23,.2) 65%);border:2px solid rgba(103,232,249,.8);box-shadow:0 0 30px rgba(34,211,238,.55),inset 0 0 24px rgba(34,211,238,.35);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.card h1{margin:6px 0 2px;font-size:34px;line-height:1.15;background:linear-gradient(90deg,#67e8f9,#a3e635,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{color:#a5f3fc;font-size:14px;margin:0 0 6px}
+.card p{color:#cbd5e1;line-height:1.55;margin:8px 0}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
+.chip{font-size:12.5px;font-weight:700;color:#cffafe;background:rgba(34,211,238,.14);border:1px solid rgba(103,232,249,.55);border-radius:99px;padding:6px 11px}
+.steps{display:flex;gap:8px;margin:14px 0 2px}
+.step{flex:1;background:rgba(2,6,23,.45);border:1px solid rgba(103,232,249,.3);border-radius:16px;padding:10px 6px;font-size:12.5px;color:#e2e8f0;line-height:1.4}
+.step b{display:block;font-size:19px;margin-bottom:2px}
+#bestLine{color:#fde68a;font-weight:800;margin:10px 0 0}
+.big{width:100%;padding:16px;border:0;border-radius:18px;font-size:19px;font-weight:900;color:#082f49;background:linear-gradient(90deg,#22d3ee,#a3e635);margin-top:12px;box-shadow:0 10px 26px rgba(34,211,238,.4)}
+.big:active{transform:scale(.98)}
+.ghost{width:100%;padding:13px;border-radius:18px;font-size:16px;font-weight:700;color:#fff;background:rgba(255,255,255,.04);border:1px solid #67e8f9;margin-top:10px}
+.ghost:active{transform:scale(.98)}
+.brand{margin-top:16px;color:#67e8f9;font-size:12px;letter-spacing:.12em}
+.ver{color:#94a3b8;font-size:11px;margin-top:4px;letter-spacing:.08em}
+.hidden{display:none!important}
+#hitflash{position:fixed;inset:0;background:radial-gradient(circle,transparent 45%,rgba(239,68,68,.55));opacity:0;pointer-events:none;z-index:9;transition:opacity .15s;pointer-events:none}
+@media (max-height:640px){.logo{width:70px;height:70px;font-size:42px}.card h1{font-size:28px}.steps{display:none}}
+@media (prefers-reduced-motion:reduce){#aurora,.logo,.enemy,.enemy .ring2{animation:none}}
+</style>
+</head>
+<body>
+<video id="cam" autoplay playsinline muted></video>
+<div id="aurora"></div><div id="stars"></div>
+<div id="grid"></div><div id="shade"></div>
+<div id="targetLayer"></div>
+<div id="hud">
+  <div class="pill"><small>স্কোর</small><b id="score">0</b></div>
+  <div class="pill"><small>লেভেল</small><b id="level">1</b></div>
+  <div class="pill"><small>সময়</small><b id="time">60</b></div>
+  <div class="pill"><small>কম্বো</small><b id="combo">x1</b></div>
+</div>
+<div id="hpwrap"><div id="hp"></div></div>
+<div id="cross"><i></i><b></b></div><div id="beam"></div><div id="msg"></div><div id="hitflash"></div>
+<div id="controls">
+  <button class="btn" id="pauseBtn">⏸ বিরতি</button>
+  <button id="shoot">🔫<br>শুট</button>
+  <button class="btn" id="soundBtn">🔊 শব্দ</button>
+</div>
+<div id="overlay">
+  <div class="card">
+    <div class="logo">🎯</div>
+    <h1>CTH Laser Tag AR</h1>
+    <p class="tagline">ক্যামেরা দিয়ে আসল জায়গায় লেজার ট্যাগ খেলো!</p>
+    <div class="chips"><span class="chip">📷 ক্যামেরা AR</span><span class="chip">🧭 জাইরো এইম</span><span class="chip">👑 বস লেভেল</span><span class="chip">🔥 কম্বো x8</span></div>
+    <p id="howText">ক্যামেরার সামনে টার্গেট আসবে। ফোন ঘুরিয়ে বা স্ক্রিন টেনে এইম করো, ক্রসহেয়ার সবুজ (লক-অন) হলে <b>শুট</b> চাপো। সরাসরি টার্গেটে ট্যাপও করা যাবে।</p>
+    <div class="steps">
+      <div class="step"><b>1️⃣</b>ক্যামেরা চালু করো</div>
+      <div class="step"><b>2️⃣</b>ফোন ঘুরিয়ে এইম করো</div>
+      <div class="step"><b>3️⃣</b>লক হলে শুট করো</div>
+    </div>
+    <p id="bestLine" class="hidden"></p>
+    <p id="camNote">ক্যামেরা না দিলেও অ্যানিমেটেড ব্যাকগ্রাউন্ডে খেলা যাবে।</p>
+    <button class="big" id="startBtn">▶ ক্যামেরা দিয়ে খেলা শুরু</button>
+    <button class="ghost" id="noCamBtn">ক্যামেরা ছাড়া খেলো</button>
+    <div class="brand">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP</div>
+    <div class="ver">v1.2.0 · ব্রাউজার + Android অ্যাপ</div>
+  </div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const layer=$('targetLayer'),cross=$('cross'),beam=$('beam');
+let playing=false,paused=false,sound=true,score=0,level=1,timeLeft=60,hp=100,combo=1,comboTimer=0;
+let enemies=[],spawnTimer=null,tickTimer=null,enemySeq=0,aimX=innerWidth/2,aimY=innerHeight/2,gyroBase=null;
+let audio=null;
+const colors=['#f472b6','#22d3ee','#a3e635','#facc15','#c084fc','#fb923c'];
+const faces=['👾','🤖','👽','🎯','🛸'];
+function beep(f,d=.12,type='square',g=.08){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),v=audio.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,audio.currentTime);v.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(v).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
+function shootSound(){beep(880,.08,'sawtooth',.06);setTimeout(()=>beep(320,.12,'sawtooth',.05),45)}
+function hitSound(){beep(1320,.1,'sine',.09);setTimeout(()=>beep(1760,.14,'sine',.08),70)}
+function hurtSound(){beep(140,.25,'triangle',.1)}
+function showMsg(t,color='#fff'){const m=$('msg');m.textContent=t;m.style.color=color;m.style.opacity=1;clearTimeout(showMsg.t);showMsg.t=setTimeout(()=>m.style.opacity=0,850)}
+function updateHud(){$('score').textContent=score;$('level').textContent=level;$('time').textContent=Math.max(0,Math.ceil(timeLeft));$('combo').textContent='x'+combo;$('hp').style.width=Math.max(0,hp)+'%';$('hp').style.background=hp>45?'linear-gradient(90deg,#22c55e,#a3e635)':'linear-gradient(90deg,#ef4444,#f97316)'}
+function showBest(){const best=+(localStorage.getItem('cthLaserBest')||0);if(best>0){$('bestLine').textContent='🏆 সেরা স্কোর: '+best;$('bestLine').classList.remove('hidden')}}
+function setAim(x,y){aimX=Math.max(30,Math.min(innerWidth-30,x));aimY=Math.max(120,Math.min(innerHeight-130,y));cross.style.left=aimX+'px';cross.style.top=aimY+'px';$('grid').style.transform=`translate(${(innerWidth/2-aimX)*.04}px,${(innerHeight/2-aimY)*.04}px)`}
+setAim(aimX,aimY);
+addEventListener('resize',()=>setAim(innerWidth/2,innerHeight/2));
+let dragging=false;
+addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.target.closest('.enemy')||e.target.closest('#overlay'))return;dragging=true;setAim(e.clientX,e.clientY)});
+addEventListener('pointermove',e=>{if(dragging)setAim(e.clientX,e.clientY)});
+addEventListener('pointerup',()=>dragging=false);
+addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('deviceorientation',e=>{if(!playing||e.gamma===null)return;if(!gyroBase)gyroBase={g:e.gamma,b:e.beta};const dx=(e.gamma-gyroBase.g)*14,dy=(e.beta-gyroBase.b)*10;setAim(innerWidth/2+dx,innerHeight/2+dy)});
+async function enableGyro(){try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}}
+async function startCamera(){try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('cam').srcObject=s;$('aurora').style.opacity=.18;$('stars').style.opacity=.15;return true}catch(e){$('camNote').textContent='ক্যামেরা পাওয়া যায়নি — অ্যানিমেটেড মোডে খেলা হচ্ছে।';return false}}
+function burst(x,y,color){for(let i=0;i<14;i++){const p=document.createElement('div');p.className='particle';p.style.background=color;p.style.color=color;p.style.left=x+'px';p.style.top=y+'px';document.body.appendChild(p);const a=Math.random()*Math.PI*2,d=40+Math.random()*80;p.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d-4}px,${Math.sin(a)*d-4}px) scale(.2)`,opacity:0}],{duration:480+Math.random()*260,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>p.remove()}}
+function spawnEnemy(){
+  if(!playing||paused)return;
+  const boss=level%3===0&&enemies.length===0&&Math.random()<.45;
+  const el=document.createElement('div');el.className='enemy'+(boss?' boss':'');
+  const color=colors[Math.floor(Math.random()*colors.length)];el.style.color=color;
+  const maxHp=boss?5:1+Math.floor(level/3);
+  el.innerHTML=`<span class="ring"></span><span class="ring2"></span><span class="core">${boss?'👑':faces[Math.floor(Math.random()*faces.length)]}</span><span class="ehp"><i style="width:100%"></i></span>`;
+  const yMax=Math.max(200,innerHeight-220);
+  const e={id:++enemySeq,el,x:70+Math.random()*Math.max(60,innerWidth-140),y:175+Math.random()*Math.max(60,yMax-175),vx:(Math.random()<.5?-1:1)*(0.5+level*.12+Math.random()),vy:(Math.random()-.5)*1.2,hp:maxHp,maxHp,boss,color,shootAt:Date.now()+2200+Math.random()*2500};
+  el.style.left=e.x+'px';el.style.top=e.y+'px';
+  el.addEventListener('pointerdown',ev=>{ev.stopPropagation();setAim(e.x,e.y);shoot()});
+  layer.appendChild(el);enemies.push(e);
+}
+function removeEnemy(e){e.el.remove();enemies=enemies.filter(x=>x!==e)}
+function damagePlayer(n){hp-=n;$('hitflash').style.opacity=1;setTimeout(()=>$('hitflash').style.opacity=0,160);hurtSound();if(navigator.vibrate)navigator.vibrate(90);combo=1;updateHud();if(hp<=0)gameOver('💥 হেলথ শেষ!')}
+function shoot(){
+  if(!playing||paused)return;shootSound();if(navigator.vibrate)navigator.vibrate(25);
+  const dx=aimX-innerWidth/2,dy=(innerHeight-122)-aimY,len=Math.hypot(dx,dy),ang=Math.atan2(dx,dy);
+  beam.style.height=len+'px';beam.style.transform=`translateX(-50%) rotate(${-ang}rad)`;beam.style.left='50%';
+  setTimeout(()=>beam.style.height='0',110);
+  let best=null,bestD=1e9;
+  for(const e of enemies){const d=Math.hypot(e.x-aimX,e.y-aimY),r=e.boss?72:58;if(d<r&&d<bestD){best=e;bestD=d}}
+  if(!best){combo=1;showMsg('মিস!','#fca5a5');updateHud();return}
+  best.hp--;hitSound();burst(best.x,best.y,best.color);
+  best.el.querySelector('.ehp i').style.width=(best.hp/best.maxHp*100)+'%';
+  if(best.hp<=0){
+    const pts=(best.boss?300:100)*combo;score+=pts;combo=Math.min(8,combo+1);comboTimer=3;
+    showMsg('+'+pts+(best.boss?' 👑 BOSS DOWN!':''),'#a3e635');removeEnemy(best);
+    if(score>=level*700){level++;timeLeft+=15;hp=Math.min(100,hp+25);showMsg('⭐ লেভেল '+level+'! +15s','#facc15');beep(1046,.2,'sine',.1)}
+  }else showMsg('হিট!','#67e8f9');
+  updateHud();
+}
+function loop(){
+  if(playing&&!paused){
+    let locked=false;
+    for(const e of[...enemies]){
+      e.x+=e.vx;e.y+=e.vy;
+      if(e.x<55||e.x>innerWidth-55)e.vx*=-1;
+      if(e.y<155||e.y>innerHeight-190)e.vy*=-1;
+      e.el.style.left=e.x+'px';e.el.style.top=e.y+'px';
+      const on=Math.hypot(e.x-aimX,e.y-aimY)<(e.boss?72:58);
+      e.el.classList.toggle('locked',on);if(on)locked=true;
+      if(Date.now()>e.shootAt){e.shootAt=Date.now()+2600+Math.random()*2600;damagePlayer(e.boss?14:8);showMsg('⚠ শত্রু গুলি করেছে!','#fca5a5')}
+    }
+    cross.classList.toggle('lock',locked);
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+function startGame(){
+  enemies.forEach(e=>e.el.remove());enemies=[];score=0;level=1;timeLeft=60;hp=100;combo=1;gyroBase=null;
+  playing=true;paused=false;$('pauseBtn').textContent='⏸ বিরতি';
+  $('overlay').classList.add('hidden');updateHud();showMsg('🎯 শুরু!','#a3e635');
+  clearInterval(spawnTimer);clearInterval(tickTimer);
+  spawnEnemy();spawnEnemy();
+  spawnTimer=setInterval(()=>{if(enemies.length<Math.min(3+level,7))spawnEnemy()},Math.max(650,1500-level*110));
+  tickTimer=setInterval(()=>{if(!playing||paused)return;timeLeft-=.25;if(comboTimer>0){comboTimer-=.25;if(comboTimer<=0)combo=1}updateHud();if(timeLeft<=0)gameOver('⏰ সময় শেষ!')},250);
+}
+function gameOver(title){
+  playing=false;clearInterval(spawnTimer);clearInterval(tickTimer);cross.classList.remove('lock');
+  const best=+(localStorage.getItem('cthLaserBest')||0);if(score>best)localStorage.setItem('cthLaserBest',score);
+  $('overlay').classList.remove('hidden');
+  document.querySelector('.card h1').textContent=title;
+  $('howText').innerHTML=`স্কোর: <b>${score}</b> · লেভেল: <b>${level}</b>`;
+  showBest();
+  $('startBtn').textContent='↻ আবার খেলো (ক্যামেরা)';
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&!paused)$('pauseBtn').click()});
+$('startBtn').onclick=async()=>{await enableGyro();await startCamera();startGame()};
+$('noCamBtn').onclick=async()=>{await enableGyro();startGame()};
+$('shoot').onclick=shoot;
+$('pauseBtn').onclick=()=>{if(!playing)return;paused=!paused;$('pauseBtn').textContent=paused?'▶ চালু':'⏸ বিরতি';showMsg(paused?'বিরতি':'চলছে!')};
+$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 শব্দ':'🔇 শব্দ'};
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();shoot()}});
+updateHud();showBest();
+</script>
+</body>
+</html>

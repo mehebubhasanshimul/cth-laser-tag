@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.cyberteamhelp.lasertag'
+  compileSdk 34
+  defaultConfig { applicationId 'com.cyberteamhelp.lasertag'; minSdk 24; targetSdk 34; versionCode 3; versionName '1.2.0' }
+  buildTypes { release { minifyEnabled false } }
+}
