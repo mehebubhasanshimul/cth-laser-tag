@@ -36,10 +36,20 @@ h1{margin:0;font-size:34px;background:linear-gradient(90deg,#22d3ee,#a3e635,#f47
 .ghost{width:100%;padding:13px;border-radius:16px;font-size:16px;font-weight:800;color:#e0f2fe;background:rgba(8,47,73,.8);border:1px solid rgba(34,211,238,.55);margin:6px 0}
 .credit{margin-top:14px;color:#94a3b8;font-size:12px;font-weight:700;letter-spacing:.06em}
 #err{color:#fda4af;min-height:20px;font-size:13px}.hidden{display:none!important}
+#detect{position:fixed;inset:0;z-index:3;pointer-events:none;display:none}
+#camStatus{left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translateX(-50%);font-size:13px;white-space:nowrap;display:none}
+#exitCam{right:12px;top:calc(env(safe-area-inset-top,0px) + 104px);width:46px;height:46px;font-size:19px;display:none}
+.consent{display:flex;gap:9px;align-items:flex-start;text-align:left;background:rgba(8,47,73,.75);border:1px solid rgba(34,211,238,.45);border-radius:14px;padding:11px 12px;margin:8px 0;font-size:13px;line-height:1.5;color:#e0f2fe}
+.consent input{width:20px;height:20px;flex:0 0 auto;margin-top:1px}
+.dmg{position:fixed;z-index:7;font-weight:1000;pointer-events:none;text-shadow:0 2px 10px #000;transform:translate(-50%,-50%);animation:dmgUp 1s ease-out forwards}
+@keyframes dmgUp{0%{opacity:0;margin-top:16px}15%{opacity:1}100%{opacity:0;margin-top:-56px}}
+body.camMode #joy,body.camMode #jump,body.camMode #wavePill{display:none}
+body.camMode #cross{color:#f472b6;text-shadow:0 0 14px #db2777}
 </style></head><body>
-<video id="cam" autoplay playsinline muted></video><div id="gl"></div>
+<video id="cam" autoplay playsinline muted></video><canvas id="detect"></canvas><div id="gl"></div>
 <div class="hud" id="top"><div class="pill">❤️ <span id="hpTxt">100</span><div id="hpWrap"><div id="hp"></div></div></div>
-<div class="pill">⭐ <span id="score">0</span></div><div class="pill">🌊 Wave <span id="wave">1</span></div></div>
+<div class="pill">⭐ <span id="score">0</span></div><div class="pill" id="wavePill">🌊 Wave <span id="wave">1</span></div></div>
+<div class="hud pill" id="camStatus"></div><button class="btn" id="exitCam" title="মেনু">✕</button>
 <div class="hud" id="cross">⊕</div><div class="hud" id="msg"></div>
 <div class="hud" id="ammo"><span id="ammoN">12</span><small id="wname">পিস্তল</small></div>
 <div id="joy"><div id="stick"></div></div>
@@ -48,8 +58,9 @@ h1{margin:0;font-size:34px;background:linear-gradient(90deg,#22d3ee,#a3e635,#f47
 <div id="menu"><div class="card"><h1>CTH LASER TAG 3D</h1>
 <div class="sub">Full 3D FPS Arena — শত্রু রোবট আসবে, হেডশটে ডাবল ড্যামেজ!<br>বাম জয়স্টিক = হাঁটা · স্ক্রিন টেনে = তাকানো · 🔥 = গুলি</div>
 <button class="big" id="play3d">▶ 3D ARENA খেলো</button>
-<button class="ghost" id="playCam">📷 ক্যামেরা মোড (ঐচ্ছিক)</button>
-<div id="err"></div><div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.0.0</div>
+<label class="consent"><input type="checkbox" id="consent"><span>ক্যামেরা মোড শুধু <b>সম্মত বন্ধুদের</b> সাথে খেলবো। মানুষ ডিটেকশন ফোনেই হয়, ভিডিও আপলোড/রেকর্ড হয় না।</span></label>
+<button class="ghost" id="playCam">📷 ক্যামেরা মোড — মানুষ ডিটেক্ট + হাত/গান</button>
+<div id="err"></div><div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.1.0</div>
 </div></div>
 <script type="module">
 const $=id=>document.getElementById(id);
@@ -123,7 +134,7 @@ function burst(pos,color,n=22){for(let i=0;i<n;i++){const m=new THREE.Mesh(new T
 const weapons=[{name:'পিস্তল',dmg:3,rate:260,mag:12,reload:900,color:0x22d3ee,auto:false},
 {name:'রাইফেল',dmg:2,rate:110,mag:30,reload:1300,color:0xa3e635,auto:true},
 {name:'স্নাইপার',dmg:14,rate:950,mag:5,reload:1800,color:0xf472b6,auto:false}];
-let wi=0,ammo=12,reloading=false,lastShot=0,playing=false,firing=false;
+let wi=0,ammo=12,reloading=false,lastShot=0,playing=false,firing=false,mode='arena',camStream=null,detModel=null,detTimer=null,detBusy=false;const tracks=[];let trackSeq=0;
 let AC;function beep(f,d=.08,type='square',v=.12){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 function showMsg(t){$('msg').textContent=t;clearTimeout(showMsg.t);showMsg.t=setTimeout(()=>$('msg').textContent='',1600)}
 function hud(){$('score').textContent=player.score;$('wave').textContent=player.wave;$('hpTxt').textContent=Math.max(0,Math.ceil(player.hp));
@@ -141,6 +152,7 @@ function shoot(){
  if(ammo<=0){reload();return}ammo--;
  beep(wi===2?160:900,.09,'sawtooth',.16);navigator.vibrate&&navigator.vibrate(18);
  flash.intensity=26;flashMesh.material.opacity=.95;gun.position.z=-.66;gun.rotation.x=.09;
+ if(mode==='camera'){camShoot(w);if(ammo===0)setTimeout(reload,250);hud();return}
  ray.setFromCamera({x:0,y:0},camera);
  const meshes=[];enemies.forEach(e=>{if(!e.dead)e.g.traverse(o=>{if(o.isMesh)meshes.push(o)})});
  const hit=ray.intersectObjects(meshes,false)[0];
@@ -174,12 +186,102 @@ joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;try{joy.setPointerCaptu
 joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});
 function joyEnd(e){if(e.pointerId===joyId){joyId=null;joyVec={x:0,y:0};stick.style.transform=''}}
 joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
+
+// ===== Camera mode: camera background only, hands+gun overlay, person detection =====
+function setArenaVisible(v){scene.traverse(o=>{if(o===scene||o===camera)return;
+ let n=o,inGun=false;while(n){if(n===gun){inGun=true;break}n=n.parent}
+ if(o.isMesh||o.isLine||o.isPoints)o.visible=v||inGun});
+ scene.background=v?new THREE.Color(0x0a2a44):null;scene.fog=v?new THREE.Fog(0x071a2e,35,95):null;
+ renderer.setClearColor(0x000000,v?1:0)}
+function camStatus(t){const el=$('camStatus');el.textContent=t;el.style.display=t?'block':'none'}
+function loadScript(src){return new Promise((res,rej)=>{const sc=document.createElement('script');
+ sc.src=src;sc.onload=res;sc.onerror=()=>rej(new Error(src));document.head.appendChild(sc)})}
+async function loadDetector(){
+ if(detModel)return detModel;
+ await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js');
+ await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js');
+ detModel=await window.cocoSsd.load({base:'lite_mobilenet_v2'});return detModel}
+function mapBox(b){const v=$('cam'),vw=innerWidth,vh=innerHeight;
+ const iw=v.videoWidth||vw,ih=v.videoHeight||vh,sc=Math.max(vw/iw,vh/ih);
+ const ox=(vw-iw*sc)/2,oy=(vh-ih*sc)/2;
+ return{x:b[0]*sc+ox,y:b[1]*sc+oy,w:b[2]*sc,h:b[3]*sc}}
+function drawTracks(){const c=$('detect'),ctx=c.getContext('2d');
+ c.width=innerWidth;c.height=innerHeight;ctx.clearRect(0,0,c.width,c.height);
+ const now=performance.now();
+ for(const t of tracks){if(now-t.seen>900)continue;const b=t.box,down=now<t.downUntil;
+  ctx.lineWidth=3;ctx.strokeStyle=down?'#64748b':'#22d3ee';
+  ctx.strokeRect(b.x,b.y,b.w,b.h);
+  ctx.fillStyle='rgba(219,39,119,.28)';ctx.fillRect(b.x,b.y,b.w,b.h*.28);
+  ctx.strokeStyle='#f472b6';ctx.beginPath();ctx.moveTo(b.x,b.y+b.h*.28);ctx.lineTo(b.x+b.w,b.y+b.h*.28);ctx.stroke();
+  ctx.font='900 13px system-ui';ctx.fillStyle='#fff';
+  ctx.fillText((down?'DOWN ':'P'+t.id+' ')+Math.round(t.score*100)+'%',b.x+4,Math.max(14,b.y-6));
+  ctx.fillStyle='#fda4af';ctx.fillText('HEAD x2',b.x+4,b.y+16);
+  ctx.fillStyle='rgba(2,6,23,.75)';ctx.fillRect(b.x,b.y+b.h+5,b.w,9);
+  ctx.fillStyle=down?'#64748b':(t.hp>10?'#22c55e':'#ef4444');
+  ctx.fillRect(b.x,b.y+b.h+5,b.w*Math.max(0,t.hp)/30,9)}}
+function updateTracks(preds){const now=performance.now();
+ for(const pr of preds){const box=mapBox(pr.bbox);
+  let best=null,bd=1e9;
+  for(const t of tracks){const d=Math.hypot(t.box.x+t.box.w/2-(box.x+box.w/2),t.box.y+t.box.h/2-(box.y+box.h/2));
+   if(d<bd){bd=d;best=t}}
+  if(best&&bd<Math.max(90,box.w)){best.box=box;best.score=pr.score;best.seen=now;
+   if(now>=best.downUntil&&best.hp<=0)best.hp=30}
+  else tracks.push({id:++trackSeq,box,score:pr.score,hp:30,seen:now,downUntil:0})}
+ for(let i=tracks.length-1;i>=0;i--)if(now-tracks[i].seen>2500)tracks.splice(i,1);
+ drawTracks()}
+async function detectLoop(){if(mode!=='camera'||detBusy||!detModel)return;detBusy=true;
+ try{const v=$('cam');
+  if(v.readyState>=2){const preds=await detModel.detect(v);
+   updateTracks(preds.filter(x=>x.class==='person'&&x.score>=.45));
+   const alive=tracks.filter(t=>performance.now()-t.seen<900&&performance.now()>=t.downUntil).length;
+   camStatus(alive?('👥 '+alive+' জন ধরা পড়েছে — ক্রসহেয়ার মাথায় রেখে গুলি করো'):'👀 মানুষ খুঁজছি… বন্ধুকে ক্যামেরার সামনে আনো')}
+ }catch(e){camStatus('⚠️ ডিটেকশন থেমেছে — ক্যামেরা+গান চলছে, ইন্টারনেট চেক করো')}
+ detBusy=false}
+function dmgPop(x,y,text,color,size){const d=document.createElement('div');d.className='dmg';
+ d.textContent=text;d.style.left=x+'px';d.style.top=y+'px';d.style.color=color;d.style.fontSize=size+'px';
+ document.body.appendChild(d);setTimeout(()=>d.remove(),1050)}
+function camShoot(w){const cx=innerWidth/2,cy=innerHeight/2,now=performance.now();
+ const t=tracks.filter(x=>now-x.seen<1200&&now>=x.downUntil)
+  .find(x=>cx>=x.box.x&&cx<=x.box.x+x.box.w&&cy>=x.box.y&&cy<=x.box.y+x.box.h);
+ if(!t){dmgPop(cx,cy-40,'MISS','#cbd5e1',18);return}
+ const head=cy<=t.box.y+t.box.h*.28,dmg=w.dmg*(head?2:1);
+ t.hp-=dmg;const pts=head?100:50;player.score+=pts;
+ dmgPop(cx,cy-46,(head?'💥 HEADSHOT ':'🎯 BODY ')+'-'+dmg+'  +'+pts,head?'#f87171':'#fbbf24',head?30:23);
+ showMsg(head?'💥 HEADSHOT +100':'🎯 BODY SHOT +50');beep(head?1300:850,.08);
+ navigator.vibrate&&navigator.vibrate(head?45:25);
+ if(t.hp<=0){t.downUntil=now+5000;player.score+=150;
+  dmgPop(cx,cy-96,'🏆 P'+t.id+' DOWN +150','#a3e635',28);showMsg('🏆 DOWN! ৫ সেকেন্ডে আবার উঠবে')}
+ drawTracks()}
+function stopCamera(){if(detTimer)clearInterval(detTimer);detTimer=null;
+ if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
+ $('cam').style.display='none';$('detect').style.display='none';camStatus('');
+ $('exitCam').style.display='none';document.body.classList.remove('camMode');tracks.length=0}
+$('exitCam').onclick=()=>{playing=false;mode='arena';stopCamera();setArenaVisible(true);
+ gun.position.set(.34,-.34,-.75);gun.scale.setScalar(1);$('menu').classList.remove('hidden')};
+window.__cthCam={tracks,updateTracks,camShoot,drawTracks,
+ testStart(){mode='camera';playing=true;document.body.classList.add('camMode');
+  setArenaVisible(false);gun.position.set(.12,-.34,-.72);gun.scale.setScalar(.72);$('menu').classList.add('hidden');
+  $('detect').style.display='block';$('exitCam').style.display='block';hud()}};
+
 async function start(cam){
- if(cam){try{
+ $('err').textContent='';
+ if(cam){
+  if(!$('consent').checked){$('err').textContent='আগে সম্মতির বক্সে টিক দাও — শুধু সম্মত বন্ধুদের সাথে খেলো।';return}
+  try{
    if(window.AndroidBridge&&AndroidBridge.requestCamera)AndroidBridge.requestCamera();
-   const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
-   $('cam').srcObject=s;$('cam').style.display='block';scene.background=null;scene.fog=null;renderer.setClearColor(0,0);
- }catch(e){$('err').textContent='ক্যামেরা পাওয়া যায়নি — 3D Arena মোডে খেলা হচ্ছে।'}}
+   camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  }catch(e){$('err').textContent='📷 ক্যামেরা পাওয়া যায়নি/permission দেওয়া হয়নি। ক্যামেরা permission দিয়ে আবার চেষ্টা করো, অথবা 3D ARENA খেলো।';return}
+  mode='camera';playing=true;document.body.classList.add('camMode');
+  $('cam').srcObject=camStream;$('cam').style.display='block';
+  $('detect').style.display='block';$('exitCam').style.display='block';
+  setArenaVisible(false);gun.position.set(.12,-.34,-.72);gun.scale.setScalar(.72);
+  $('menu').classList.add('hidden');hud();
+  camStatus('⏳ মানুষ ডিটেকশন মডেল লোড হচ্ছে…');
+  try{await loadDetector();camStatus('👀 মানুষ খুঁজছি… বন্ধুকে ক্যামেরার সামনে আনো');
+   detTimer=setInterval(detectLoop,140);detectLoop();
+  }catch(e){camStatus('⚠️ ডিটেকশন মডেল লোড হয়নি (ইন্টারনেট লাগবে) — ক্যামেরা+হাত/গান চলছে')}
+  return}
+ mode='arena';stopCamera();setArenaVisible(true);gun.position.set(.34,-.34,-.75);gun.scale.setScalar(1);
  $('menu').classList.add('hidden');playing=true;if(!enemies.length)spawnWave();hud()}
 $('play3d').onclick=()=>start(false);$('playCam').onclick=()=>start(true);
 if(location.search.includes('auto'))start(false);
@@ -197,11 +299,11 @@ function animate(){requestAnimationFrame(animate);
   if(d<c.r+.5&&d>.001){player.pos.x=c.x+dx/d*(c.r+.5);player.pos.z=c.z+dz/d*(c.r+.5)}}
  player.vy-=14*dt;player.pos.y+=player.vy*dt;if(player.pos.y<1.7){player.pos.y=1.7;player.vy=0}
  camera.position.copy(player.pos);camera.rotation.order='YXZ';camera.rotation.y=player.yaw;camera.rotation.x=player.pitch;
- gun.position.y+=((-.34+Math.sin(t*2)*.008)-gun.position.y)*.12;
- gun.position.z+=(-.75-gun.position.z)*.18;gun.rotation.x*=.82;
+ gun.position.y+=(((mode==='camera'?-.33:-.34)+Math.sin(t*2)*.008)-gun.position.y)*.12;
+ gun.position.z+=((mode==='camera'?-.7:-.75)-gun.position.z)*.18;gun.rotation.x*=.82;
  flash.intensity*=.55;flashMesh.material.opacity*=.55;
  beacon.scale.setScalar(1+Math.sin(t*4)*.18);glow.intensity=24+Math.sin(t*2)*8;
- if(playing)for(const e of enemies){if(e.dead)continue;
+ if(playing&&mode==='arena')for(const e of enemies){if(e.dead)continue;
   const p=e.g.position,dx=player.pos.x-p.x,dz=player.pos.z-p.z,d=Math.hypot(dx,dz);
   e.g.rotation.y=Math.atan2(dx,dz);e.walk+=dt*7;
   e.armL.rotation.x=Math.sin(e.walk)*.7;e.armR.rotation.x=-Math.sin(e.walk)*.7;

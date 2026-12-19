@@ -2,7 +2,7 @@
 
 Original AR-style laser tag game by **MEHEBUB HASAN SHIMUL · CYBER TEAM HELP**.
 Inspired by the laser-tag genre only — no copied code, assets, name or artwork.
-Version **2.0.0** — same game in the browser and in the Android app.
+Version **2.1.0** — same game in the browser and in the Android app.
 
 ## Features
 - Camera background (getUserMedia, rear camera preferred) with animated aurora fallback if denied
@@ -38,3 +38,8 @@ Version **2.0.0** — same game in the browser and in the Android app.
 ## v2.0.0 — crash fix + full 3D FPS
 - Fixed HyperOS 'keeps stopping': no camera permission at launch, assets served via WebViewAssetLoader (https secure origin, no file:// universal access), renderer-process-gone recovery, guarded lifecycle/safe destroy, hardware acceleration + largeHeap.
 - Full 3D FPS arena (Three.js): night arena, buildings/crates/trees, robot enemies + boss waves, headshot x2, joystick move + drag look + jump, 3 weapons with reload, particles/tracer/muzzle flash. Camera background is optional (menu button); person-detection/TF.js removed for stability.
+
+## v2.1.0 — camera mode fixed
+- Camera mode is now truly camera-only: no robot enemies, no 3D arena/background — only the live camera feed with the procedural hands+gun overlay.
+- Person detection restored in camera mode (TensorFlow.js COCO-SSD lite_mobilenet_v2 via CDN, on-device, consent checkbox required, consenting friends only, no upload/recording): bounding boxes mapped through the object-fit:cover crop, top-28% HEAD x2 zone vs body, per-player HP bar, floating HEADSHOT/BODY damage numbers, DOWN + 5s respawn.
+- Fallbacks: camera permission denied shows a clear Bangla message and stays on the menu (no silent arena switch); detector CDN/model failure keeps camera+hands/gun running with a status message. Exit (✕) stops the camera stream and returns to the menu; 3D Arena mode unchanged.
