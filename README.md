@@ -2,16 +2,16 @@
 
 Original AR-style laser tag game by **MEHEBUB HASAN SHIMUL · CYBER TEAM HELP**.
 Inspired by the laser-tag genre only — no copied code, assets, name or artwork.
-Version **1.6.0** — same game in the browser and in the Android app.
+Version **1.7.0** — same game in the browser and in the Android app.
 
 ## Features
 - Camera background (getUserMedia, rear camera preferred) with animated aurora fallback if denied
 - Gyro aiming (deviceorientation) + drag aiming + tap-target shooting, green lock-on crosshair
-- Virtual Mode: virtual enemy silhouettes spawn in the camera view, boss every 3rd level, enemy return fire, hit particles
-- Optional Person Detection Mode: TensorFlow.js COCO-SSD (CDN, lite_mobilenet_v2) detects consenting friends on-device, draws player bounding boxes with a top-28% HEAD x2 zone vs body zone, approximate per-track HP/respawn and damage numbers; cartoon enemies are removed in this mode. Explicit consent checkbox/warning is required. Video is not uploaded or recorded. If camera/CDN/model loading fails, the game falls back to Virtual Mode
+- Solo Mode (virtual targets): virtual enemy silhouettes spawn in the camera view, boss every 3rd level, enemy return fire, hit particles
+- Friends Mode (optional Person Detection): TensorFlow.js COCO-SSD (CDN, lite_mobilenet_v2) detects consenting friends on-device, draws player bounding boxes with a top-28% HEAD x2 zone vs body zone, approximate per-track HP/respawn and damage numbers; cartoon enemies are removed in this mode. Explicit consent checkbox/warning is required. Video is not uploaded or recorded. If camera/CDN/model loading fails, the game falls back to Virtual Mode
 - FPS 3D gun + gloved-hands viewmodel built entirely from procedural Three.js geometry (boxes/cylinders/capsules/spheres), with idle sway, shoot recoil/muzzle flash, reload magazine animation and weapon-switch animation. No Sketchfab/CGTrader/TurboSquid, paid, or copyrighted model/texture assets. Three.js is MIT-licensed; Three.js r160 is bundled locally (`three.module.min.js`, MIT license header retained); if WebGL fails, the original SVG gun remains as fallback
 - Pistol/rifle/sniper switching (different damage, fire rate, magazine), ammo counter, manual + auto reload
-- Score, combo x8, health, 60s timer, levels (+15s/+25 HP on level up), best score saved
+- Big animated score popups (+points, HEADSHOT/BODY SHOT), score, combo x8, health, 60s timer, levels (+15s/+25 HP on level up), best score saved
 - WebAudio laser/hit/hurt sounds, vibration, pause (auto-pause when tab hidden), Bangla UI
 - Beautiful glass HUD, animated home card, feature chips, how-to steps, PWA manifest + icon
 - v1.4 graphics: particle explosions + shockwave rings, hit markers, floating damage numbers, headshot crits (x2), screen shake, scope zoom (button/Z, auto on sniper), day/sunset/night light effects (auto by clock or tap to cycle), animated gradient title/banner text, scanlines/vignette/corner brackets, digital AIM/FPS readout, enemy distance labels, weapon-color accent glow
@@ -26,7 +26,7 @@ Version **1.6.0** — same game in the browser and in the Android app.
 - `android/` is a WebView wrapper (package `com.cyberteamhelp.lasertag`) bundling the exact same
   `index.html`/`icon.svg`/`manifest.json` from the web version — keep them in sync when editing.
 - Build with GitHub Actions: paste `docs/github-actions-build.yml` into `.github/workflows/build.yml`,
-  then the APK is released as `app-debug.apk` (tag `v1.6.0`).
+  then the APK is released as `app-debug.apk` (tag `v1.7.0`).
 - Fullscreen immersive, portrait, keep-screen-on, camera permission requested in-app.
 - Tested target: Redmi Note 12 5G (sunstone). Camera/gyro need real-phone confirmation.
 

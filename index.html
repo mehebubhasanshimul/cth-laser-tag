@@ -209,6 +209,10 @@ body.has3d #viewmodelCanvas{opacity:1}
 body.has3d #gunWrap{opacity:0}
 #gunWrap{transition:opacity .25s}
 @media (max-width:420px){#viewmodelCanvas{right:-42px;bottom:calc(env(safe-area-inset-bottom) + 154px);width:88vw;height:62vw}}
+
+/* v1.7 solo/friends + score popups */
+.scorePop{position:fixed;z-index:10;pointer-events:none;font-size:42px;font-weight:1000;letter-spacing:.02em;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.55),0 0 22px currentColor;transform:translate(-50%,-50%)}
+.scorePop small{display:block;text-align:center;font-size:13px;letter-spacing:.18em}
 </style>
 </head>
 <body>
@@ -267,9 +271,9 @@ body.has3d #gunWrap{opacity:0}
     <h1>CTH Laser Tag AR</h1>
     <p class="tagline">ক্যামেরা দিয়ে আসল জায়গায় লেজার ট্যাগ খেলো!</p>
     <div class="chips"><span class="chip">📷 ক্যামেরা AR</span><span class="chip">🧭 জাইরো এইম</span><span class="chip">👑 বস লেভেল</span><span class="chip">🔥 কম্বো x8</span><span class="chip">🔫 ৩টি গান + রিলোড</span><span class="chip">🔭 স্কোপ জুম</span><span class="chip">💥 হিট ইফেক্ট</span><span class="chip">☀ ডে ইফেক্ট</span><span class="chip">👤 Person Detection</span><span class="chip">🧤 FPS 3D গান + হাত</span></div>
-    <div id="modeBar" role="group" aria-label="Game mode"><button class="modeBtn active" id="virtualModeBtn" type="button">👾 Virtual Mode</button><button class="modeBtn" id="personModeBtn" type="button">👤 Person Detection</button></div>
+    <div id="modeBar" role="group" aria-label="Game mode"><button class="modeBtn active" id="virtualModeBtn" type="button">🧍 Solo · Virtual</button><button class="modeBtn" id="personModeBtn" type="button">👥 Friends · Person Detection</button></div>
     <div id="personWarn"><label><input type="checkbox" id="consentCheck"><span>শুধু সম্মত বন্ধুদের সাথেই খেলব। অপরিচিত/অনিচ্ছুক মানুষকে টার্গেট করব না।</span></label><div>🔒 Detection ফোনেই হয় (TensorFlow.js COCO-SSD) — ভিডিও upload বা record হয় না। মডেল CDN থেকে লোড হতে ইন্টারনেট লাগতে পারে; ব্যর্থ হলে Virtual Mode চালু হবে।</div></div>
-    <p id="howText">Virtual Mode-এ ক্যামেরার সামনে ভার্চুয়াল শত্রু আসবে। Person Detection Mode-এ সম্মত বন্ধুদের চারপাশে বক্স, মাথা/বডি জোন ও হেলথ দেখাবে; কার্টুন শত্রু থাকবে না। নিচে গান দেখা যাবে, পিস্তল/রাইফেল/স্নাইপার বদলানো ও রিলোড করা যাবে। ফোন ঘুরিয়ে বা স্ক্রিন টেনে এইম করো, ক্রসহেয়ার সবুজ (লক-অন) হলে <b>শুট</b> চাপো। সরাসরি টার্গেটে ট্যাপও করা যাবে।</p>
+    <p id="howText">Solo Mode-এ ক্যামেরার সামনে ভার্চুয়াল শত্রু আসবে। Friends Person Detection Mode-এ সম্মত বন্ধুদের চারপাশে বক্স, মাথা/বডি জোন ও হেলথ দেখাবে; কার্টুন শত্রু থাকবে না। নিচে গান দেখা যাবে, পিস্তল/রাইফেল/স্নাইপার বদলানো ও রিলোড করা যাবে। ফোন ঘুরিয়ে বা স্ক্রিন টেনে এইম করো, ক্রসহেয়ার সবুজ (লক-অন) হলে <b>শুট</b> চাপো। সরাসরি টার্গেটে ট্যাপও করা যাবে।</p>
     <div class="steps">
       <div class="step"><b>1️⃣</b>ক্যামেরা চালু করো</div>
       <div class="step"><b>2️⃣</b>ফোন ঘুরিয়ে এইম করো</div>
@@ -280,7 +284,7 @@ body.has3d #gunWrap{opacity:0}
     <button class="big" id="startBtn">▶ ক্যামেরা দিয়ে খেলা শুরু</button>
     <button class="ghost" id="noCamBtn">ক্যামেরা ছাড়া খেলো</button>
     <div class="brand">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP</div>
-    <div class="ver">v1.6.0 · ব্রাউজার + Android অ্যাপ</div>
+    <div class="ver">v1.7.0 · Solo/Friends · ব্রাউজার + Android অ্যাপ</div>
   </div>
 </div>
 <script>
@@ -300,6 +304,7 @@ function applyDay(){const m=dayMode==='auto'?autoDay():dayMode;$('dayTint').clas
 function shakeFx(big){const c=big?'shakeBig':'shake';document.body.classList.remove('shake','shakeBig');void document.body.offsetWidth;document.body.classList.add(c);setTimeout(()=>document.body.classList.remove(c),big?360:240)}
 function hitMarker(crit){const h=$('hitmark');h.style.left=aimX+'px';h.style.top=aimY+'px';h.classList.toggle('crit',!!crit);h.classList.remove('show');void h.offsetWidth;h.classList.add('show')}
 function dmgNum(x,y,txt,color,crit){const d=document.createElement('div');d.className='dmg'+(crit?' crit':'');d.textContent=txt;d.style.left=x+'px';d.style.top=y+'px';d.style.color=color;document.body.appendChild(d);d.animate([{transform:'translate(-50%,-50%) scale(.7)',opacity:1},{transform:`translate(-50%,-190%) scale(${crit?1.25:1.05}) rotate(${(Math.random()*14-7).toFixed(1)}deg)`,opacity:0}],{duration:750,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>d.remove()}
+function scorePop(pts,x=aimX,y=aimY,label='POINTS',color='#a3e635'){const d=document.createElement('div');d.className='scorePop';d.style.left=x+'px';d.style.top=(y-54)+'px';d.style.color=color;d.innerHTML='+'+pts+'<small>'+label+'</small>';document.body.appendChild(d);d.animate([{transform:'translate(-50%,-50%) scale(.55) rotate(-4deg)',opacity:0},{transform:'translate(-50%,-90%) scale(1.18) rotate(2deg)',opacity:1,offset:.35},{transform:'translate(-50%,-190%) scale(1)',opacity:0}],{duration:950,easing:'cubic-bezier(.2,.9,.3,1)'}).onfinish=()=>d.remove()}
 function banner(txt){const b=$('banner');b.textContent=txt;b.classList.remove('show');void b.offsetWidth;b.classList.add('show')}
 function setScope(on){if(on&&gameMode==='person'){showMsg('Person Mode-এ স্কোপ বন্ধ','#fde68a');on=false}scoped=on;document.body.classList.toggle('scoped',on);$('scopeBtn').classList.toggle('on',on);$('scopeBtn').textContent=on?'🔭 স্কোপ ON':'🔭 স্কোপ';if(on)beep(980,.08,'sine',.05)}
 function updateWeaponUI(){const w=WEAPONS[weapon];$('ammo').textContent=reloading?'↻':ammo[weapon];$('weaponName').textContent=w.name+(reloading?' · রিলোড হচ্ছে':' · গুলি');$('ammoBox').classList.toggle('low',ammo[weapon]<=Math.ceil(w.mag*.25));$('gunWrap').dataset.w=weapon;document.querySelectorAll('.wbtn').forEach(b=>b.classList.toggle('active',b.dataset.w===weapon))}
@@ -337,8 +342,8 @@ function setMode(mode){
   $('virtualModeBtn').classList.toggle('active',gameMode==='virtual');
   $('personModeBtn').classList.toggle('active',gameMode==='person');
   $('personWarn').classList.toggle('show',gameMode==='person');document.body.classList.toggle('person-home',gameMode==='person');
-  $('startBtn').textContent=gameMode==='person'?'👤 Person Detection শুরু':'▶ ক্যামেরা দিয়ে খেলা শুরু';
-  $('noCamBtn').textContent=gameMode==='person'?'👾 Virtual Mode-এ খেলো':'ক্যামেরা ছাড়া খেলো';
+  $('startBtn').textContent=gameMode==='person'?'👥 Friends Mode শুরু':'🧍 Solo Mode শুরু';
+  $('noCamBtn').textContent=gameMode==='person'?'🧍 Solo Mode-এ খেলো':'ক্যামেরা ছাড়া Solo খেলো';
   $('camNote').textContent=gameMode==='person'?'Person Mode-এ ক্যামেরা লাগবে। Detection শুধু ফোনে; upload/record হয় না।':'ক্যামেরা না দিলেও অ্যানিমেটেড ব্যাকগ্রাউন্ডে খেলা যাবে।';
 }
 function loadScriptOnce(src){
@@ -408,7 +413,7 @@ function updatePersonTracks(predictions){
   }
   personTracks=personTracks.filter(t=>{const keep=now-t.lastSeen<1400;if(!keep&&t.el)t.el.remove();return keep});
   renderPersonTracks();
-  if(gameMode==='person'&&playing)setPersonStatus(people.length?`👤 ${people.length} জন player ধরা পড়েছে · on-device`:'👤 সম্মত বন্ধুকে ক্যামেরার সামনে আনো',true);
+  if(gameMode==='person'&&playing)setPersonStatus(people.length?`👥 Friends · ${people.length} জন player · on-device`:'👥 Friends · সম্মত বন্ধুকে ক্যামেরার সামনে আনো',true);
 }
 async function personDetectionLoop(token){
   while(token===personLoopToken&&playing&&gameMode==='person'){
@@ -452,7 +457,7 @@ function shootPerson(w){
     t.hp=0;t.downUntil=Date.now()+5000;pts+=200*combo;combo=Math.min(8,combo+1);comboTimer=3;
     banner(`👤 P${t.id} DOWN!`);shakeFx(true);showMsg('+'+pts+' · P'+t.id+' DOWN','#a3e635');
   }else showMsg('+'+pts+(hit.head?' 🎯 HEADSHOT!':' · BODY SHOT'),hit.head?'#fca5a5':'#a3e635');
-  score+=pts;
+  score+=pts;scorePop(pts,aimX,aimY,hit.head?'HEADSHOT':'BODY SHOT',hit.head?'#ef4444':'#a3e635');
   if(score>=level*700){level++;timeLeft+=15;hp=Math.min(100,hp+25);banner('⭐ LEVEL '+level);showMsg('⭐ লেভেল '+level+'! +15s','#facc15');beep(1046,.2,'sine',.1)}
   renderPersonTracks();updateHud();
 }
@@ -491,7 +496,7 @@ function shoot(){
   best.el.querySelector('.ehp i').style.width=(best.hp/best.maxHp*100)+'%';
   if(best.hp<=0){
     const pts=(best.boss?300:100)*combo;score+=pts;combo=Math.min(8,combo+1);comboTimer=3;
-    showMsg('+'+pts+(best.boss?' 👑 BOSS DOWN!':crit?' 🎯 HEADSHOT!':''),'#a3e635');if(best.boss){banner('👑 BOSS DOWN!');shakeFx(true)}removeEnemy(best);
+    scorePop(pts,best.x,best.y,best.boss?'BOSS DOWN':crit?'HEADSHOT':'TARGET DOWN',crit?'#ef4444':'#a3e635');showMsg('+'+pts+(best.boss?' 👑 BOSS DOWN!':crit?' 🎯 HEADSHOT!':''),'#a3e635');if(best.boss){banner('👑 BOSS DOWN!');shakeFx(true)}removeEnemy(best);
     if(score>=level*700){level++;timeLeft+=15;hp=Math.min(100,hp+25);showMsg('⭐ লেভেল '+level+'! +15s','#facc15');banner('⭐ LEVEL '+level);beep(1046,.2,'sine',.1)}
   }else showMsg(crit?'🎯 হেডশট হিট!':'হিট!',crit?'#fca5a5':'#67e8f9');
   updateHud();if(ammo[weapon]<=0)setTimeout(reload,180);
@@ -690,7 +695,7 @@ async function initViewmodel(){
 
     const state={action:'idle',started:performance.now(),weapon:'pistol',reloadMs:900};
     const variants={
-      pistol:{rootScale:.82,barrelScale:.48,stock:false,opticScale:.72,magScale:.72,leftHand:false,accent:0x22d3ee},
+      pistol:{rootScale:.96,barrelScale:.55,stock:false,opticScale:.72,magScale:.72,leftHand:false,accent:0x22d3ee},
       rifle:{rootScale:1,barrelScale:1,stock:true,opticScale:.9,magScale:1,leftHand:true,accent:0xf472b6},
       sniper:{rootScale:1.08,barrelScale:1.28,stock:true,opticScale:1.28,magScale:.82,leftHand:true,accent:0xa3e635}
     };
