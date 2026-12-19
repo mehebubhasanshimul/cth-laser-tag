@@ -38,8 +38,10 @@ class MainActivity : Activity() {
             cacheMode = WebSettings.LOAD_DEFAULT
             allowFileAccess = true
             allowContentAccess = true
-            @Suppress("DEPRECATION") allowFileAccessFromFileURLs = true
-            @Suppress("DEPRECATION") allowUniversalAccessFromFileURLs = true
+            @Suppress("DEPRECATION")
+            setAllowFileAccessFromFileURLs(true)
+            @Suppress("DEPRECATION")
+            setAllowUniversalAccessFromFileURLs(true)
         }
         web.webViewClient = WebViewClient()
         web.webChromeClient = object : WebChromeClient() {
