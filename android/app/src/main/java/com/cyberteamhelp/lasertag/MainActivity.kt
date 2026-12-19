@@ -4,28 +4,58 @@ import android.Manifest
 import android.app.Activity
 import android.content.pm.PackageManager
 import android.os.Bundle
-import android.view.View
-import android.view.WindowInsets
-import android.view.WindowInsetsController
+import android.view.ViewGroup
 import android.view.WindowManager
+import android.webkit.JavascriptInterface
 import android.webkit.PermissionRequest
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.webkit.WebViewAssetLoader
 
+/**
+ * Stable WebView host (v2.0.0 crash fix):
+ * - No camera permission request at launch (only when user picks Camera mode).
+ * - Assets served over https://appassets.androidplatform.net via WebViewAssetLoader
+ *   (secure origin for getUserMedia + ES module import; no file:// universal access).
+ * - Renderer-process-gone recovery instead of "keeps stopping".
+ * - Nullable WebView + guarded lifecycle, safe destroy.
+ */
 class MainActivity : Activity() {
-    private lateinit var web: WebView
+    private var web: WebView? = null
+
+    inner class Bridge {
+        @JavascriptInterface
+        fun requestCamera() {
+            runOnUiThread {
+                try {
+                    if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                        requestPermissions(arrayOf(Manifest.permission.CAMERA), 7)
+                    }
+                } catch (_: Exception) { }
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        hideSystemBars()
-        if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(arrayOf(Manifest.permission.CAMERA), 7)
-        }
-        web = WebView(this)
-        web.settings.apply {
+        try { window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) } catch (_: Exception) { }
+        createWebView()
+    }
+
+    private fun createWebView() {
+        val assetLoader = WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
+        val w = WebView(this)
+        w.layoutParams = ViewGroup.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
+        )
+        w.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
             mediaPlaybackRequiresUserGesture = false
@@ -36,48 +66,66 @@ class MainActivity : Activity() {
             displayZoomControls = false
             setSupportZoom(false)
             cacheMode = WebSettings.LOAD_DEFAULT
-            allowFileAccess = true
-            allowContentAccess = true
-            @Suppress("DEPRECATION")
-            setAllowFileAccessFromFileURLs(true)
-            @Suppress("DEPRECATION")
-            setAllowUniversalAccessFromFileURLs(true)
+            allowFileAccess = false
+            allowContentAccess = false
         }
-        web.webViewClient = WebViewClient()
-        web.webChromeClient = object : WebChromeClient() {
+        w.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(
+                view: WebView, request: WebResourceRequest
+            ): WebResourceResponse? = assetLoader.shouldInterceptRequest(request.url)
+
+            override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                // WebView renderer died (common on HyperOS) — recreate instead of crashing the app.
+                try {
+                    (view.parent as? ViewGroup)?.removeView(view)
+                    view.destroy()
+                } catch (_: Exception) { }
+                if (web === view) web = null
+                createWebView()
+                return true
+            }
+        }
+        w.webChromeClient = object : WebChromeClient() {
             override fun onPermissionRequest(request: PermissionRequest) {
                 runOnUiThread {
-                    val wanted = request.resources.filter {
-                        it == PermissionRequest.RESOURCE_VIDEO_CAPTURE
-                    }.toTypedArray()
-                    if (wanted.isNotEmpty()) request.grant(wanted) else request.deny()
+                    try {
+                        val wanted = request.resources.filter {
+                            it == PermissionRequest.RESOURCE_VIDEO_CAPTURE
+                        }.toTypedArray()
+                        val granted = checkSelfPermission(Manifest.permission.CAMERA) ==
+                            PackageManager.PERMISSION_GRANTED
+                        if (wanted.isNotEmpty() && granted) request.grant(wanted) else request.deny()
+                    } catch (_: Exception) {
+                        try { request.deny() } catch (_: Exception) { }
+                    }
                 }
             }
         }
-        setContentView(web)
-        web.loadUrl("file:///android_asset/index.html")
+        try { w.addJavascriptInterface(Bridge(), "AndroidBridge") } catch (_: Exception) { }
+        web = w
+        setContentView(w)
+        w.loadUrl("https://appassets.androidplatform.net/assets/index.html")
     }
 
-    private fun hideSystemBars() {
-        if (android.os.Build.VERSION.SDK_INT >= 30) {
-            window.insetsController?.let {
-                it.hide(WindowInsets.Type.statusBars() or WindowInsets.Type.navigationBars())
-                it.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+    override fun onPause() {
+        super.onPause()
+        try { web?.onPause() } catch (_: Exception) { }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        try { web?.onResume() } catch (_: Exception) { }
+    }
+
+    override fun onDestroy() {
+        try {
+            web?.let { w ->
+                (w.parent as? ViewGroup)?.removeView(w)
+                w.stopLoading()
+                w.destroy()
             }
-        } else {
-            @Suppress("DEPRECATION")
-            window.decorView.systemUiVisibility = (View.SYSTEM_UI_FLAG_FULLSCREEN
-                or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY)
-        }
+        } catch (_: Exception) { }
+        web = null
+        super.onDestroy()
     }
-
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) hideSystemBars()
-    }
-
-    override fun onPause() { super.onPause(); web.onPause() }
-    override fun onResume() { super.onResume(); web.onResume(); hideSystemBars() }
-    override fun onDestroy() { web.destroy(); super.onDestroy() }
 }

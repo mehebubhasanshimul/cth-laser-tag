@@ -1,8 +1,8 @@
-# CTH Laser Tag AR 🎯
+# CTH Laser Tag 3D 🎯
 
 Original AR-style laser tag game by **MEHEBUB HASAN SHIMUL · CYBER TEAM HELP**.
 Inspired by the laser-tag genre only — no copied code, assets, name or artwork.
-Version **1.7.0** — same game in the browser and in the Android app.
+Version **2.0.0** — same game in the browser and in the Android app.
 
 ## Features
 - Camera background (getUserMedia, rear camera preferred) with animated aurora fallback if denied
@@ -34,3 +34,7 @@ Version **1.7.0** — same game in the browser and in the Android app.
 - This is camera-overlay AR style, not ARCore plane tracking.
 - No multiplayer yet.
 - Person Detection is approximate: COCO-SSD boxes can miss/merge people, tracking/HP is nearest-box based, and the head zone is the top portion of the box rather than face/head pose detection. Use only with consenting friends.
+
+## v2.0.0 — crash fix + full 3D FPS
+- Fixed HyperOS 'keeps stopping': no camera permission at launch, assets served via WebViewAssetLoader (https secure origin, no file:// universal access), renderer-process-gone recovery, guarded lifecycle/safe destroy, hardware acceleration + largeHeap.
+- Full 3D FPS arena (Three.js): night arena, buildings/crates/trees, robot enemies + boss waves, headshot x2, joystick move + drag look + jump, 3 weapons with reload, particles/tracer/muzzle flash. Camera background is optional (menu button); person-detection/TF.js removed for stability.
