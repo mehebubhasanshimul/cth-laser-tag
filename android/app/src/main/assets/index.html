@@ -43,11 +43,13 @@ h1{margin:0;font-size:clamp(30px,7dvw,46px);letter-spacing:.02em;background:line
 #detect{position:fixed;inset:0;width:100dvw;height:100dvh;z-index:3;pointer-events:none;display:none;border:0;outline:0;border-radius:0;background:transparent}
 #teamScore{display:none}
 body.camMode #teamScore{display:block}
-#teamPick{display:flex;gap:8px;margin:8px 0}
-#teamPick button{flex:1;padding:12px;border:0;border-radius:15px;color:#fff;font-weight:1000;font-size:15px;opacity:.55;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-#teamPick button.on{opacity:1;outline:3px solid rgba(255,255,255,.85);transform:scale(1.02)}
+#teamPick,#modePick{display:flex;gap:8px;margin:8px 0}
+#teamPick button,#modePick button{flex:1;padding:12px;border:0;border-radius:15px;color:#fff;font-weight:1000;font-size:15px;opacity:.55;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+#teamPick button.on,#modePick button.on{opacity:1;outline:3px solid rgba(255,255,255,.85);transform:scale(1.02)}
 #teamRed{background:linear-gradient(135deg,#dc2626,#7f1d1d)}
 #teamBlue{background:linear-gradient(135deg,#2563eb,#172554)}
+#modeTeam{background:linear-gradient(135deg,#0891b2,#164e63)}
+#modeDuel{background:linear-gradient(135deg,#db2777,#500724)}
 #camStatus{left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translateX(-50%);font-size:13px;white-space:nowrap;display:none}
 #exitCam{right:12px;top:calc(env(safe-area-inset-top,0px) + 104px);width:46px;height:46px;font-size:19px;display:none}
 .consent{display:flex;gap:9px;align-items:flex-start;text-align:left;background:rgba(8,47,73,.75);border:1px solid rgba(34,211,238,.45);border-radius:14px;padding:11px 12px;margin:8px 0;font-size:13px;line-height:1.5;color:#e0f2fe}
@@ -119,9 +121,10 @@ body.camMode #top .pill,body.camMode #camStatus{background:linear-gradient(135de
 <div class="chips"><span>📷 Real Camera</span><span>👥 Person Detect</span><span>💥 Headshot x2</span><span>🔫 Hand + Gun</span><span>⛶ Fullscreen</span></div>
 <button class="big" id="play3d">▶ 3D ARENA খেলো</button>
 <label class="consent"><input type="checkbox" id="consent"><span>ক্যামেরা মোড শুধু <b>সম্মত বন্ধুদের</b> সাথে খেলবো। মানুষ ডিটেকশন ফোনেই হয়, ভিডিও আপলোড/রেকর্ড হয় না।</span></label>
+<div id="modePick"><button id="modeTeam">👥 TEAM 4-5</button><button id="modeDuel">⚔️ 1 VS 1</button></div>
 <div id="teamPick"><button id="teamRed">🔴 RED TEAM</button><button id="teamBlue">🔵 BLUE TEAM</button></div>
-<button class="ghost" id="playCam">📷 ক্যামেরা TEAM মোড — ৪-৫ বন্ধু P1-P5</button>
-<div id="err"></div><div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.4.0</div></div>
+<button class="ghost" id="playCam">📷 ক্যামেরা মোড — TEAM / 1 VS 1</button>
+<div id="err"></div><div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.4.1</div></div>
 <div id="lobbyNav"><button data-panel="gunbox">🎒 গান বক্স</button><button data-panel="market">🛒 গান মার্কেট</button><button data-panel="settings">⚙️ সেটিংস</button></div>
 </div>
 <div class="panel" id="gunbox"><div class="panelHead"><h2>🎒 গান বক্স</h2><div class="pill">🪙 <span class="coinsP">0</span></div><button class="closeBtn" data-close>✕</button></div>
@@ -140,7 +143,7 @@ body.camMode #top .pill,body.camMode #camStatus{background:linear-gradient(135de
 <div class="setRow"><div>📳 ভাইব্রেশন<small>গুলি/আঘাতে কাঁপবে</small></div><button class="tgl" id="setVib"></button></div>
 <div class="setRow"><div>🎯 Aim Sensitivity<small>স্ক্রিন টেনে তাকানোর স্পিড</small></div><input type="range" id="setSens" min="40" max="200" step="5"></div>
 <div class="setRow"><div>🗑️ সেভ রিসেট<small>কয়েন/গান/স্কিন সব মুছে যাবে</small></div><button class="closeBtn" id="resetSave" style="width:auto;border-radius:12px;padding:0 14px">রিসেট</button></div>
-<div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.4.0</div>
+<div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.4.1</div>
 </div></div>
 <div id="toast"></div>
 <script type="module">
@@ -262,7 +265,7 @@ const skins=[{name:'ডিফল্ট',icon:'⚪',price:0,accent:null,body:null
 {name:'রয়্যাল পার্পল',icon:'🟣',price:750,accent:0xc084fc,body:0x3b0764,ds:'রাজকীয় বেগুনি'}];
 const SAVE_KEY='cthLaserTagV22';
 let save={coins:500,owned:[0,1,2],skinsOwned:[0],skin:0,weapon:0,best:0,name:'SHADOW',daily:0,
- team:'red',settings:{quality:'med',sound:true,vib:true,sens:100}};
+ team:'red',camModeType:'team',settings:{quality:'med',sound:true,vib:true,sens:100}};
 try{const raw=localStorage.getItem(SAVE_KEY);if(raw){const d=JSON.parse(raw);
  save={...save,...d,settings:{...save.settings,...(d.settings||{})}}}}catch(e){}
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save))}catch(e){}}
@@ -272,12 +275,13 @@ function addCoins(n,why){save.coins+=n;persist();syncCoins();if(why)toast('🪙 
 function syncCoins(){['coins','coinsL'].forEach(id=>{const e=$(id);if(e)e.textContent=save.coins});
  document.querySelectorAll('.coinsP').forEach(e=>e.textContent=save.coins);
  $('plevel').textContent='⭐ Level '+(1+Math.floor(save.best/1000))+' · Best '+save.best}
-let teamScores={red:0,blue:0};
+let teamScores={red:0,blue:0},duelScores={you:0,opp:0};
 let wi=0,ammo=12,reloading=false,lastShot=0,playing=false,firing=false,mode='arena',camStream=null,detModel=null,detTimer=null,detBusy=false;const tracks=[];let trackSeq=0;
 let AC;function beep(f,d=.08,type='square',v=.12){if(!save.settings.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 function showMsg(t){$('msg').textContent=t;clearTimeout(showMsg.t);showMsg.t=setTimeout(()=>$('msg').textContent='',1600)}
 function hud(){if(player.score>save.best){save.best=player.score;persist()}$('score').textContent=player.score;syncCoins();$('wave').textContent=player.wave;$('hpTxt').textContent=Math.max(0,Math.ceil(player.hp));
- $('hp').style.width=Math.max(0,player.hp)+'%';$('redScore').textContent=teamScores.red;$('blueScore').textContent=teamScores.blue;$('ammoN').textContent=reloading?'↻':ammo;$('wname').textContent=weapons[wi].name}
+ $('hp').style.width=Math.max(0,player.hp)+'%';if(save.camModeType==='duel'){$('teamScore').innerHTML='⚔️ YOU <span id="redScore">'+duelScores.you+'</span> : <span id="blueScore">'+duelScores.opp+'</span> OPP'}
+ else{$('teamScore').innerHTML='🔴 <span id="redScore">'+teamScores.red+'</span> : <span id="blueScore">'+teamScores.blue+'</span> 🔵'}$('ammoN').textContent=reloading?'↻':ammo;$('wname').textContent=weapons[wi].name}
 const gunBodyMats=[];gun.traverse(o=>{if(o.isMesh&&!o.userData.noSkin&&o.material&&o.material.isMeshStandardMaterial)gunBodyMats.push(o.material)});
 const gunBodyOrig=gunBodyMats.map(m=>m.color.getHex());
 function applySkin(){const sk=skins[save.skin];
@@ -410,14 +414,14 @@ function drawTracks(){const c=$('detect'),ctx=c.getContext('2d');
 let camFxRaf=null;
 function camFxLoop(){if(mode!=='camera'){camFxRaf=null;return}drawTracks();camFxRaf=requestAnimationFrame(camFxLoop)}
 function startCamFx(){if(!camFxRaf)camFxRaf=requestAnimationFrame(camFxLoop)}
-function updateTracks(preds){const now=performance.now();preds=preds.slice().sort((a,b)=>b.score-a.score).slice(0,5);
+function updateTracks(preds){const now=performance.now();preds=preds.slice().sort((a,b)=>b.score-a.score).slice(0,save.camModeType==='duel'?1:5);
  for(const pr of preds){const box=mapBox(pr.bbox);
   let best=null,bd=1e9;
   for(const t of tracks){const d=Math.hypot(t.box.x+t.box.w/2-(box.x+box.w/2),t.box.y+t.box.h/2-(box.y+box.h/2));
    if(d<bd){bd=d;best=t}}
   if(best&&bd<Math.max(110,box.w)){best.box=box;best.score=pr.score;best.seen=now;
    if(now>=best.downUntil&&best.hp<=0)best.hp=30}
-  else if(tracks.filter(x=>now-x.seen<2500).length<5){const id=++trackSeq;
+  else if(tracks.filter(x=>now-x.seen<2500).length<(save.camModeType==='duel'?1:5)){const id=++trackSeq;
    const enemyTeam=save.team==='red'?'blue':'red';
    tracks.push({id,team:id%2===1?enemyTeam:save.team,box,displayBox:{...box},score:pr.score,hp:30,seen:now,downUntil:0})}}
  for(let i=tracks.length-1;i>=0;i--)if(now-tracks[i].seen>2500)tracks.splice(i,1);
@@ -427,7 +431,7 @@ async function detectLoop(){if(mode!=='camera'||detBusy||!detModel)return;detBus
   if(v.readyState>=2){const preds=await detModel.detect(v);
    updateTracks(preds.filter(x=>x.class==='person'&&x.score>=.4));
    const alive=tracks.filter(t=>performance.now()-t.seen<900&&performance.now()>=t.downUntil).length;
-   camStatus(alive?('👥 '+alive+'/5 জন · তুমি '+(save.team==='red'?'🔴 RED':'🔵 BLUE')+' · বিপরীত রঙে গুলি করো'):'👀 ৪-৫ বন্ধুকে ক্যামেরার সামনে আনো')}
+   camStatus(save.camModeType==='duel'?(alive?'⚔️ 1 VS 1 · প্রতিপক্ষ ধরা পড়েছে — হেডশটে ডাবল ড্যামেজ':'⚔️ 1 VS 1 · একজন প্রতিপক্ষকে ক্যামেরার সামনে আনো'):(alive?('👥 '+alive+'/5 জন · তুমি '+(save.team==='red'?'🔴 RED':'🔵 BLUE')+' · বিপরীত রঙে গুলি করো'):'👀 ৪-৫ বন্ধুকে ক্যামেরার সামনে আনো'))}
  }catch(e){camStatus('⚠️ ডিটেকশন থেমেছে — ক্যামেরা+গান চলছে, ইন্টারনেট চেক করো')}
  detBusy=false}
 function dmgPop(x,y,text,color,size){const d=document.createElement('div');d.className='dmg';
@@ -450,14 +454,14 @@ function camShoot(w){const cx=innerWidth/2,cy=innerHeight/2,now=performance.now(
  if(t.team===save.team){teamScores[save.team]=Math.max(0,teamScores[save.team]-25);
   camFx.push({type:'impact',x:cx,y:cy,t0:now,life:360,color:t.team==='red'?'#ef4444':'#3b82f6',seed:Math.random()*6});
   dmgPop(cx,cy-46,'⚠️ নিজের টিম! -25','#fda4af',24);showMsg('⚠️ Friendly Fire — নিজের টিমে গুলি কোরো না');beep(220,.14,'square',.14);hud();drawTracks();return}
- t.hp=Math.max(0,t.hp-dmg);const pts=head?100:50;player.score+=pts;teamScores[save.team]+=pts;
+ t.hp=Math.max(0,t.hp-dmg);const pts=head?100:50;player.score+=pts;if(save.camModeType==='duel')duelScores.you+=pts;else teamScores[save.team]+=pts;
  camFx.push({type:'impact',x:cx,y:cy,t0:now,life:head?520:400,color:head?'#ef4444':'#f59e0b',seed:Math.random()*6});
  const hm=$('hitmark');hm.style.color=head?'#f87171':'#fff';hm.classList.remove('show');void hm.offsetWidth;hm.classList.add('show');
  dmgPop(cx,cy-46,(head?'💥 HEADSHOT ':'🎯 BODY ')+'-'+dmg+'  +'+pts,head?'#f87171':'#fbbf24',head?30:23);
  showMsg(head?'💥 HEADSHOT +100':'🎯 BODY SHOT +50');beep(head?1300:850,.08);
  save.settings.vib&&navigator.vibrate&&navigator.vibrate(head?45:25);
- if(t.hp<=0){t.downUntil=now+5000;player.score+=150;teamScores[save.team]+=150;
-  addCoins(30,'Player DOWN');dmgPop(cx,cy-96,'🏆 P'+t.id+' DOWN +150','#a3e635',28);showMsg('🏆 DOWN! ৫ সেকেন্ডে আবার উঠবে')}
+ if(t.hp<=0){t.downUntil=now+5000;player.score+=150;if(save.camModeType==='duel')duelScores.you+=150;else teamScores[save.team]+=150;
+  addCoins(30,'Player DOWN');dmgPop(cx,cy-96,'🏆 P'+t.id+' DOWN +150','#a3e635',28);showMsg(save.camModeType==='duel'?'🏆 1 VS 1 ROUND WIN! ৫ সেকেন্ডে আবার উঠবে':'🏆 DOWN! ৫ সেকেন্ডে আবার উঠবে')}
  hud();drawTracks()}
 function stopCamera(){if(detTimer)clearInterval(detTimer);detTimer=null;
  if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
@@ -465,8 +469,8 @@ function stopCamera(){if(detTimer)clearInterval(detTimer);detTimer=null;
  $('exitCam').style.display='none';document.body.classList.remove('camMode');tracks.length=0;camFx.length=0;$('cross').classList.remove('lock')}
 $('exitCam').onclick=()=>{playing=false;mode='arena';stopCamera();setArenaVisible(true);
  gun.position.set(.34,-.34,-.75);gun.scale.setScalar(1);$('lobby').classList.remove('hidden');document.body.classList.add('inLobby')};
-window.__cthCam={tracks,updateTracks,camShoot,drawTracks,get teamScores(){return teamScores},get myTeam(){return save.team},
- testStart(){teamScores={red:0,blue:0};trackSeq=0;tracks.length=0;mode='camera';playing=true;document.body.classList.add('camMode');
+window.__cthCam={tracks,updateTracks,camShoot,drawTracks,get teamScores(){return teamScores},get duelScores(){return duelScores},get camModeType(){return save.camModeType},setCamModeType(v){save.camModeType=v;persist();syncModePick()},get myTeam(){return save.team},
+ testStart(){teamScores={red:0,blue:0};duelScores={you:0,opp:0};trackSeq=0;tracks.length=0;mode='camera';playing=true;document.body.classList.add('camMode');
   setArenaVisible(false);gun.position.set(.2,-.4,-.78);gun.scale.setScalar(1.28);$('lobby').classList.add('hidden');document.body.classList.remove('inLobby');
   $('detect').style.display='block';$('exitCam').style.display='block';startCamFx();hud()}};
 
@@ -506,6 +510,10 @@ $('coinPill').onclick=()=>{renderPanels();$('market').classList.add('open')};
 $('dailyCoins').onclick=()=>{const today=new Date().toDateString();
  if(save.daily===today){toast('🎁 আজকের ফ্রি কয়েন নেওয়া হয়ে গেছে, কাল আবার!');return}
  save.daily=today;addCoins(100,'Daily bonus');renderPanels();beep(1000,.12)};
+function syncModePick(){$('modeTeam').classList.toggle('on',save.camModeType!=='duel');$('modeDuel').classList.toggle('on',save.camModeType==='duel')}
+$('modeTeam').onclick=()=>{save.camModeType='team';persist();syncModePick();toast('👥 TEAM মোড — ৪-৫ বন্ধু')};
+$('modeDuel').onclick=()=>{save.camModeType='duel';persist();syncModePick();toast('⚔️ 1 VS 1 মোড — একজন প্রতিপক্ষ')};
+syncModePick();
 function syncTeamPick(){$('teamRed').classList.toggle('on',save.team==='red');$('teamBlue').classList.toggle('on',save.team==='blue')}
 $('teamRed').onclick=()=>{save.team='red';persist();syncTeamPick();toast('🔴 তুমি RED TEAM')};
 $('teamBlue').onclick=()=>{save.team='blue';persist();syncTeamPick();toast('🔵 তুমি BLUE TEAM')};
@@ -560,7 +568,7 @@ async function start(cam){goFullscreen();
   try{camStream=await getCameraStream()}
   catch(e){$('err').textContent='📷 ক্যামেরা পাওয়া যায়নি/permission দেওয়া হয়নি। ক্যামেরা permission দিয়ে আবার চেষ্টা করো, অথবা 3D ARENA খেলো।';return}
   $('err').textContent='';
-  teamScores={red:0,blue:0};trackSeq=0;tracks.length=0;mode='camera';playing=true;document.body.classList.add('camMode');
+  teamScores={red:0,blue:0};duelScores={you:0,opp:0};trackSeq=0;tracks.length=0;mode='camera';playing=true;document.body.classList.add('camMode');
   const vid=$('cam');vid.srcObject=camStream;vid.style.display='block';
   try{await vid.play()}catch(e){}
   await Promise.race([new Promise(r=>{if(vid.readyState>=2)r();else vid.onloadedmetadata=()=>r()}),

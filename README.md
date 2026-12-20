@@ -2,7 +2,7 @@
 
 Original AR-style laser tag game by **MEHEBUB HASAN SHIMUL · CYBER TEAM HELP**.
 Inspired by the laser-tag genre only — no copied code, assets, name or artwork.
-Version **2.4.0** — same game in the browser and in the Android app.
+Version **2.4.1** — same game in the browser and in the Android app.
 
 ## Features
 - Camera background (getUserMedia, rear camera preferred) with animated aurora fallback if denied
@@ -61,3 +61,6 @@ Version **2.4.0** — same game in the browser and in the Android app.
 - More detailed procedural hand/gun viewmodel: segmented gloved fingers and thumbs, palms/knuckles, watch/cuff, top rail, optic with glass, iron sights, ejection port, selector, trigger/trigger guard, grip and magazine ribs, foregrip and muzzle brake. Skin/sleeve/detail materials are excluded from skin recoloring.
 - Bullet effects: glowing tracer(s) from the muzzle to the crosshair (six pellets for shotgun), impact ring/particles, hit marker, ejected shell casing, recoil/muzzle flash and floating exact damage. Track boxes are smoothed between detections, the crosshair locks green over a detected person, and the smallest containing track is selected when people overlap. Head zone remains the top 28% for x2 damage; consenting friends only, on-device detection, no upload/recording.
 - Team mode: choose RED or BLUE in the lobby before camera mode. Up to five consenting friends are tracked as P1–P5 and auto-balanced between teams (P1 is always an opposing-team target, then teams alternate), with red/blue markers, a live 🔴:🔵 team-score HUD, team points for enemy head/body hits and DOWNs, and a −25 friendly-fire penalty with no HP damage to your own team.
+
+## v2.4.1 — 1 VS 1 mode
+- Lobby camera-mode picker: TEAM 4-5 or 1 VS 1 (persisted). In 1 VS 1 only the single strongest detected opponent is tracked as P1 on the opposing team, with a ⚔️ YOU : OPP score HUD, head/body damage points, DOWN round-win bonus and 5s respawn. Team mode remains P1–P5 with red/blue team score and friendly-fire penalty.
