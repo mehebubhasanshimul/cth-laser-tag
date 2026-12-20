@@ -3,8 +3,12 @@ package com.cyberteamhelp.lasertag
 import android.Manifest
 import android.app.Activity
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.view.ViewGroup
+import android.view.WindowInsets
+import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.webkit.JavascriptInterface
 import android.webkit.PermissionRequest
@@ -30,20 +34,89 @@ class MainActivity : Activity() {
 
     inner class Bridge {
         @JavascriptInterface
+        fun hasCameraPermission(): Boolean =
+            checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+
+        @JavascriptInterface
         fun requestCamera() {
             runOnUiThread {
                 try {
-                    if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-                        requestPermissions(arrayOf(Manifest.permission.CAMERA), 7)
-                    }
-                } catch (_: Exception) { }
+                    if (hasCameraPermission()) notifyCameraPermission(true)
+                    else requestPermissions(arrayOf(Manifest.permission.CAMERA), 7)
+                } catch (_: Exception) { notifyCameraPermission(false) }
             }
         }
+    }
+
+    private fun notifyCameraPermission(granted: Boolean) {
+        try {
+            web?.evaluateJavascript(
+                "window.__cthCameraPermission && window.__cthCameraPermission($granted)", null
+            )
+        } catch (_: Exception) { }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int, permissions: Array<out String>, grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 7) {
+            val granted = grantResults.isNotEmpty() &&
+                grantResults[0] == PackageManager.PERMISSION_GRANTED
+            // Resolve the JS promise only after Android has actually decided,
+            // so getUserMedia never races ahead of the permission dialog.
+            notifyCameraPermission(granted)
+            val pending = pendingPermissionRequest
+            pendingPermissionRequest = null
+            try {
+                if (pending != null) {
+                    val wanted = pending.resources.filter {
+                        it == PermissionRequest.RESOURCE_VIDEO_CAPTURE
+                    }.toTypedArray()
+                    if (granted && wanted.isNotEmpty()) pending.grant(wanted) else pending.deny()
+                }
+            } catch (_: Exception) { }
+        }
+    }
+
+    private var pendingPermissionRequest: PermissionRequest? = null
+
+    private fun hideSystemBars() {
+        try {
+            if (Build.VERSION.SDK_INT >= 28) {
+                window.attributes.layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+            if (Build.VERSION.SDK_INT >= 30) {
+                window.setDecorFitsSystemWindows(false)
+                window.insetsController?.apply {
+                    hide(WindowInsets.Type.statusBars() or WindowInsets.Type.navigationBars())
+                    systemBarsBehavior =
+                        WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                }
+            } else {
+                @Suppress("DEPRECATION")
+                window.decorView.systemUiVisibility = (
+                    View.SYSTEM_UI_FLAG_FULLSCREEN or
+                    View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                    View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                    View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                )
+            }
+        } catch (_: Exception) { }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) hideSystemBars()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         try { window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) } catch (_: Exception) { }
+        hideSystemBars()
         createWebView()
     }
 
@@ -110,7 +183,12 @@ class MainActivity : Activity() {
                         }.toTypedArray()
                         val granted = checkSelfPermission(Manifest.permission.CAMERA) ==
                             PackageManager.PERMISSION_GRANTED
-                        if (wanted.isNotEmpty() && granted) request.grant(wanted) else request.deny()
+                        if (wanted.isNotEmpty() && granted) request.grant(wanted)
+                        else if (wanted.isNotEmpty()) {
+                            // Ask Android first, then grant/deny this WebView request.
+                            pendingPermissionRequest = request
+                            requestPermissions(arrayOf(Manifest.permission.CAMERA), 7)
+                        } else request.deny()
                     } catch (_: Exception) {
                         try { request.deny() } catch (_: Exception) { }
                     }
@@ -130,6 +208,7 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        hideSystemBars()
         try { web?.onResume() } catch (_: Exception) { }
     }
 

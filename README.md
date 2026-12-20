@@ -2,7 +2,7 @@
 
 Original AR-style laser tag game by **MEHEBUB HASAN SHIMUL · CYBER TEAM HELP**.
 Inspired by the laser-tag genre only — no copied code, assets, name or artwork.
-Version **2.1.0** — same game in the browser and in the Android app.
+Version **2.3.0** — same game in the browser and in the Android app.
 
 ## Features
 - Camera background (getUserMedia, rear camera preferred) with animated aurora fallback if denied
@@ -50,3 +50,8 @@ Version **2.1.0** — same game in the browser and in the Android app.
 - Gun Box inventory: owned weapons + skins, tap to select/equip; in-game weapon bar shows owned weapons only.
 - Gun Market: unlock SMG (800) and Shotgun (1200) plus 5 gun skins (Neon Blue/Gold/Pink/Toxic Green/Royal Purple) that recolor the 3D gun accent/body; insufficient-coins message.
 - Settings: graphics quality Low/Medium/High (pixel ratio + shadows), sound on/off, vibration on/off, aim sensitivity slider, save reset. All persisted.
+
+## v2.3.0 — reliable camera + fullscreen pro UI
+- Fixed the camera permission race: JS now waits for Android's permission result (native bridge callback) before `getUserMedia`; WebView permission requests also trigger the Android dialog instead of being denied. Camera stream retries HD rear → rear → any camera, waits for metadata/`play()`, and the person-detector preloads when consent is ticked with one automatic retry.
+- True fullscreen app: immersive sticky system-bar hiding (re-applied on focus/resume), display-cutout short-edges, `100dvw/100dvh` layout, safe-area-aware controls, web fullscreen + landscape lock attempt.
+- Gorgeous pro lobby: animated gradient title, feature chips, glass/neon cards and buttons, landscape-compact layout. Camera mode stays camera-only — no cartoon enemies, no 3D background; only live camera + procedural hands (fingers/sleeves)/gun + on-device person detection with HEAD x2/body damage. Consent checkbox required; no upload/recording.
