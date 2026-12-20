@@ -2,7 +2,7 @@
 
 Original AR-style laser tag game by **MEHEBUB HASAN SHIMUL · CYBER TEAM HELP**.
 Inspired by the laser-tag genre only — no copied code, assets, name or artwork.
-Version **2.4.1** — same game in the browser and in the Android app.
+Version **2.4.2** — same game in the browser and in the Android app.
 
 ## Features
 - Camera background (getUserMedia, rear camera preferred) with animated aurora fallback if denied
@@ -64,3 +64,6 @@ Version **2.4.1** — same game in the browser and in the Android app.
 
 ## v2.4.1 — 1 VS 1 mode
 - Lobby camera-mode picker: TEAM 4-5 or 1 VS 1 (persisted). In 1 VS 1 only the single strongest detected opponent is tracked as P1 on the opposing team, with a ⚔️ YOU : OPP score HUD, head/body damage points, DOWN round-win bonus and 5s respawn. Team mode remains P1–P5 with red/blue team score and friendly-fire penalty.
+
+## v2.4.2 — Three.js performance optimization
+- Engine remains Three.js r160 (MIT, bundled locally — no paid engine/assets). One merged requestAnimationFrame loop (camera overlay drawing no longer runs a second rAF), dynamic resolution scaling from measured FPS (drops pixel ratio when below ~42 FPS, recovers above ~57), lower pixel-ratio caps per quality setting, stencil buffer off, shadows off in camera mode, whole arena branches hidden in camera mode so they are not traversed/rendered, shared particle geometry/materials with a particle cap, and static viewmodel matrices merged by material (headless camera-mode draw calls 145 → 18, ~17.5k triangles). `window.__cthPerf` exposes fps/drawCalls/triangles/pixelRatio for testing.

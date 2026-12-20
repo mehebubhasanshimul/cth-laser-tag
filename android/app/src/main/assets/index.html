@@ -124,7 +124,7 @@ body.camMode #top .pill,body.camMode #camStatus{background:linear-gradient(135de
 <div id="modePick"><button id="modeTeam">👥 TEAM 4-5</button><button id="modeDuel">⚔️ 1 VS 1</button></div>
 <div id="teamPick"><button id="teamRed">🔴 RED TEAM</button><button id="teamBlue">🔵 BLUE TEAM</button></div>
 <button class="ghost" id="playCam">📷 ক্যামেরা মোড — TEAM / 1 VS 1</button>
-<div id="err"></div><div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.4.1</div></div>
+<div id="err"></div><div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.4.2</div></div>
 <div id="lobbyNav"><button data-panel="gunbox">🎒 গান বক্স</button><button data-panel="market">🛒 গান মার্কেট</button><button data-panel="settings">⚙️ সেটিংস</button></div>
 </div>
 <div class="panel" id="gunbox"><div class="panelHead"><h2>🎒 গান বক্স</h2><div class="pill">🪙 <span class="coinsP">0</span></div><button class="closeBtn" data-close>✕</button></div>
@@ -143,15 +143,15 @@ body.camMode #top .pill,body.camMode #camStatus{background:linear-gradient(135de
 <div class="setRow"><div>📳 ভাইব্রেশন<small>গুলি/আঘাতে কাঁপবে</small></div><button class="tgl" id="setVib"></button></div>
 <div class="setRow"><div>🎯 Aim Sensitivity<small>স্ক্রিন টেনে তাকানোর স্পিড</small></div><input type="range" id="setSens" min="40" max="200" step="5"></div>
 <div class="setRow"><div>🗑️ সেভ রিসেট<small>কয়েন/গান/স্কিন সব মুছে যাবে</small></div><button class="closeBtn" id="resetSave" style="width:auto;border-radius:12px;padding:0 14px">রিসেট</button></div>
-<div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.4.1</div>
+<div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.4.2</div>
 </div></div>
 <div id="toast"></div>
 <script type="module">
 const $=id=>document.getElementById(id);
 let THREE;
 try{THREE=await import('./three.module.min.js')}catch(e){$('err').textContent='3D লোড হয়নি, আবার খুলো।';throw e}
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.8));renderer.setSize(innerWidth,innerHeight);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance',stencil:false,depth:true});renderer.info.autoReset=true;
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;$('gl').appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a2a44);scene.fog=new THREE.Fog(0x071a2e,35,95);
 const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,220);
@@ -230,6 +230,26 @@ handL.userData.noSkin=handR.userData.noSkin=sleeveL.userData.noSkin=sleeveR.user
 const flash=new THREE.PointLight(0xfbbf24,0,9);flash.position.set(0,.05,-1);gun.add(flash);
 const flashMesh=new THREE.Mesh(new THREE.ConeGeometry(.13,.42,10),new THREE.MeshBasicMaterial({color:0xfde047,transparent:true,opacity:0}));
 flashMesh.rotation.x=-Math.PI/2;flashMesh.position.set(0,.035,-1.05);gun.add(flashMesh);
+// Merge static viewmodel parts by material: ~140 draw calls -> a handful.
+(function mergeGun(){gun.updateMatrixWorld(true);const groups=new Map(),remove=[];
+ gun.traverse(o=>{if(!o.isMesh||o===flashMesh)return;remove.push(o);
+  const key=o.material.uuid+'|'+(o.userData.noSkin?1:0);
+  if(!groups.has(key))groups.set(key,{material:o.material,noSkin:!!o.userData.noSkin,geos:[]});
+  const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();
+  g.applyMatrix4(o.matrix);groups.get(key).geos.push(g)});
+ for(const o of remove)gun.remove(o);
+ for(const {material,noSkin,geos} of groups.values()){
+  let count=0;for(const g of geos)count+=g.attributes.position.count;
+  const pos=new Float32Array(count*3),nor=new Float32Array(count*3),uv=new Float32Array(count*2);let off=0;
+  for(const g of geos){pos.set(g.attributes.position.array,off*3);
+   if(g.attributes.normal)nor.set(g.attributes.normal.array,off*3);
+   if(g.attributes.uv)uv.set(g.attributes.uv.array,off*2);off+=g.attributes.position.count}
+  const merged=new THREE.BufferGeometry();
+  merged.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  merged.setAttribute('normal',new THREE.BufferAttribute(nor,3));
+  merged.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+  const mesh=new THREE.Mesh(merged,material);mesh.userData.noSkin=noSkin;mesh.castShadow=true;gun.add(mesh)}})();
+gun.traverse(o=>{if(o.isMesh){o.matrixAutoUpdate=false;o.updateMatrix()}});
 // Enemies
 const enemies=[];
 function makeEnemy(boss){
@@ -250,7 +270,10 @@ function makeEnemy(boss){
  enemies.push(e);return e}
 function spawnWave(){for(let i=0;i<3+player.wave*2;i++)makeEnemy(false);if(player.wave%3===0)makeEnemy(true);showMsg('🌊 WAVE '+player.wave)}
 const parts=[];
-function burst(pos,color,n=22){for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.055,6,6),new THREE.MeshBasicMaterial({color}));
+const partGeo=new THREE.SphereGeometry(.055,6,6),partMats={};
+function burst(pos,color,n=22){n=Math.min(n,Math.max(0,90-parts.length));
+ const material=partMats[color]||(partMats[color]=new THREE.MeshBasicMaterial({color}));
+ for(let i=0;i<n;i++){const m=new THREE.Mesh(partGeo,material);
  m.position.copy(pos);scene.add(m);parts.push({m,v:new THREE.Vector3((Math.random()-.5)*6,Math.random()*5,(Math.random()-.5)*6),life:.7})}}
 const weapons=[{name:'পিস্তল',icon:'🔫',dmg:3,rate:260,mag:12,reload:900,color:0x22d3ee,auto:false,price:0,ds:'ড্যামেজ 3 · 12 গুলি'},
 {name:'রাইফেল',icon:'⚡',dmg:2,rate:110,mag:30,reload:1300,color:0xa3e635,auto:true,price:0,ds:'অটো ফায়ার · 30 গুলি'},
@@ -340,10 +363,10 @@ function joyEnd(e){if(e.pointerId===joyId){joyId=null;joyVec={x:0,y:0};stick.sty
 joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
 
 // ===== Camera mode: camera background only, hands+gun overlay, person detection =====
-function setArenaVisible(v){scene.traverse(o=>{if(o===scene||o===camera)return;
- let n=o,inGun=false;while(n){if(n===gun){inGun=true;break}n=n.parent}
- if(o.isMesh||o.isLine||o.isPoints)o.visible=v||inGun});
+function setArenaVisible(v){
+ for(const o of scene.children){if(o===camera||o.isLight)continue;o.visible=v}
  scene.background=v?new THREE.Color(0x0a2a44):null;scene.fog=v?new THREE.Fog(0x071a2e,35,95):null;
+ renderer.shadowMap.enabled=v&&save.settings.quality!=='low';
  renderer.setClearColor(0x000000,v?1:0)}
 function camStatus(t){const el=$('camStatus');el.textContent=t;el.style.display=t?'block':'none'}
 function loadScript(src){return new Promise((res,rej)=>{const sc=document.createElement('script');
@@ -412,8 +435,8 @@ function drawTracks(){const c=$('detect'),ctx=c.getContext('2d');
    ctx.fillStyle='#b45309';ctx.fillRect(-3,4,6,3)}
   ctx.restore()}}
 let camFxRaf=null;
-function camFxLoop(){if(mode!=='camera'){camFxRaf=null;return}drawTracks();camFxRaf=requestAnimationFrame(camFxLoop)}
-function startCamFx(){if(!camFxRaf)camFxRaf=requestAnimationFrame(camFxLoop)}
+function camFxLoop(){/* merged into animate() for one rAF loop */}
+function startCamFx(){drawTracks()}
 function updateTracks(preds){const now=performance.now();preds=preds.slice().sort((a,b)=>b.score-a.score).slice(0,save.camModeType==='duel'?1:5);
  for(const pr of preds){const box=mapBox(pr.bbox);
   let best=null,bd=1e9;
@@ -521,8 +544,10 @@ syncTeamPick();
 $('pname').value=save.name||'SHADOW';
 $('pname').addEventListener('change',e=>{save.name=e.target.value.trim()||'SHADOW';
  e.target.value=save.name;persist();toast('👤 নাম সেভ হয়েছে: '+save.name)});
+let dynScale=1;
+function qualityCap(){const q=save.settings.quality;return q==='low'?1:q==='med'?Math.min(devicePixelRatio||1,1.35):Math.min(devicePixelRatio||1,1.7)}
 function applyQuality(){const q=save.settings.quality;
- renderer.setPixelRatio(q==='low'?1:q==='med'?Math.min(devicePixelRatio||1,1.5):Math.min(devicePixelRatio||1,2));
+ renderer.setPixelRatio(Math.max(.75,qualityCap()*dynScale));
  renderer.shadowMap.enabled=q!=='low';sun.castShadow=q!=='low';
  scene.traverse(o=>{if(o.isMesh&&o.material)o.material.needsUpdate=true})}
 $('setQuality').value=save.settings.quality;
@@ -578,7 +603,7 @@ async function start(cam){goFullscreen();
   $('lobby').classList.add('hidden');document.body.classList.remove('inLobby');startCamFx();hud();
   camStatus('⏳ মানুষ ডিটেকশন মডেল লোড হচ্ছে…');
   try{await loadDetector();camStatus('👀 মানুষ খুঁজছি… বন্ধুকে ক্যামেরার সামনে আনো');
-   detTimer=setInterval(detectLoop,120);detectLoop();
+   detTimer=setInterval(detectLoop,110);detectLoop();
   }catch(e){camStatus('⚠️ ডিটেকশন মডেল লোড হয়নি (ইন্টারনেট লাগবে) — ক্যামেরা+হাত/গান চলছে')}
   return}
  mode='arena';stopCamera();setArenaVisible(true);gun.position.set(.34,-.34,-.75);gun.scale.setScalar(1);
@@ -588,10 +613,17 @@ if(location.search.includes('auto'))start(false);
 const _panel=new URLSearchParams(location.search).get('panel');
 if(_panel&&$(_panel)){$(_panel).classList.add('open')}
 const clock=new THREE.Clock();
+let fpsEMA=60,fpsCheck=0;
+window.__cthPerf={get fps(){return Math.round(fpsEMA)},get drawCalls(){return renderer.info.render.calls},get triangles(){return renderer.info.render.triangles},get pixelRatio(){return renderer.getPixelRatio()}};
 function animate(){requestAnimationFrame(animate);
- const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ const rawDt=clock.getDelta(),dt=Math.min(rawDt,.05),t=clock.elapsedTime;
+ if(rawDt>0)fpsEMA=fpsEMA*.94+(1/Math.max(rawDt,.001))*.06;
+ if(t-fpsCheck>2.5){fpsCheck=t;
+  if(fpsEMA<42&&dynScale>.72){dynScale=Math.max(.72,dynScale-.14);applyQuality()}
+  else if(fpsEMA>57&&dynScale<1){dynScale=Math.min(1,dynScale+.1);applyQuality()}}
+ if(mode==='camera')drawTracks();
  if(firing&&weapons[wi].auto)shoot();
- let mx=joyVec.x,mz=joyVec.y;
+ let mx=mode==='camera'?0:joyVec.x,mz=mode==='camera'?0:joyVec.y;
  if(keys.KeyW)mz-=1;if(keys.KeyS)mz+=1;if(keys.KeyA)mx-=1;if(keys.KeyD)mx+=1;
  const sp=keys.ShiftLeft?8:5.2,sin=Math.sin(player.yaw),cos=Math.cos(player.yaw);
  player.pos.x+=(mx*cos+mz*sin)*sp*dt;
