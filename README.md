@@ -1,8 +1,8 @@
-# CTH Laser Tag 3D 🎯
+# CTH Laser Tag 3D 
 
 Original AR-style laser tag game by **MEHEBUB HASAN SHIMUL · CYBER TEAM HELP**.
 Inspired by the laser-tag genre only — no copied code, assets, name or artwork.
-Version **2.4.2** — same game in the browser and in the Android app.
+Version **2.5.0** — same game in the browser and in the Android app.
 
 ## Features
 - Camera background (getUserMedia, rear camera preferred) with animated aurora fallback if denied
@@ -42,7 +42,7 @@ Version **2.4.2** — same game in the browser and in the Android app.
 ## v2.1.0 — camera mode fixed
 - Camera mode is now truly camera-only: no robot enemies, no 3D arena/background — only the live camera feed with the procedural hands+gun overlay.
 - Person detection restored in camera mode (TensorFlow.js COCO-SSD lite_mobilenet_v2 via CDN, on-device, consent checkbox required, consenting friends only, no upload/recording): bounding boxes mapped through the object-fit:cover crop, top-28% HEAD x2 zone vs body, per-player HP bar, floating HEADSHOT/BODY damage numbers, DOWN + 5s respawn.
-- Fallbacks: camera permission denied shows a clear Bangla message and stays on the menu (no silent arena switch); detector CDN/model failure keeps camera+hands/gun running with a status message. Exit (✕) stops the camera stream and returns to the menu; 3D Arena mode unchanged.
+- Fallbacks: camera permission denied shows a clear Bangla message and stays on the menu (no silent arena switch); detector CDN/model failure keeps camera+hands/gun running with a status message. Exit () stops the camera stream and returns to the menu; 3D Arena mode unchanged.
 
 ## v2.2.0 — lobby, gun box, gun market, settings
 - Lobby screen: editable player name, level/best score, coin balance, mode buttons, bottom nav (Gun Box / Gun Market / Settings).
@@ -60,10 +60,19 @@ Version **2.4.2** — same game in the browser and in the Android app.
 - Camera mode is fully borderless: the live camera fills the display with no frame, and person detection no longer draws a bounding-box rectangle or filled head zone. A small floating player marker, tiny head/body aim dots and a slim HP pill are the only detection overlays; HUD pills/buttons also lose their outlines in camera mode.
 - More detailed procedural hand/gun viewmodel: segmented gloved fingers and thumbs, palms/knuckles, watch/cuff, top rail, optic with glass, iron sights, ejection port, selector, trigger/trigger guard, grip and magazine ribs, foregrip and muzzle brake. Skin/sleeve/detail materials are excluded from skin recoloring.
 - Bullet effects: glowing tracer(s) from the muzzle to the crosshair (six pellets for shotgun), impact ring/particles, hit marker, ejected shell casing, recoil/muzzle flash and floating exact damage. Track boxes are smoothed between detections, the crosshair locks green over a detected person, and the smallest containing track is selected when people overlap. Head zone remains the top 28% for x2 damage; consenting friends only, on-device detection, no upload/recording.
-- Team mode: choose RED or BLUE in the lobby before camera mode. Up to five consenting friends are tracked as P1–P5 and auto-balanced between teams (P1 is always an opposing-team target, then teams alternate), with red/blue markers, a live 🔴:🔵 team-score HUD, team points for enemy head/body hits and DOWNs, and a −25 friendly-fire penalty with no HP damage to your own team.
+- Team mode: choose RED or BLUE in the lobby before camera mode. Up to five consenting friends are tracked as P1–P5 and auto-balanced between teams (P1 is always an opposing-team target, then teams alternate), with red/blue markers, a live : team-score HUD, team points for enemy head/body hits and DOWNs, and a −25 friendly-fire penalty with no HP damage to your own team.
 
 ## v2.4.1 — 1 VS 1 mode
-- Lobby camera-mode picker: TEAM 4-5 or 1 VS 1 (persisted). In 1 VS 1 only the single strongest detected opponent is tracked as P1 on the opposing team, with a ⚔️ YOU : OPP score HUD, head/body damage points, DOWN round-win bonus and 5s respawn. Team mode remains P1–P5 with red/blue team score and friendly-fire penalty.
+- Lobby camera-mode picker: TEAM 4-5 or 1 VS 1 (persisted). In 1 VS 1 only the single strongest detected opponent is tracked as P1 on the opposing team, with a  YOU : OPP score HUD, head/body damage points, DOWN round-win bonus and 5s respawn. Team mode remains P1–P5 with red/blue team score and friendly-fire penalty.
 
 ## v2.4.2 — Three.js performance optimization
 - Engine remains Three.js r160 (MIT, bundled locally — no paid engine/assets). One merged requestAnimationFrame loop (camera overlay drawing no longer runs a second rAF), dynamic resolution scaling from measured FPS (drops pixel ratio when below ~42 FPS, recovers above ~57), lower pixel-ratio caps per quality setting, stencil buffer off, shadows off in camera mode, whole arena branches hidden in camera mode so they are not traversed/rendered, shared particle geometry/materials with a particle cap, and static viewmodel matrices merged by material (headless camera-mode draw calls 145 → 18, ~17.5k triangles). `window.__cthPerf` exposes fps/drawCalls/triangles/pixelRatio for testing.
+
+## v2.5.0 — new logo/banner, HP 200, VICTORY, no emoji
+- New generated logo/icon (neon crosshair + laser gun, CTH) used as Android launcher icon, favicon, lobby logo and developer card; new generated lobby banner background (neon laser arena, Bangladesh skyline) behind the lobby.
+- No emoji anywhere in the UI: all icons are inline SVG, weapons show real SVG gun artwork per type (pistol/rifle/sniper/SMG/shotgun), skins show gradient swatches.
+- HP 200 for the player and every detected opponent (label shows remaining HP). Camera damage scaled: pistol 24, rifle 16, SMG 14, shotgun 60, sniper 100, headshot x2 (sniper headshot = 200, one-shot DOWN).
+- VICTORY WIN overlay with confetti and fanfare: 1 VS 1 opponent DOWN shows VICTORY + round-win count; team mode shows team VICTORY when all tracked opponents are down.
+- Person detection preloads on app open (idle) with a warm-up inference and a lobby status line, so camera mode starts detecting immediately; first-ever load still needs internet for the CDN model.
+- Professional angled button theme (Neon / Cyber Red / Gold in Settings), Features panel, developer card, graphics quality + FPS counter toggle, Realistic View FOV slider (60-92).
+- Aim accuracy fix: shots use the union of the raw and smoothed detection boxes with a 26-54px aim-assist tolerance around the crosshair, so near-miss shots on a detected person register instead of MISS; head zone is the top 30%.

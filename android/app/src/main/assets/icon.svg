@@ -1,18 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <radialGradient id="bg" cx="35%" cy="30%" r="80%">
-      <stop offset="0%" stop-color="#164e63"/><stop offset="60%" stop-color="#0b1026"/><stop offset="100%" stop-color="#030712"/>
-    </radialGradient>
-    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#22d3ee"/><stop offset="55%" stop-color="#a3e635"/><stop offset="100%" stop-color="#f0abfc"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <circle cx="256" cy="256" r="168" fill="none" stroke="url(#ring)" stroke-width="26"/>
-  <circle cx="256" cy="256" r="104" fill="none" stroke="#f472b6" stroke-width="22"/>
-  <circle cx="256" cy="256" r="44" fill="#db2777"/>
-  <circle cx="256" cy="256" r="16" fill="#fff"/>
-  <g stroke="#67e8f9" stroke-width="18" stroke-linecap="round">
-    <path d="M256 36v72"/><path d="M256 404v72"/><path d="M36 256h72"/><path d="M404 256h72"/>
-  </g>
+<rect width="512" height="512" rx="96" fill="#070b2e"/>
+<circle cx="256" cy="256" r="168" fill="none" stroke="#22d3ee" stroke-width="16"/>
+<circle cx="256" cy="256" r="112" fill="none" stroke="#22d3ee" stroke-width="10" opacity=".7"/>
+<path d="M256 48v96M256 368v96M48 256h96M368 256h96" stroke="#22d3ee" stroke-width="14" stroke-linecap="round"/>
+<path d="M96 360 L330 150 L430 96 L356 214 L238 300 L218 392 L150 392 L168 306 Z" fill="#e879f9" stroke="#f0abfc" stroke-width="8" stroke-linejoin="round"/>
+<circle cx="256" cy="256" r="18" fill="#67e8f9"/>
 </svg>

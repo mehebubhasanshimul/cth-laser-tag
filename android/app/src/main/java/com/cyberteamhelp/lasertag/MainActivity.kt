@@ -153,6 +153,9 @@ class MainActivity : Activity() {
                         path.endsWith(".js") -> "text/javascript"
                         path.endsWith(".json") -> "application/json"
                         path.endsWith(".svg") -> "image/svg+xml"
+                        path.endsWith(".png") -> "image/png"
+                        path.endsWith(".jpg") || path.endsWith(".jpeg") -> "image/jpeg"
+                        path.endsWith(".webp") -> "image/webp"
                         else -> "application/octet-stream"
                     }
                     WebResourceResponse(mime, "UTF-8", assets.open(path))

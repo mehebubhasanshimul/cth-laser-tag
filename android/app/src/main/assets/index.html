@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>CTH Laser Tag 3D — FPS Arena</title>
 <meta name="description" content="CTH Laser Tag 3D FPS arena game. MEHEBUB HASAN SHIMUL · CYBER TEAM HELP">
-<meta name="theme-color" content="#030712"><link rel="icon" href="icon.svg"><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#030712"><link rel="icon" href="icon.svg"><script src="assets.js"></script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100dvh;width:100dvw;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:#030712;color:#fff;font-family:system-ui,'Noto Sans Bengali',sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -102,52 +102,130 @@ body.camMode #top .pill,body.camMode #camStatus{background:linear-gradient(135de
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:20;background:rgba(2,6,23,.92);border:1px solid #facc15;color:#fde68a;font-weight:900;border-radius:14px;padding:11px 16px;display:none;white-space:nowrap}
 @media(max-height:640px){h1{font-size:27px}.sub{font-size:13px;margin:5px 0 8px}.big,.ghost{padding:11px}.chips{display:none}#avatar{width:36px;height:36px}}
 @media(orientation:landscape) and (max-height:520px){#lobby{padding-top:8px;padding-bottom:8px}#lobbyMid{max-width:640px;justify-content:flex-start;padding-top:2px}h1{font-size:28px}.sub{font-size:12.5px;margin:4px 0 6px;line-height:1.4}.big,.ghost{padding:10px;font-size:16px}.consent{font-size:12px;padding:7px 10px;margin:5px 0}.credit{margin-top:6px}#lobbyNav button{padding:10px 4px}#playerCard{padding:5px 10px}}
+
+.ic16{width:16px;height:16px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic20{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;box-shadow:0 0 8px currentColor}
+.dot.red{background:#ef4444;color:#ef4444}.dot.blue{background:#3b82f6;color:#3b82f6}
+#lobby{background:linear-gradient(180deg,rgba(2,6,23,.42),rgba(2,6,23,.55) 45%,rgba(2,6,23,.92)),center/cover no-repeat}
+#logoImg{width:86px;height:86px;border-radius:22px;box-shadow:0 0 34px rgba(34,211,238,.55),0 10px 28px rgba(0,0,0,.6);border:1px solid rgba(103,232,249,.65);margin:0 auto 6px;display:block;animation:logoFloat 3.2s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.big,.ghost,#teamPick button,#modePick button,#lobbyNav button{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);border-radius:0;letter-spacing:.02em;text-transform:uppercase}
+.big{background:linear-gradient(90deg,#0891b2,#2563eb 45%,#db2777);box-shadow:0 14px 36px rgba(219,39,119,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+#lobbyNav button{background:linear-gradient(160deg,rgba(8,47,73,.92),rgba(2,6,23,.92))}
+#detStatus{font-size:12px;font-weight:900;color:#a5f3fc;margin:4px 0}
+#victory{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(600px 340px at 50% 42%,rgba(250,204,21,.28),transparent),rgba(2,6,23,.55);pointer-events:none;text-align:center}
+#victory.show{display:flex}
+#victory .vTitle{font-size:clamp(44px,11dvw,92px);font-weight:1000;letter-spacing:.06em;background:linear-gradient(90deg,#facc15,#fff7cc,#f59e0b,#facc15);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleFlow 1.6s linear infinite,vPop .55s cubic-bezier(.2,1.6,.4,1);filter:drop-shadow(0 6px 26px rgba(245,158,11,.65))}
+#victory .vSub{font-size:19px;font-weight:900;color:#fef9c3;text-shadow:0 2px 14px #000;margin-top:4px}
+@keyframes vPop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.confetti{position:fixed;top:-14px;z-index:31;width:9px;height:15px;pointer-events:none;animation:cFall linear forwards}
+@keyframes cFall{to{transform:translateY(108dvh) rotate(720deg);opacity:.15}}
+.item .ic svg{width:min(170px,80%);height:76px}
+.skinSwatch{width:min(170px,80%);height:76px;margin:0 auto;border-radius:12px;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px rgba(0,0,0,.45)}
+.skinSwatch::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 48%,transparent 62%)}
+.featGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat{background:rgba(8,47,73,.65);border:1px solid rgba(34,211,238,.4);border-radius:16px;padding:14px;text-align:left}
+.feat b{display:block;margin:6px 0 3px}.feat span{color:#bae6fd;font-size:12.5px;line-height:1.5}
+.feat .ic20{color:#22d3ee;width:26px;height:26px}
+.devCard{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,rgba(8,47,73,.9),rgba(80,7,36,.75));border:1px solid rgba(250,204,21,.5);border-radius:18px;padding:14px;margin:14px 0;text-align:left}
+.devCard img{width:58px;height:58px;border-radius:16px}
+#fpsPill{display:none}
+body[data-theme="red"] .big{background:linear-gradient(90deg,#7f1d1d,#dc2626,#f97316)}
+body[data-theme="gold"] .big{background:linear-gradient(90deg,#713f12,#d97706,#facc15);color:#1c1005}
+body[data-theme="red"] h1{background:linear-gradient(90deg,#f87171,#facc15,#fb923c,#f87171);background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+body[data-theme="gold"] h1{background:linear-gradient(90deg,#facc15,#fff7cc,#f59e0b,#facc15);background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+@media(max-height:640px){#logoImg{width:54px;height:54px}}
+@media(orientation:landscape) and (max-height:520px){#logoImg{width:40px;height:40px;margin-bottom:0}#detStatus{display:none}.sub{display:none}#lobbyMid .big,#lobbyMid .ghost{padding:9px;margin:4px 0}#teamPick button,#modePick button{padding:9px}#teamPick,#modePick{margin:4px 0}.consent{padding:6px 10px}.credit{display:none}h1{font-size:24px}#playerCard{padding:4px 10px}#avatar{width:32px;height:32px}#lobbyNav button{padding:8px 4px;font-size:13px}}
 </style></head><body class="inLobby">
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.7 12 20 12 20z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.2c-.7-1-4.6-1.2-4.6.9 0 2.7 5.2 1.4 5.2 3.9 0 2.1-4 2-4.8.8"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 9c3-3 6-3 10 0s7 3 10 0M2 15c3-3 6-3 10 0s7 3 10 0"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.7-3.4 3.2-5 6.2-5s5.5 1.6 6.2 5M16.5 5.2a3.4 3.4 0 0 1 0 5.9M18.6 15.4c1.7.7 2.8 2.2 3.2 4.6"/></symbol>
+<symbol id="i-swords" viewBox="0 0 24 24"><path d="M5 3l11 11M19 3L8 14M5 3h4M5 3v4M19 3h-4M19 3v4M14 16l4 4M10 16l-4 4M16.5 14.5l3 3M7.5 14.5l-3 3"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></symbol>
+<symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3c1 4-3.5 5.5-3.5 9.5a3.6 3.6 0 0 0 7 0c0-1.5-.8-2.6-1.6-3.8 2.6 1.3 4.6 3.9 4.6 7A6.5 6.5 0 0 1 5.5 15C5.5 9.5 11 7.5 12 3z"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2zM9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.4l2.3 11h10.6l1.9-8H7"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM12 11v9M4 7h16v4H4zM12 7a3 3 0 1 1 3-3c0 2-3 3-3 3zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3z"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2s-.6-1.6-.6-2.6c0-1.2 1-2 2.4-2H18a3.6 3.6 0 0 0 3.4-4.4C20.6 5.6 16.6 3 12 3z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h3.5L12 18V6L7.5 10zM15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></symbol>
+<symbol id="i-vib" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4.5 8v8M19.5 8v8"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H4a3 3 0 0 0 3.2 4M17 5h3a3 3 0 0 1-3.2 4M12 14v3M8.5 20h7M10 17h4l.7 3H9.3z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.5V11c0 5-3 8.2-7 10-4-1.8-7-5-7-10V5.5z"/><path d="M9 11.5l2.2 2.2L15.5 9"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z"/></symbol>
+</defs></svg>
+<div id="victory"><div class="vTitle">VICTORY</div><div class="vSub" id="victorySub">WIN</div></div>
 <video id="cam" autoplay playsinline muted></video><canvas id="detect"></canvas><div id="gl"></div>
-<div class="hud" id="top"><div class="pill">❤️ <span id="hpTxt">100</span><div id="hpWrap"><div id="hp"></div></div></div>
-<div class="pill">⭐ <span id="score">0</span></div><div class="pill">🪙 <span id="coins">0</span></div><div class="pill" id="wavePill">🌊 Wave <span id="wave">1</span></div><div class="pill" id="teamScore">🔴 <span id="redScore">0</span> : <span id="blueScore">0</span> 🔵</div></div>
-<div class="hud pill" id="camStatus"></div><button class="btn" id="exitCam" title="মেনু">✕</button>
-<div class="hud" id="cross">⊕</div><div id="hitmark">+</div><div class="hud" id="msg"></div>
+<div class="hud" id="top"><div class="pill"><svg class="ic16" style="color:#f87171"><use href="#i-heart"/></svg> <span id="hpTxt">200</span><div id="hpWrap"><div id="hp"></div></div></div>
+<div class="pill"><svg class="ic16" style="color:#facc15"><use href="#i-star"/></svg> <span id="score">0</span></div><div class="pill"><svg class="ic16" style="color:#facc15"><use href="#i-coin"/></svg> <span id="coins">0</span></div><div class="pill" id="wavePill"><svg class="ic16" style="color:#38bdf8"><use href="#i-wave"/></svg> Wave <span id="wave">1</span></div><div class="pill" id="teamScore"><span class="dot red"></span> <span id="redScore">0</span> : <span id="blueScore">0</span> <span class="dot blue"></span></div><div class="pill" id="fpsPill">FPS <span id="fpsN">60</span></div></div>
+<div class="hud pill" id="camStatus"></div><button class="btn" id="exitCam" title="মেনু" aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<div class="hud" id="cross"><svg viewBox="0 0 48 48" style="width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round"><circle cx="24" cy="24" r="13"/><path d="M24 2v12M24 34v12M2 24h12M34 24h12"/><circle cx="24" cy="24" r="2.2" fill="currentColor" stroke="none"/></svg></div><div id="hitmark">+</div><div class="hud" id="msg"></div>
 <div class="hud" id="ammo"><span id="ammoN">12</span><small id="wname">পিস্তল</small></div>
 <div id="joy"><div id="stick"></div></div>
-<button class="btn" id="fire">🔥</button><button class="btn" id="reload">↻</button><button class="btn" id="jump">⬆</button>
+<button class="btn" id="fire" aria-label="Fire"><svg class="ic20" style="width:38px;height:38px;color:#fff"><use href="#i-target"/></svg></button><button class="btn" id="reload" aria-label="Reload"><svg class="ic20" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 3v5h-5"/></svg></button><button class="btn" id="jump" aria-label="Jump"><svg class="ic20" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
 <div id="weapons"><button data-w="0" class="on">পিস্তল</button><button data-w="1">রাইফেল</button><button data-w="2">স্নাইপার</button></div>
 <div id="lobby">
-<div id="lobbyTop"><div id="playerCard"><div id="avatar">🎯</div><div>
-<input id="pname" maxlength="16" value="SHADOW"><div id="plevel">⭐ Level 1 · Best 0</div></div></div>
-<div class="pill" id="coinPill">🪙 <span id="coinsL">0</span></div></div>
-<div id="lobbyMid"><h1>CTH LASER TAG 3D</h1>
-<div class="sub">Full 3D FPS Arena — শত্রু রোবট আসবে, হেডশটে ডাবল ড্যামেজ!<br>বাম জয়স্টিক = হাঁটা · স্ক্রিন টেনে = তাকানো · 🔥 = গুলি<br>কিলে 🪙 কয়েন পাবে — মার্কেট থেকে গান/স্কিন আনলক করো!</div>
-<div class="chips"><span>📷 Real Camera</span><span>👥 Person Detect</span><span>💥 Headshot x2</span><span>🔫 Hand + Gun</span><span>⛶ Fullscreen</span></div>
-<button class="big" id="play3d">▶ 3D ARENA খেলো</button>
+<div id="lobbyTop"><div id="playerCard"><img id="avatar" src="icon.svg" class="logoSrc" alt="CTH" style="object-fit:cover"><div>
+<input id="pname" maxlength="16" value="SHADOW"><div id="plevel">Level 1 · Best 0</div></div></div>
+<div class="pill" id="coinPill"><svg class="ic16" style="color:#facc15"><use href="#i-coin"/></svg> <span id="coinsL">0</span></div></div>
+<div id="lobbyMid"><img id="logoImg" src="icon.svg" class="logoSrc" alt="CTH Laser Tag logo"><h1>CTH LASER TAG 3D</h1>
+<div class="sub">Full 3D FPS Arena — শত্রু রোবট আসবে, হেডশটে ডাবল ড্যামেজ!<br>বাম জয়স্টিক = হাঁটা · স্ক্রিন টেনে = তাকানো · টার্গেট বাটন = গুলি<br>কিলে কয়েন পাবে — মার্কেট থেকে গান/স্কিন আনলক করো!</div>
+<div class="chips"><span>Real Camera</span><span>Person Detect</span><span>Headshot x2</span><span>HP 200</span><span>Team 4-5</span><span>1 VS 1</span><span>Fullscreen</span></div><div id="detStatus">মানুষ ডিটেকশন প্রস্তুত হচ্ছে...</div>
+<button class="big" id="play3d"><svg class="ic20"><use href="#i-play"/></svg> 3D ARENA খেলো</button>
 <label class="consent"><input type="checkbox" id="consent"><span>ক্যামেরা মোড শুধু <b>সম্মত বন্ধুদের</b> সাথে খেলবো। মানুষ ডিটেকশন ফোনেই হয়, ভিডিও আপলোড/রেকর্ড হয় না।</span></label>
-<div id="modePick"><button id="modeTeam">👥 TEAM 4-5</button><button id="modeDuel">⚔️ 1 VS 1</button></div>
-<div id="teamPick"><button id="teamRed">🔴 RED TEAM</button><button id="teamBlue">🔵 BLUE TEAM</button></div>
-<button class="ghost" id="playCam">📷 ক্যামেরা মোড — TEAM / 1 VS 1</button>
-<div id="err"></div><div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.4.2</div></div>
-<div id="lobbyNav"><button data-panel="gunbox">🎒 গান বক্স</button><button data-panel="market">🛒 গান মার্কেট</button><button data-panel="settings">⚙️ সেটিংস</button></div>
+<div id="modePick"><button id="modeTeam"><svg class="ic20"><use href="#i-users"/></svg> TEAM 4-5</button><button id="modeDuel"><svg class="ic20"><use href="#i-swords"/></svg> 1 VS 1</button></div>
+<div id="teamPick"><button id="teamRed"><span class="dot" style="background:#fff;color:#fff"></span> RED TEAM</button><button id="teamBlue"><span class="dot" style="background:#fff;color:#fff"></span> BLUE TEAM</button></div>
+<button class="ghost" id="playCam"><svg class="ic20"><use href="#i-cam"/></svg> ক্যামেরা মোড — TEAM / 1 VS 1</button>
+<div id="err"></div><div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.5.0</div></div>
+<div id="lobbyNav"><button data-panel="gunbox"><svg class="ic20"><use href="#i-bag"/></svg> গান বক্স</button><button data-panel="market"><svg class="ic20"><use href="#i-cart"/></svg> মার্কেট</button><button data-panel="features"><svg class="ic20"><use href="#i-star"/></svg> ফিচার</button><button data-panel="settings"><svg class="ic20"><use href="#i-gear"/></svg> সেটিংস</button></div>
 </div>
-<div class="panel" id="gunbox"><div class="panelHead"><h2>🎒 গান বক্স</h2><div class="pill">🪙 <span class="coinsP">0</span></div><button class="closeBtn" data-close>✕</button></div>
+<div class="panel" id="gunbox"><div class="panelHead"><h2>গান বক্স</h2><div class="pill"><svg class="ic16" style="color:#facc15"><use href="#i-coin"/></svg> <span class="coinsP">0</span></div><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div class="panelBody"><div class="sec">আমার গান (ট্যাপ করে সিলেক্ট করো)</div><div class="grid" id="boxGuns"></div>
 <div class="sec">আমার স্কিন</div><div class="grid" id="boxSkins"></div></div></div>
-<div class="panel" id="market"><div class="panelHead"><h2>🛒 গান মার্কেট</h2><div class="pill">🪙 <span class="coinsP">0</span></div><button class="closeBtn" data-close>✕</button></div>
-<div class="panelBody"><button class="big" id="dailyCoins">🎁 ফ্রি ১০০ কয়েন নাও</button>
+<div class="panel" id="market"><div class="panelHead"><h2>গান মার্কেট</h2><div class="pill"><svg class="ic16" style="color:#facc15"><use href="#i-coin"/></svg> <span class="coinsP">0</span></div><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="panelBody"><button class="big" id="dailyCoins"><svg class="ic20"><use href="#i-gift"/></svg> ফ্রি ১০০ কয়েন নাও</button>
 <div class="sec">নতুন গান আনলক</div><div class="grid" id="shopGuns"></div>
 <div class="sec">গান স্কিন</div><div class="grid" id="shopSkins"></div>
 <div class="credit">কয়েন শুধু গেম খেলে পাওয়া যায় — আসল টাকা লাগে না।</div></div></div>
-<div class="panel" id="settings"><div class="panelHead"><h2>⚙️ সেটিংস</h2><button class="closeBtn" data-close>✕</button></div>
+<div class="panel" id="features"><div class="panelHead"><h2>গেম ফিচার</h2><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="panelBody"><div class="featGrid">
+<div class="feat"><svg class="ic20"><use href="#i-cam"/></svg><b>Real Camera Mode</b><span>বর্ডার ছাড়া লাইভ ক্যামেরা, শুধু হাত আর গান, কার্টুন এনেমি নেই।</span></div>
+<div class="feat"><svg class="ic20"><use href="#i-users"/></svg><b>Team 4-5 / 1 VS 1</b><span>RED বনাম BLUE টিম, P1-P5 ট্র্যাকিং, 1 VS 1 ডুয়েল আর VICTORY WIN।</span></div>
+<div class="feat"><svg class="ic20"><use href="#i-heart"/></svg><b>HP 200</b><span>প্রতিপক্ষের HP 200, হেডশটে ডাবল ড্যামেজ, HP শেষ হলেই DOWN।</span></div>
+<div class="feat"><svg class="ic20"><use href="#i-target"/></svg><b>Person Detection</b><span>অ্যাপ খুললেই ডিটেকশন প্রস্তুত হয়, ফোনেই চলে, ভিডিও আপলোড হয় না।</span></div>
+<div class="feat"><svg class="ic20"><use href="#i-bolt"/></svg><b>Three.js Engine</b><span>ওপেন সোর্স MIT ইঞ্জিন, dynamic resolution-এ ফাস্ট আর স্মুথ।</span></div>
+<div class="feat"><svg class="ic20"><use href="#i-eye"/></svg><b>Realistic View</b><span>FOV, গান sway, recoil, tracer, shell casing আর ড্যামেজ নম্বর।</span></div>
+<div class="feat"><svg class="ic20"><use href="#i-bag"/></svg><b>Gun Box + Market</b><span>SMG, শটগান আর ৫টা স্কিন কয়েন দিয়ে আনলক করো।</span></div>
+<div class="feat"><svg class="ic20"><use href="#i-shield"/></svg><b>Safe Play</b><span>শুধু সম্মত বন্ধুদের সাথে খেলো, সম্মতির বক্স বাধ্যতামূলক।</span></div>
+</div>
+<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · CTH Laser Tag 3D v2.5.0</span></div></div>
+</div></div>
+<div class="panel" id="settings"><div class="panelHead"><h2>সেটিংস</h2><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div class="panelBody">
-<div class="setRow"><div>🎨 গ্রাফিক্স কোয়ালিটি<small>Low = ফাস্ট, High = সুন্দর</small></div>
+<div class="setRow"><div>গ্রাফিক্স কোয়ালিটি<small>Low = ফাস্ট, High = সুন্দর</small></div>
 <select id="setQuality"><option value="low">Low</option><option value="med">Medium</option><option value="high">High</option></select></div>
-<div class="setRow"><div>🔊 সাউন্ড<small>গুলি/হিটের শব্দ</small></div><button class="tgl" id="setSound"></button></div>
-<div class="setRow"><div>📳 ভাইব্রেশন<small>গুলি/আঘাতে কাঁপবে</small></div><button class="tgl" id="setVib"></button></div>
-<div class="setRow"><div>🎯 Aim Sensitivity<small>স্ক্রিন টেনে তাকানোর স্পিড</small></div><input type="range" id="setSens" min="40" max="200" step="5"></div>
-<div class="setRow"><div>🗑️ সেভ রিসেট<small>কয়েন/গান/স্কিন সব মুছে যাবে</small></div><button class="closeBtn" id="resetSave" style="width:auto;border-radius:12px;padding:0 14px">রিসেট</button></div>
-<div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.4.2</div>
+<div class="setRow"><div>থিম<small>Neon / Cyber Red / Gold</small></div>
+<select id="setTheme"><option value="neon">Neon</option><option value="red">Cyber Red</option><option value="gold">Gold</option></select></div>
+<div class="setRow"><div>Realistic View FOV<small>ক্যামেরা ভিউ কতটা চওড়া হবে</small></div><input type="range" id="setFov" min="60" max="92" step="1"></div>
+<div class="setRow"><div>FPS কাউন্টার<small>স্ক্রিনে FPS দেখাবে</small></div><button class="tgl" id="setFps"></button></div>
+<div class="setRow"><div>সাউন্ড<small>গুলি/হিটের শব্দ</small></div><button class="tgl" id="setSound"></button></div>
+<div class="setRow"><div>ভাইব্রেশন<small>গুলি/আঘাতে কাঁপবে</small></div><button class="tgl" id="setVib"></button></div>
+<div class="setRow"><div>Aim Sensitivity<small>স্ক্রিন টেনে তাকানোর স্পিড</small></div><input type="range" id="setSens" min="40" max="200" step="5"></div>
+<div class="setRow"><div>সেভ রিসেট<small>কয়েন/গান/স্কিন সব মুছে যাবে</small></div><button class="closeBtn" id="resetSave" style="width:auto;border-radius:12px;padding:0 14px">রিসেট</button></div>
+<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · v2.5.0 · Three.js (MIT)</span></div></div>
 </div></div>
 <div id="toast"></div>
 <script type="module">
 const $=id=>document.getElementById(id);
+if(window.__CTH_ASSETS){document.querySelectorAll('.logoSrc').forEach(e=>e.src=__CTH_ASSETS.icon);const lb=$('lobby');if(lb)lb.style.backgroundImage="linear-gradient(180deg,rgba(2,6,23,.42),rgba(2,6,23,.55) 45%,rgba(2,6,23,.92)),url('"+__CTH_ASSETS.banner+"')"}
 let THREE;
 try{THREE=await import('./three.module.min.js')}catch(e){$('err').textContent='3D লোড হয়নি, আবার খুলো।';throw e}
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance',stencil:false,depth:true});renderer.info.autoReset=true;
@@ -155,7 +233,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.setSize(inne
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;$('gl').appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a2a44);scene.fog=new THREE.Fog(0x071a2e,35,95);
 const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,220);
-const player={pos:new THREE.Vector3(0,1.7,14),yaw:0,pitch:0,vy:0,hp:100,score:0,wave:1};
+const player={pos:new THREE.Vector3(0,1.7,14),yaw:0,pitch:0,vy:0,hp:200,score:0,wave:1};
 scene.add(new THREE.HemisphereLight(0xbfe9ff,0x1a4a34,1.5));
 const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(18,30,10);sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-35,right:35,top:35,bottom:-35});scene.add(sun);
@@ -268,43 +346,72 @@ function makeEnemy(boss){
  const e={g,armL,armR,legL,legR,hp:boss?42:10+player.wave*2,boss,speed:(boss?1.15:1.7)+Math.random()*.7+player.wave*.08,atk:0,walk:Math.random()*9,dead:false};
  head.userData={enemy:e,head:true};g.traverse(o=>{if(o.isMesh&&!o.userData.enemy)o.userData.enemy=e});
  enemies.push(e);return e}
-function spawnWave(){for(let i=0;i<3+player.wave*2;i++)makeEnemy(false);if(player.wave%3===0)makeEnemy(true);showMsg('🌊 WAVE '+player.wave)}
+function spawnWave(){for(let i=0;i<3+player.wave*2;i++)makeEnemy(false);if(player.wave%3===0)makeEnemy(true);showMsg('WAVE '+player.wave)}
 const parts=[];
 const partGeo=new THREE.SphereGeometry(.055,6,6),partMats={};
 function burst(pos,color,n=22){n=Math.min(n,Math.max(0,90-parts.length));
  const material=partMats[color]||(partMats[color]=new THREE.MeshBasicMaterial({color}));
  for(let i=0;i<n;i++){const m=new THREE.Mesh(partGeo,material);
  m.position.copy(pos);scene.add(m);parts.push({m,v:new THREE.Vector3((Math.random()-.5)*6,Math.random()*5,(Math.random()-.5)*6),life:.7})}}
-const weapons=[{name:'পিস্তল',icon:'🔫',dmg:3,rate:260,mag:12,reload:900,color:0x22d3ee,auto:false,price:0,ds:'ড্যামেজ 3 · 12 গুলি'},
-{name:'রাইফেল',icon:'⚡',dmg:2,rate:110,mag:30,reload:1300,color:0xa3e635,auto:true,price:0,ds:'অটো ফায়ার · 30 গুলি'},
-{name:'স্নাইপার',icon:'🎯',dmg:14,rate:950,mag:5,reload:1800,color:0xf472b6,auto:false,price:0,ds:'ড্যামেজ 14 · 5 গুলি'},
-{name:'SMG',icon:'🔥',dmg:2,rate:70,mag:40,reload:1100,color:0xfacc15,auto:true,price:800,ds:'সবচেয়ে ফাস্ট অটো · 40 গুলি'},
-{name:'শটগান',icon:'💥',dmg:9,rate:800,mag:6,reload:1600,color:0xfb923c,auto:false,price:1200,ds:'ড্যামেজ 9 · কাছের শত্রুর জন্য'}];
-const skins=[{name:'ডিফল্ট',icon:'⚪',price:0,accent:null,body:null,ds:'গানের নিজের রঙ'},
-{name:'নিয়ন ব্লু',icon:'🔵',price:300,accent:0x38bdf8,body:0x0c4a6e,ds:'নীল গ্লো স্কিন'},
-{name:'গোল্ড',icon:'🟡',price:600,accent:0xfacc15,body:0x713f12,ds:'সোনালি প্রিমিয়াম'},
-{name:'পিংক পাওয়ার',icon:'🩷',price:450,accent:0xf472b6,body:0x500724,ds:'গোলাপি গ্লো'},
-{name:'টক্সিক গ্রিন',icon:'🟢',price:450,accent:0xa3e635,body:0x052e16,ds:'সবুজ বিষাক্ত লুক'},
-{name:'রয়্যাল পার্পল',icon:'🟣',price:750,accent:0xc084fc,body:0x3b0764,ds:'রাজকীয় বেগুনি'}];
+
+function gunSVG(color,type){const c='#'+color.toString(16).padStart(6,'0'),uid=type+c.slice(1);
+ const body={pistol:'M14 30h44l4 6H38l-3 16H22l4-16H14zM58 32h20v5H60z',
+ rifle:'M6 32h52l18-4v7l-16 2-2 13H45l2-12H30l-4 12H14l5-13H6zM76 30h14v4H76z',
+ sniper:'M4 34h58l26-6v6l-24 3-3 13H48l3-12H28l-5 12H11l6-12H4zM38 24h20v6H38z',
+ smg:'M10 30h48l14-3v7l-13 2-2 16H44l2-15H28l-3 13H13l4-13h-7z',
+ shotgun:'M6 31h54l24-4v8l-22 2-3 13H46l3-12H26l-5 12H9l6-13H6z'}[type]||'';
+ return '<svg viewBox="0 0 96 56" role="img" aria-label="gun"><defs>'
+ +'<linearGradient id="gg'+uid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64748b"/><stop offset=".35" stop-color="#1e293b"/><stop offset=".72" stop-color="#020617"/><stop offset="1" stop-color="'+c+'"/></linearGradient>'
+ +'<linearGradient id="ga'+uid+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+c+'"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="'+c+'"/></linearGradient></defs>'
+ +'<ellipse cx="48" cy="53" rx="38" ry="3" fill="rgba(0,0,0,.45)"/>'
+ +'<path d="'+body+'" fill="url(#gg'+uid+')" stroke="'+c+'" stroke-width="2" stroke-linejoin="round"/>'
+ +'<path d="M10 28h66" stroke="url(#ga'+uid+')" stroke-width="3.4" stroke-linecap="round"/>'
+ +'<path d="M16 36h34M22 42h22" stroke="'+c+'" stroke-width="2" stroke-linecap="round" opacity=".75"/>'
+ +'<rect x="34" y="20" width="18" height="7" rx="3" fill="#0f172a" stroke="'+c+'"/><circle cx="43" cy="23.5" r="2.6" fill="#a5f3fc"/>'
+ +'<circle cx="86" cy="30" r="3.4" fill="'+c+'"/><circle cx="86" cy="30" r="1.4" fill="#fff"/></svg>'}
+function skinSVG(accent,body){const a=accent?'#'+accent.toString(16).padStart(6,'0'):'#e2e8f0',b=body?'#'+body.toString(16).padStart(6,'0'):'#1e293b';
+ return '<div class="skinSwatch" style="background:linear-gradient(135deg,'+b+','+a+' 70%,#fff)">'
+ +'<svg viewBox="0 0 96 56" style="position:absolute;inset:0;width:100%;height:100%"><path d="M6 32h52l18-4v7l-16 2-2 13H45l2-12H30l-4 12H14l5-13H6z" fill="rgba(2,6,23,.82)" stroke="'+a+'" stroke-width="2"/><path d="M10 28h66" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/></svg></div>'}
+const weapons=[{name:'পিস্তল',type:'pistol',dmg:3,camDmg:24,rate:260,mag:12,reload:900,color:0x22d3ee,auto:false,price:0,ds:'ক্যামেরা ড্যামেজ 24 · হেডশট 48 · 12 গুলি'},
+{name:'রাইফেল',type:'rifle',dmg:2,camDmg:16,rate:110,mag:30,reload:1300,color:0xa3e635,auto:true,price:0,ds:'অটো ফায়ার · ড্যামেজ 16 · হেডশট 32'},
+{name:'স্নাইপার',type:'sniper',dmg:14,camDmg:100,rate:950,mag:5,reload:1800,color:0xf472b6,auto:false,price:0,ds:'ড্যামেজ 100 · হেডশট 200 = এক শটে DOWN'},
+{name:'SMG',type:'smg',dmg:2,camDmg:14,rate:70,mag:40,reload:1100,color:0xfacc15,auto:true,price:800,ds:'সবচেয়ে ফাস্ট অটো · ড্যামেজ 14 · 40 গুলি'},
+{name:'শটগান',type:'shotgun',dmg:9,camDmg:60,rate:800,mag:6,reload:1600,color:0xfb923c,auto:false,price:1200,ds:'ড্যামেজ 60 · হেডশট 120 · কাছের জন্য'}];
+const skins=[{name:'ডিফল্ট',price:0,accent:null,body:null,ds:'গানের নিজের রঙ'},
+{name:'নিয়ন ব্লু',price:300,accent:0x38bdf8,body:0x0c4a6e,ds:'নীল গ্লো স্কিন'},
+{name:'গোল্ড',price:600,accent:0xfacc15,body:0x713f12,ds:'সোনালি প্রিমিয়াম'},
+{name:'পিংক পাওয়ার',price:450,accent:0xf472b6,body:0x500724,ds:'গোলাপি গ্লো'},
+{name:'টক্সিক গ্রিন',price:450,accent:0xa3e635,body:0x052e16,ds:'সবুজ বিষাক্ত লুক'},
+{name:'রয়্যাল পার্পল',price:750,accent:0xc084fc,body:0x3b0764,ds:'রাজকীয় বেগুনি'}];
 const SAVE_KEY='cthLaserTagV22';
 let save={coins:500,owned:[0,1,2],skinsOwned:[0],skin:0,weapon:0,best:0,name:'SHADOW',daily:0,
- team:'red',camModeType:'team',settings:{quality:'med',sound:true,vib:true,sens:100}};
+ team:'red',camModeType:'team',settings:{quality:'med',sound:true,vib:true,sens:100,theme:'neon',fov:72,fps:false}};
 try{const raw=localStorage.getItem(SAVE_KEY);if(raw){const d=JSON.parse(raw);
  save={...save,...d,settings:{...save.settings,...(d.settings||{})}}}}catch(e){}
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save))}catch(e){}}
 function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';
  clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2200)}
-function addCoins(n,why){save.coins+=n;persist();syncCoins();if(why)toast('🪙 +'+n+' কয়েন · '+why)}
+function addCoins(n,why){save.coins+=n;persist();syncCoins();if(why)toast('+'+n+' কয়েন · '+why)}
 function syncCoins(){['coins','coinsL'].forEach(id=>{const e=$(id);if(e)e.textContent=save.coins});
  document.querySelectorAll('.coinsP').forEach(e=>e.textContent=save.coins);
- $('plevel').textContent='⭐ Level '+(1+Math.floor(save.best/1000))+' · Best '+save.best}
+ $('plevel').textContent='Level '+(1+Math.floor(save.best/1000))+' · Best '+save.best}
 let teamScores={red:0,blue:0},duelScores={you:0,opp:0};
 let wi=0,ammo=12,reloading=false,lastShot=0,playing=false,firing=false,mode='arena',camStream=null,detModel=null,detTimer=null,detBusy=false;const tracks=[];let trackSeq=0;
 let AC;function beep(f,d=.08,type='square',v=.12){if(!save.settings.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+let roundWins=0;
+function showVictory(sub){const v=$('victory');$('victorySub').textContent=sub;v.classList.add('show');
+ beep(880,.16,'triangle',.16);setTimeout(()=>beep(1174,.18,'triangle',.16),140);setTimeout(()=>beep(1568,.26,'triangle',.16),300);
+ save.settings.vib&&navigator.vibrate&&navigator.vibrate([60,40,120]);
+ const cols=['#facc15','#22d3ee','#f472b6','#a3e635','#fff'];
+ for(let i=0;i<70;i++){const d=document.createElement('div');d.className='confetti';
+  d.style.left=Math.random()*100+'dvw';d.style.background=cols[i%5];
+  d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.5)+'s';
+  document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}
+ clearTimeout(showVictory.t);showVictory.t=setTimeout(()=>v.classList.remove('show'),3400)}
 function showMsg(t){$('msg').textContent=t;clearTimeout(showMsg.t);showMsg.t=setTimeout(()=>$('msg').textContent='',1600)}
 function hud(){if(player.score>save.best){save.best=player.score;persist()}$('score').textContent=player.score;syncCoins();$('wave').textContent=player.wave;$('hpTxt').textContent=Math.max(0,Math.ceil(player.hp));
- $('hp').style.width=Math.max(0,player.hp)+'%';if(save.camModeType==='duel'){$('teamScore').innerHTML='⚔️ YOU <span id="redScore">'+duelScores.you+'</span> : <span id="blueScore">'+duelScores.opp+'</span> OPP'}
- else{$('teamScore').innerHTML='🔴 <span id="redScore">'+teamScores.red+'</span> : <span id="blueScore">'+teamScores.blue+'</span> 🔵'}$('ammoN').textContent=reloading?'↻':ammo;$('wname').textContent=weapons[wi].name}
+ $('hp').style.width=Math.max(0,player.hp/2)+'%';if(save.camModeType==='duel'){$('teamScore').innerHTML='YOU <span id="redScore">'+duelScores.you+'</span> : <span id="blueScore">'+duelScores.opp+'</span> OPP'}
+ else{$('teamScore').innerHTML='<span class="dot red"></span> <span id="redScore">'+teamScores.red+'</span> : <span id="blueScore">'+teamScores.blue+'</span> <span class="dot blue"></span>'}$('ammoN').textContent=reloading?'...':ammo;$('wname').textContent=weapons[wi].name}
 const gunBodyMats=[];gun.traverse(o=>{if(o.isMesh&&!o.userData.noSkin&&o.material&&o.material.isMeshStandardMaterial)gunBodyMats.push(o.material)});
 const gunBodyOrig=gunBodyMats.map(m=>m.color.getHex());
 function applySkin(){const sk=skins[save.skin];
@@ -312,9 +419,9 @@ function applySkin(){const sk=skins[save.skin];
  gunBodyMats.forEach((m,i)=>m.color.setHex(sk.body??gunBodyOrig[i]))}
 function buildWeaponBar(){const bar=$('weapons');bar.innerHTML='';
  save.owned.slice().sort((a,b)=>a-b).forEach(i=>{const b=document.createElement('button');
-  b.textContent=weapons[i].icon+' '+weapons[i].name;b.className=i===wi?'on':'';
+  b.innerHTML=gunSVG(weapons[i].color,weapons[i].type)+' '+weapons[i].name;b.className=i===wi?'on':'';
   b.onclick=()=>switchW(i);bar.appendChild(b)})}
-function switchW(i){if(!save.owned.includes(i)){toast('🔒 আগে মার্কেট থেকে আনলক করো');return}
+function switchW(i){if(!save.owned.includes(i)){toast('আগে মার্কেট থেকে আনলক করো');return}
  wi=i;save.weapon=i;persist();ammo=weapons[i].mag;reloading=false;applySkin();buildWeaponBar();
  gun.position.y=-.55;hud();beep(520,.06)}
 function reload(){if(reloading||ammo===weapons[wi].mag)return;reloading=true;hud();beep(300,.15,'triangle');
@@ -337,10 +444,10 @@ function shoot(){
  scene.add(line);setTimeout(()=>{scene.remove(line);line.geometry.dispose()},70);
  if(hit){const e=hit.object.userData.enemy,isHead=!!hit.object.userData.head,dmg=w.dmg*(isHead?2:1);e.hp-=dmg;
   burst(hit.point,isHead?0xff2222:0xfbbf24,isHead?30:18);
-  showMsg(isHead?'💥 HEADSHOT -'+dmg:'🎯 -'+dmg);beep(isHead?1200:800,.07);
+  showMsg(isHead?'HEADSHOT -'+dmg:'-'+dmg);beep(isHead?1200:800,.07);
   if(e.hp<=0&&!e.dead){e.dead=true;player.score+=e.boss?500:100;burst(e.g.position.clone().setY(1.4),0xf472b6,42);
-   showMsg(e.boss?'👑 BOSS DOWN +500':'+100');addCoins(e.boss?100:20,e.boss?'Boss kill':'Kill');scene.remove(e.g);
-   if(enemies.every(x=>x.dead)){addCoins(50,'Wave clear');player.wave++;player.hp=Math.min(100,player.hp+25);enemies.length=0;setTimeout(spawnWave,900)}}}
+   showMsg(e.boss?'BOSS DOWN +500':'+100');addCoins(e.boss?100:20,e.boss?'Boss kill':'Kill');scene.remove(e.g);
+   if(enemies.every(x=>x.dead)){addCoins(50,'Wave clear');player.wave++;player.hp=Math.min(200,player.hp+50);enemies.length=0;setTimeout(spawnWave,900)}}}
  if(ammo===0)setTimeout(reload,250);hud()}
 $('fire').addEventListener('pointerdown',e=>{e.preventDefault();firing=true;shoot()});
 addEventListener('pointerup',()=>firing=false);
@@ -371,13 +478,17 @@ function setArenaVisible(v){
 function camStatus(t){const el=$('camStatus');el.textContent=t;el.style.display=t?'block':'none'}
 function loadScript(src){return new Promise((res,rej)=>{const sc=document.createElement('script');
  sc.src=src;sc.onload=res;sc.onerror=()=>rej(new Error(src));document.head.appendChild(sc)})}
+let detReady=false;
+function setDetStatus(t,ok){const el=$('detStatus');if(el){el.textContent=t;el.style.color=ok?'#a3e635':'#a5f3fc'}}
 async function loadDetector(){
  if(detModel)return detModel;
  try{return await loadDetectorOnce()}catch(e){await new Promise(r=>setTimeout(r,700));return loadDetectorOnce()}}
 async function loadDetectorOnce(){
  await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js');
  await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js');
- detModel=await window.cocoSsd.load({base:'lite_mobilenet_v2'});return detModel}
+ detModel=await window.cocoSsd.load({base:'lite_mobilenet_v2'});
+ try{const cv=document.createElement('canvas');cv.width=cv.height=64;await detModel.detect(cv)}catch(e){}
+ detReady=true;setDetStatus('মানুষ ডিটেকশন প্রস্তুত — ক্যামেরা মোড চাপলেই সাথে সাথে চলবে',true);return detModel}
 function mapBox(b){const v=$('cam'),vw=innerWidth,vh=innerHeight;
  const iw=v.videoWidth||vw,ih=v.videoHeight||vh,sc=Math.max(vw/iw,vh/ih);
  const ox=(vw-iw*sc)/2,oy=(vh-ih*sc)/2;
@@ -402,7 +513,7 @@ function drawTracks(){const c=$('detect'),ctx=c.getContext('2d');
   ctx.beginPath();ctx.moveTo(mx,Math.max(18,b.y-24));ctx.lineTo(mx+8,Math.max(30,b.y-12));
   ctx.lineTo(mx,Math.max(42,b.y));ctx.lineTo(mx-8,Math.max(30,b.y-12));ctx.closePath();ctx.fill();
   ctx.shadowBlur=0;ctx.font='900 13px system-ui';ctx.textAlign='center';
-  ctx.fillStyle='rgba(2,6,23,.55)';const label=(down?'DOWN ':(t.team==='red'?'🔴 P':'🔵 P')+t.id+' ')+Math.round(t.score*100)+'%';
+  ctx.fillStyle='rgba(2,6,23,.55)';const label=down?('DOWN P'+t.id):((t.team==='red'?'RED P':'BLUE P')+t.id+' · HP '+Math.max(0,Math.ceil(t.hp)));
   const tw=ctx.measureText(label).width+18;
   ctx.beginPath();ctx.roundRect(mx-tw/2,Math.max(4,b.y-52),tw,22,11);ctx.fill();
   ctx.fillStyle='#fff';ctx.fillText(label,mx,Math.max(19,b.y-37));
@@ -413,8 +524,8 @@ function drawTracks(){const c=$('detect'),ctx=c.getContext('2d');
   // Slim floating HP pill below feet, no outline.
   const hw=Math.max(54,Math.min(150,b.w*.72));
   ctx.fillStyle='rgba(2,6,23,.55)';ctx.beginPath();ctx.roundRect(mx-hw/2,b.y+b.h+8,hw,8,4);ctx.fill();
-  ctx.fillStyle=down?'#64748b':(t.hp>10?'#22c55e':'#ef4444');
-  ctx.beginPath();ctx.roundRect(mx-hw/2,b.y+b.h+8,hw*Math.max(0,t.hp)/30,8,4);ctx.fill();
+  ctx.fillStyle=down?'#64748b':(t.hp>60?'#22c55e':t.hp>25?'#facc15':'#ef4444');
+  ctx.beginPath();ctx.roundRect(mx-hw/2,b.y+b.h+8,hw*Math.max(0,t.hp)/200,8,4);ctx.fill();
   ctx.restore()}
  $('cross').classList.toggle('lock',locked);
  // Bullet tracers, impact rings/particles and ejected shells.
@@ -443,19 +554,19 @@ function updateTracks(preds){const now=performance.now();preds=preds.slice().sor
   for(const t of tracks){const d=Math.hypot(t.box.x+t.box.w/2-(box.x+box.w/2),t.box.y+t.box.h/2-(box.y+box.h/2));
    if(d<bd){bd=d;best=t}}
   if(best&&bd<Math.max(110,box.w)){best.box=box;best.score=pr.score;best.seen=now;
-   if(now>=best.downUntil&&best.hp<=0)best.hp=30}
+   if(now>=best.downUntil&&best.hp<=0)best.hp=200}
   else if(tracks.filter(x=>now-x.seen<2500).length<(save.camModeType==='duel'?1:5)){const id=++trackSeq;
    const enemyTeam=save.team==='red'?'blue':'red';
-   tracks.push({id,team:id%2===1?enemyTeam:save.team,box,displayBox:{...box},score:pr.score,hp:30,seen:now,downUntil:0})}}
+   tracks.push({id,team:id%2===1?enemyTeam:save.team,box,displayBox:{...box},score:pr.score,hp:200,seen:now,downUntil:0})}}
  for(let i=tracks.length-1;i>=0;i--)if(now-tracks[i].seen>2500)tracks.splice(i,1);
  drawTracks()}
 async function detectLoop(){if(mode!=='camera'||detBusy||!detModel)return;detBusy=true;
  try{const v=$('cam');
   if(v.readyState>=2){const preds=await detModel.detect(v);
-   updateTracks(preds.filter(x=>x.class==='person'&&x.score>=.4));
+   updateTracks(preds.filter(x=>x.class==='person'&&x.score>=.38));
    const alive=tracks.filter(t=>performance.now()-t.seen<900&&performance.now()>=t.downUntil).length;
-   camStatus(save.camModeType==='duel'?(alive?'⚔️ 1 VS 1 · প্রতিপক্ষ ধরা পড়েছে — হেডশটে ডাবল ড্যামেজ':'⚔️ 1 VS 1 · একজন প্রতিপক্ষকে ক্যামেরার সামনে আনো'):(alive?('👥 '+alive+'/5 জন · তুমি '+(save.team==='red'?'🔴 RED':'🔵 BLUE')+' · বিপরীত রঙে গুলি করো'):'👀 ৪-৫ বন্ধুকে ক্যামেরার সামনে আনো'))}
- }catch(e){camStatus('⚠️ ডিটেকশন থেমেছে — ক্যামেরা+গান চলছে, ইন্টারনেট চেক করো')}
+   camStatus(save.camModeType==='duel'?(alive?'1 VS 1 · প্রতিপক্ষ ধরা পড়েছে — হেডশটে ডাবল ড্যামেজ':'1 VS 1 · একজন প্রতিপক্ষকে ক্যামেরার সামনে আনো'):(alive?(''+alive+'/5 জন · তুমি '+(save.team==='red'?'RED RED':'BLUE BLUE')+' · বিপরীত রঙে গুলি করো'):'৪-৫ বন্ধুকে ক্যামেরার সামনে আনো'))}
+ }catch(e){camStatus('ডিটেকশন থেমেছে — ক্যামেরা+গান চলছে, ইন্টারনেট চেক করো')}
  detBusy=false}
 function dmgPop(x,y,text,color,size){const d=document.createElement('div');d.className='dmg';
  d.textContent=text;d.style.left=x+'px';d.style.top=y+'px';d.style.color=color;d.style.fontSize=size+'px';
@@ -467,24 +578,34 @@ function camShoot(w){const cx=innerWidth/2,cy=innerHeight/2,now=performance.now(
   camFx.push({type:'tracer',x1:muzzleX,y1:muzzleY,x2:cx+spread,y2:cy+spreadY,t0:now+i*12,life:150,width:w.name==='স্নাইপার'?5:3,color:'#'+w.color.toString(16).padStart(6,'0')})}
  camFx.push({type:'shell',x:innerWidth*.63,y:innerHeight*.7,t0:now,life:620});
  const candidates=tracks.filter(x=>now-x.seen<1200&&now>=x.downUntil)
-  .map(x=>({x,b:trackBox(x)}))
-  .filter(o=>cx>=o.b.x&&cx<=o.b.x+o.b.w&&cy>=o.b.y&&cy<=o.b.y+o.b.h)
-  .sort((a,b)=>(a.b.w*a.b.h)-(b.b.w*b.b.h));
+  .map(x=>{const r=x.box,d=trackBox(x);
+   const b={x:Math.min(r.x,d.x),y:Math.min(r.y,d.y),
+    w:Math.max(r.x+r.w,d.x+d.w)-Math.min(r.x,d.x),
+    h:Math.max(r.y+r.h,d.y+d.h)-Math.min(r.y,d.y)};
+   const tol=Math.max(26,Math.min(54,b.w*.22));
+   const dx=Math.max(b.x-cx,0,cx-(b.x+b.w)),dy=Math.max(b.y-cy,0,cy-(b.y+b.h));
+   return{x,b,dist:Math.hypot(dx,dy),tol,inside:dx===0&&dy===0}})
+  .filter(o=>o.dist<=o.tol)
+  .sort((a,b)=>(a.inside===b.inside?a.dist-b.dist:(a.inside?-1:1)));
  const hit=candidates[0],t=hit&&hit.x;
  if(!t){camFx.push({type:'impact',x:cx,y:cy,t0:now,life:260,color:'#cbd5e1',seed:Math.random()*6});
   dmgPop(cx,cy-40,'MISS','#cbd5e1',18);drawTracks();return}
- const b=hit.b,head=cy<=b.y+b.h*.28,dmg=w.dmg*(head?2:1);
+ const b=hit.b,head=cy<=b.y+b.h*.30,dmg=(w.camDmg||20)*(head?2:1);
  if(t.team===save.team){teamScores[save.team]=Math.max(0,teamScores[save.team]-25);
   camFx.push({type:'impact',x:cx,y:cy,t0:now,life:360,color:t.team==='red'?'#ef4444':'#3b82f6',seed:Math.random()*6});
-  dmgPop(cx,cy-46,'⚠️ নিজের টিম! -25','#fda4af',24);showMsg('⚠️ Friendly Fire — নিজের টিমে গুলি কোরো না');beep(220,.14,'square',.14);hud();drawTracks();return}
+  dmgPop(cx,cy-46,'নিজের টিম! -25','#fda4af',24);showMsg('Friendly Fire — নিজের টিমে গুলি কোরো না');beep(220,.14,'square',.14);hud();drawTracks();return}
  t.hp=Math.max(0,t.hp-dmg);const pts=head?100:50;player.score+=pts;if(save.camModeType==='duel')duelScores.you+=pts;else teamScores[save.team]+=pts;
  camFx.push({type:'impact',x:cx,y:cy,t0:now,life:head?520:400,color:head?'#ef4444':'#f59e0b',seed:Math.random()*6});
  const hm=$('hitmark');hm.style.color=head?'#f87171':'#fff';hm.classList.remove('show');void hm.offsetWidth;hm.classList.add('show');
- dmgPop(cx,cy-46,(head?'💥 HEADSHOT ':'🎯 BODY ')+'-'+dmg+'  +'+pts,head?'#f87171':'#fbbf24',head?30:23);
- showMsg(head?'💥 HEADSHOT +100':'🎯 BODY SHOT +50');beep(head?1300:850,.08);
+ dmgPop(cx,cy-46,(head?'HEADSHOT ':'BODY ')+'-'+dmg+'  +'+pts,head?'#f87171':'#fbbf24',head?30:23);
+ showMsg(head?'HEADSHOT -'+dmg+' HP':'BODY SHOT -'+dmg+' HP · বাকি '+Math.max(0,Math.ceil(t.hp)));beep(head?1300:850,.08);
  save.settings.vib&&navigator.vibrate&&navigator.vibrate(head?45:25);
  if(t.hp<=0){t.downUntil=now+5000;player.score+=150;if(save.camModeType==='duel')duelScores.you+=150;else teamScores[save.team]+=150;
-  addCoins(30,'Player DOWN');dmgPop(cx,cy-96,'🏆 P'+t.id+' DOWN +150','#a3e635',28);showMsg(save.camModeType==='duel'?'🏆 1 VS 1 ROUND WIN! ৫ সেকেন্ডে আবার উঠবে':'🏆 DOWN! ৫ সেকেন্ডে আবার উঠবে')}
+  addCoins(30,'Player DOWN');dmgPop(cx,cy-96,'P'+t.id+' DOWN +150','#a3e635',28);
+  if(save.camModeType==='duel'){roundWins++;showVictory('WIN · 1 VS 1 · Round Wins '+roundWins+' · ৫ সেকেন্ডে আবার উঠবে')}
+  else{const foes=tracks.filter(x=>x.team!==save.team&&now-x.seen<2500);
+   if(foes.length&&foes.every(x=>now<x.downUntil))showVictory('WIN · '+(save.team==='red'?'RED':'BLUE')+' TEAM');
+   else showMsg('DOWN! ৫ সেকেন্ডে আবার উঠবে')}}
  hud();drawTracks()}
 function stopCamera(){if(detTimer)clearInterval(detTimer);detTimer=null;
  if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
@@ -505,45 +626,45 @@ function itemCard(icon,name,ds,btnTxt,cls,on,disabled,fn){const d=document.creat
 function renderPanels(){syncCoins();
  const bg=$('boxGuns');bg.innerHTML='';
  save.owned.slice().sort((a,b)=>a-b).forEach(i=>{const w=weapons[i];
-  bg.appendChild(itemCard(w.icon,w.name,w.ds,i===wi?'✅ সিলেক্ট করা':'সিলেক্ট করো','',i===wi,false,
-   ()=>{switchW(i);renderPanels();toast(w.icon+' '+w.name+' সিলেক্ট হয়েছে')}))});
+  bg.appendChild(itemCard(gunSVG(w.color,w.type),w.name,w.ds,i===wi?'সিলেক্ট করা':'সিলেক্ট করো','',i===wi,false,
+   ()=>{switchW(i);renderPanels();toast(w.name+' সিলেক্ট হয়েছে')}))});
  const bs=$('boxSkins');bs.innerHTML='';
  save.skinsOwned.forEach(i=>{const sk=skins[i];
-  bs.appendChild(itemCard(sk.icon,sk.name,sk.ds,i===save.skin?'✅ লাগানো আছে':'লাগাও','',i===save.skin,false,
-   ()=>{save.skin=i;persist();applySkin();renderPanels();toast(sk.icon+' '+sk.name+' স্কিন লাগানো হয়েছে')}))});
+  bs.appendChild(itemCard(skinSVG(sk.accent,sk.body),sk.name,sk.ds,i===save.skin?'লাগানো আছে':'লাগাও','',i===save.skin,false,
+   ()=>{save.skin=i;persist();applySkin();renderPanels();toast(sk.name+' স্কিন লাগানো হয়েছে')}))});
  const sg=$('shopGuns');sg.innerHTML='';
  weapons.forEach((w,i)=>{const owned=save.owned.includes(i);
-  sg.appendChild(itemCard(w.icon,w.name,w.ds,owned?'✅ কেনা আছে':'🪙 '+w.price+' দিয়ে কেনো','buy',owned,false,()=>{
+  sg.appendChild(itemCard(gunSVG(w.color,w.type),w.name,w.ds,owned?'কেনা আছে':''+w.price+' দিয়ে কেনো','buy',owned,false,()=>{
    if(owned)return;
-   if(save.coins<w.price){toast('❌ কয়েন কম! আরো '+(w.price-save.coins)+' 🪙 লাগবে — খেলে আয় করো');beep(180,.15);return}
+   if(save.coins<w.price){toast('কয়েন কম! আরো '+(w.price-save.coins)+' লাগবে — খেলে আয় করো');beep(180,.15);return}
    save.coins-=w.price;save.owned.push(i);persist();switchW(i);renderPanels();
-   toast('🎉 '+w.name+' আনলক হয়েছে!');beep(900,.12)}))});
+   toast(''+w.name+' আনলক হয়েছে!');beep(900,.12)}))});
  const ss=$('shopSkins');ss.innerHTML='';
  skins.forEach((sk,i)=>{const owned=save.skinsOwned.includes(i);
-  ss.appendChild(itemCard(sk.icon,sk.name,sk.ds,owned?'✅ কেনা আছে':'🪙 '+sk.price+' দিয়ে কেনো','buy',owned,false,()=>{
+  ss.appendChild(itemCard(skinSVG(sk.accent,sk.body),sk.name,sk.ds,owned?'কেনা আছে':''+sk.price+' দিয়ে কেনো','buy',owned,false,()=>{
    if(owned)return;
-   if(save.coins<sk.price){toast('❌ কয়েন কম! আরো '+(sk.price-save.coins)+' 🪙 লাগবে');beep(180,.15);return}
+   if(save.coins<sk.price){toast('কয়েন কম! আরো '+(sk.price-save.coins)+' লাগবে');beep(180,.15);return}
    save.coins-=sk.price;save.skinsOwned.push(i);save.skin=i;persist();applySkin();renderPanels();
-   toast('🎉 '+sk.name+' স্কিন আনলক + লাগানো হয়েছে!');beep(900,.12)}))})}
+   toast(sk.name+' স্কিন আনলক + লাগানো হয়েছে!');beep(900,.12)}))})}
 document.querySelectorAll('#lobbyNav button').forEach(b=>b.onclick=()=>{
  renderPanels();$(b.dataset.panel).classList.add('open');beep(600,.05)});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{
  b.closest('.panel').classList.remove('open')});
 $('coinPill').onclick=()=>{renderPanels();$('market').classList.add('open')};
 $('dailyCoins').onclick=()=>{const today=new Date().toDateString();
- if(save.daily===today){toast('🎁 আজকের ফ্রি কয়েন নেওয়া হয়ে গেছে, কাল আবার!');return}
+ if(save.daily===today){toast('আজকের ফ্রি কয়েন নেওয়া হয়ে গেছে, কাল আবার!');return}
  save.daily=today;addCoins(100,'Daily bonus');renderPanels();beep(1000,.12)};
 function syncModePick(){$('modeTeam').classList.toggle('on',save.camModeType!=='duel');$('modeDuel').classList.toggle('on',save.camModeType==='duel')}
-$('modeTeam').onclick=()=>{save.camModeType='team';persist();syncModePick();toast('👥 TEAM মোড — ৪-৫ বন্ধু')};
-$('modeDuel').onclick=()=>{save.camModeType='duel';persist();syncModePick();toast('⚔️ 1 VS 1 মোড — একজন প্রতিপক্ষ')};
+$('modeTeam').onclick=()=>{save.camModeType='team';persist();syncModePick();toast('TEAM মোড — ৪-৫ বন্ধু')};
+$('modeDuel').onclick=()=>{save.camModeType='duel';persist();syncModePick();toast('1 VS 1 মোড — একজন প্রতিপক্ষ')};
 syncModePick();
 function syncTeamPick(){$('teamRed').classList.toggle('on',save.team==='red');$('teamBlue').classList.toggle('on',save.team==='blue')}
-$('teamRed').onclick=()=>{save.team='red';persist();syncTeamPick();toast('🔴 তুমি RED TEAM')};
-$('teamBlue').onclick=()=>{save.team='blue';persist();syncTeamPick();toast('🔵 তুমি BLUE TEAM')};
+$('teamRed').onclick=()=>{save.team='red';persist();syncTeamPick();toast('RED তুমি RED TEAM')};
+$('teamBlue').onclick=()=>{save.team='blue';persist();syncTeamPick();toast('BLUE তুমি BLUE TEAM')};
 syncTeamPick();
 $('pname').value=save.name||'SHADOW';
 $('pname').addEventListener('change',e=>{save.name=e.target.value.trim()||'SHADOW';
- e.target.value=save.name;persist();toast('👤 নাম সেভ হয়েছে: '+save.name)});
+ e.target.value=save.name;persist();toast('নাম সেভ হয়েছে: '+save.name)});
 let dynScale=1;
 function qualityCap(){const q=save.settings.quality;return q==='low'?1:q==='med'?Math.min(devicePixelRatio||1,1.35):Math.min(devicePixelRatio||1,1.7)}
 function applyQuality(){const q=save.settings.quality;
@@ -551,15 +672,24 @@ function applyQuality(){const q=save.settings.quality;
  renderer.shadowMap.enabled=q!=='low';sun.castShadow=q!=='low';
  scene.traverse(o=>{if(o.isMesh&&o.material)o.material.needsUpdate=true})}
 $('setQuality').value=save.settings.quality;
-$('setQuality').onchange=e=>{save.settings.quality=e.target.value;persist();applyQuality();toast('🎨 কোয়ালিটি: '+e.target.value)};
+$('setQuality').onchange=e=>{save.settings.quality=e.target.value;persist();applyQuality();toast('কোয়ালিটি: '+e.target.value)};
 function bindToggle(id,key){const el=$(id);el.classList.toggle('on',!!save.settings[key]);
  el.onclick=()=>{save.settings[key]=!save.settings[key];persist();
   el.classList.toggle('on',save.settings[key]);beep(700,.05)}}
 bindToggle('setSound','sound');bindToggle('setVib','vib');
 $('setSens').value=save.settings.sens;
 $('setSens').oninput=e=>{save.settings.sens=+e.target.value;persist()};
+function applyTheme(){document.body.dataset.theme=save.settings.theme||'neon'}
+$('setTheme').value=save.settings.theme||'neon';applyTheme();
+$('setTheme').onchange=e=>{save.settings.theme=e.target.value;persist();applyTheme();toast('থিম: '+e.target.value)};
+function applyFov(){camera.fov=save.settings.fov||72;camera.updateProjectionMatrix()}
+$('setFov').value=save.settings.fov||72;applyFov();
+$('setFov').oninput=e=>{save.settings.fov=+e.target.value;persist();applyFov()};
+bindToggle('setFps','fps');
+function syncFps(){$('fpsPill').style.display=save.settings.fps?'block':'none'}
+$('setFps').addEventListener('click',()=>setTimeout(syncFps,0));syncFps();
 $('resetSave').onclick=()=>{try{localStorage.removeItem(SAVE_KEY)}catch(e){}
- toast('🗑️ সেভ রিসেট হয়েছে — অ্যাপ আবার খুলো');setTimeout(()=>location.reload(),900)};
+ toast('সেভ রিসেট হয়েছে — অ্যাপ আবার খুলো');setTimeout(()=>location.reload(),900)};
 wi=save.owned.includes(save.weapon)?save.weapon:0;ammo=weapons[wi].mag;
 applySkin();buildWeaponBar();applyQuality();syncCoins();renderPanels();
 
@@ -580,18 +710,18 @@ async function goFullscreen(){try{if(!document.fullscreenElement&&document.docum
   await document.documentElement.requestFullscreen()}catch(e){}
  try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(e){}}
 $('consent').addEventListener('change',e=>{if(e.target.checked){
- $('err').textContent='⏳ মানুষ ডিটেকশন প্রস্তুত হচ্ছে…';
- loadDetector().then(()=>$('err').textContent='✅ ডিটেকশন প্রস্তুত — ক্যামেরা মোড চাপো')
- .catch(()=>$('err').textContent='⚠️ ডিটেকশন মডেল এখন লোড হয়নি, ক্যামেরা মোডে আবার চেষ্টা হবে।')}});
+ $('err').textContent='মানুষ ডিটেকশন প্রস্তুত হচ্ছে…';
+ loadDetector().then(()=>$('err').textContent='ডিটেকশন প্রস্তুত — ক্যামেরা মোড চাপো')
+ .catch(()=>$('err').textContent='ডিটেকশন মডেল এখন লোড হয়নি, ক্যামেরা মোডে আবার চেষ্টা হবে।')}});
 async function start(cam){goFullscreen();
  $('err').textContent='';
  if(cam){
   if(!$('consent').checked){$('err').textContent='আগে সম্মতির বক্সে টিক দাও — শুধু সম্মত বন্ধুদের সাথে খেলো।';return}
-  $('err').textContent='⏳ ক্যামেরা চালু হচ্ছে… permission চাইলে Allow দাও।';
+  $('err').textContent='ক্যামেরা চালু হচ্ছে… permission চাইলে Allow দাও।';
   const permitted=await ensureCameraPermission();
-  if(!permitted){$('err').textContent='📷 ক্যামেরা permission দেওয়া হয়নি। আবার ক্যামেরা মোড চেপে Allow দাও।';return}
+  if(!permitted){$('err').textContent='ক্যামেরা permission দেওয়া হয়নি। আবার ক্যামেরা মোড চেপে Allow দাও।';return}
   try{camStream=await getCameraStream()}
-  catch(e){$('err').textContent='📷 ক্যামেরা পাওয়া যায়নি/permission দেওয়া হয়নি। ক্যামেরা permission দিয়ে আবার চেষ্টা করো, অথবা 3D ARENA খেলো।';return}
+  catch(e){$('err').textContent='ক্যামেরা পাওয়া যায়নি/permission দেওয়া হয়নি। ক্যামেরা permission দিয়ে আবার চেষ্টা করো, অথবা 3D ARENA খেলো।';return}
   $('err').textContent='';
   teamScores={red:0,blue:0};duelScores={you:0,opp:0};trackSeq=0;tracks.length=0;mode='camera';playing=true;document.body.classList.add('camMode');
   const vid=$('cam');vid.srcObject=camStream;vid.style.display='block';
@@ -601,10 +731,10 @@ async function start(cam){goFullscreen();
   $('detect').style.display='block';$('exitCam').style.display='block';
   setArenaVisible(false);gun.position.set(.2,-.4,-.78);gun.scale.setScalar(1.28);
   $('lobby').classList.add('hidden');document.body.classList.remove('inLobby');startCamFx();hud();
-  camStatus('⏳ মানুষ ডিটেকশন মডেল লোড হচ্ছে…');
-  try{await loadDetector();camStatus('👀 মানুষ খুঁজছি… বন্ধুকে ক্যামেরার সামনে আনো');
-   detTimer=setInterval(detectLoop,110);detectLoop();
-  }catch(e){camStatus('⚠️ ডিটেকশন মডেল লোড হয়নি (ইন্টারনেট লাগবে) — ক্যামেরা+হাত/গান চলছে')}
+  camStatus('মানুষ ডিটেকশন মডেল লোড হচ্ছে…');
+  try{await loadDetector();camStatus('মানুষ খুঁজছি… বন্ধুকে ক্যামেরার সামনে আনো');
+   detTimer=setInterval(detectLoop,90);detectLoop();
+  }catch(e){camStatus('ডিটেকশন মডেল লোড হয়নি (ইন্টারনেট লাগবে) — ক্যামেরা+হাত/গান চলছে')}
   return}
  mode='arena';stopCamera();setArenaVisible(true);gun.position.set(.34,-.34,-.75);gun.scale.setScalar(1);
  $('lobby').classList.add('hidden');document.body.classList.remove('inLobby');playing=true;if(!enemies.length)spawnWave();hud()}
@@ -621,6 +751,7 @@ function animate(){requestAnimationFrame(animate);
  if(t-fpsCheck>2.5){fpsCheck=t;
   if(fpsEMA<42&&dynScale>.72){dynScale=Math.max(.72,dynScale-.14);applyQuality()}
   else if(fpsEMA>57&&dynScale<1){dynScale=Math.min(1,dynScale+.1);applyQuality()}}
+ if(save.settings.fps)$('fpsN').textContent=Math.round(fpsEMA);
  if(mode==='camera')drawTracks();
  if(firing&&weapons[wi].auto)shoot();
  let mx=mode==='camera'?0:joyVec.x,mz=mode==='camera'?0:joyVec.y;
@@ -643,15 +774,17 @@ function animate(){requestAnimationFrame(animate);
   e.armL.rotation.x=Math.sin(e.walk)*.7;e.armR.rotation.x=-Math.sin(e.walk)*.7;
   e.legL.rotation.x=-Math.sin(e.walk)*.7;e.legR.rotation.x=Math.sin(e.walk)*.7;
   if(d>2.1){p.x+=dx/d*e.speed*dt;p.z+=dz/d*e.speed*dt}
-  else{e.atk-=dt;if(e.atk<=0){e.atk=.9;player.hp-=e.boss?14:7;showMsg('⚠️ আঘাত!');beep(140,.18,'sawtooth',.18);
+  else{e.atk-=dt;if(e.atk<=0){e.atk=.9;player.hp-=e.boss?14:7;showMsg('আঘাত!');beep(140,.18,'sawtooth',.18);
    save.settings.vib&&navigator.vibrate&&navigator.vibrate(90);hud();
    if(player.hp<=0){playing=false;$('lobby').classList.remove('hidden');document.body.classList.add('inLobby');
-    $('err').textContent='💀 GAME OVER · Score '+player.score+' — আবার খেলতে 3D ARENA চাপো।';
-    player.hp=100;player.score=0;player.wave=1;enemies.forEach(x=>scene.remove(x.g));enemies.length=0;player.pos.set(0,1.7,14);hud()}}}}
+    $('err').textContent='GAME OVER · Score '+player.score+' — আবার খেলতে 3D ARENA চাপো।';
+    player.hp=200;player.score=0;player.wave=1;enemies.forEach(x=>scene.remove(x.g));enemies.length=0;player.pos.set(0,1.7,14);hud()}}}}
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life-=dt;p.v.y-=9*dt;p.m.position.addScaledVector(p.v,dt);
   if(p.life<=0){scene.remove(p.m);parts.splice(i,1)}}
  renderer.render(scene,camera)}
 animate();hud();
+(function preloadDetector(){const go=()=>loadDetector().catch(()=>setDetStatus('ডিটেকশন এখন লোড হয়নি — ক্যামেরা মোডে আবার চেষ্টা হবে'));
+ if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2500});else setTimeout(go,600)})();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)firing=false});
 </script></body></html>
