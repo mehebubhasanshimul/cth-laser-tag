@@ -2,7 +2,7 @@
 
 Original AR-style laser tag game by **MEHEBUB HASAN SHIMUL · CYBER TEAM HELP**.
 Inspired by the laser-tag genre only — no copied code, assets, name or artwork.
-Version **2.5.0** — same game in the browser and in the Android app.
+Version **2.6.0** — same game in the browser and in the Android app.
 
 ## Features
 - Camera background (getUserMedia, rear camera preferred) with animated aurora fallback if denied
@@ -76,3 +76,10 @@ Version **2.5.0** — same game in the browser and in the Android app.
 - Person detection preloads on app open (idle) with a warm-up inference and a lobby status line, so camera mode starts detecting immediately; first-ever load still needs internet for the CDN model.
 - Professional angled button theme (Neon / Cyber Red / Gold in Settings), Features panel, developer card, graphics quality + FPS counter toggle, Realistic View FOV slider (60-92).
 - Aim accuracy fix: shots use the union of the raw and smoothed detection boxes with a 26-54px aim-assist tolerance around the crosshair, so near-miss shots on a detected person register instead of MISS; head zone is the top 30%.
+
+## v2.6.0 — user logo/banner + NOVA/ECHO/VEGA/HALCYON armory
+- The user-supplied CTH LASER TAG artwork is now the app logo/icon and the lobby banner background. It is embedded as base64 in `assets.js` (binary files cannot be pushed through the GitHub connector); the Android build decodes it in `generateLauncherIcon` (android/app/build.gradle) into `mipmap-*/ic_launcher.png` + round icon, so the home-screen icon is the same artwork. `icon.png` (512), `lobby-banner.jpg` and `icon.svg` (embedded-PNG wrapper for favicon/PWA) carry the same image.
+- Weapons are defined in `weapons.json` (id, name, icon, damage, unlocked, price, rate, mag, auto) and mirrored as `WEAPONS_JSON` in `index.html`. Nine weapons: pistol/rifle/sniper (unlocked), SMG, shotgun, plus new **NOVA** (damage 28, auto rifle, 1500), **ECHO** (damage 18, fastest SMG, 1000), **VEGA** (damage 120, sniper, 2000) and **HALCYON** (damage 80, gold shotgun, 1800). Headshot = damage x2 against HP 200.
+- Real gun-skin icons: procedurally drawn PNG/WebP artwork per weapon in `weapons/<id>.png|.webp`, embedded as WebP data URIs in `assets.js` so web + APK both show them.
+- Lobby shows the selected loadout card (icon, name, damage/headshot/mag) with a **START MATCH** button (camera TEAM / 1 VS 1, consent still required); 3D Arena remains available.
+- Armory panel (formerly Gun Box) is a card grid of all 9 weapons with LOCKED/UNLOCKED tags, damage stats, unlock-by-coins and select; Market shows the same cards. Unlocks and the selected loadout persist in localStorage (`cthLaserTagV22`, migrated: default-unlocked weapons are always owned, invalid selections fall back safely).
