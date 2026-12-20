@@ -2,7 +2,7 @@
 
 Original AR-style laser tag game by **MEHEBUB HASAN SHIMUL · CYBER TEAM HELP**.
 Inspired by the laser-tag genre only — no copied code, assets, name or artwork.
-Version **2.3.0** — same game in the browser and in the Android app.
+Version **2.4.0** — same game in the browser and in the Android app.
 
 ## Features
 - Camera background (getUserMedia, rear camera preferred) with animated aurora fallback if denied
@@ -55,3 +55,9 @@ Version **2.3.0** — same game in the browser and in the Android app.
 - Fixed the camera permission race: JS now waits for Android's permission result (native bridge callback) before `getUserMedia`; WebView permission requests also trigger the Android dialog instead of being denied. Camera stream retries HD rear → rear → any camera, waits for metadata/`play()`, and the person-detector preloads when consent is ticked with one automatic retry.
 - True fullscreen app: immersive sticky system-bar hiding (re-applied on focus/resume), display-cutout short-edges, `100dvw/100dvh` layout, safe-area-aware controls, web fullscreen + landscape lock attempt.
 - Gorgeous pro lobby: animated gradient title, feature chips, glass/neon cards and buttons, landscape-compact layout. Camera mode stays camera-only — no cartoon enemies, no 3D background; only live camera + procedural hands (fingers/sleeves)/gun + on-device person detection with HEAD x2/body damage. Consent checkbox required; no upload/recording.
+
+## v2.4.0 — borderless camera + realistic viewmodel + bullet effects
+- Camera mode is fully borderless: the live camera fills the display with no frame, and person detection no longer draws a bounding-box rectangle or filled head zone. A small floating player marker, tiny head/body aim dots and a slim HP pill are the only detection overlays; HUD pills/buttons also lose their outlines in camera mode.
+- More detailed procedural hand/gun viewmodel: segmented gloved fingers and thumbs, palms/knuckles, watch/cuff, top rail, optic with glass, iron sights, ejection port, selector, trigger/trigger guard, grip and magazine ribs, foregrip and muzzle brake. Skin/sleeve/detail materials are excluded from skin recoloring.
+- Bullet effects: glowing tracer(s) from the muzzle to the crosshair (six pellets for shotgun), impact ring/particles, hit marker, ejected shell casing, recoil/muzzle flash and floating exact damage. Track boxes are smoothed between detections, the crosshair locks green over a detected person, and the smallest containing track is selected when people overlap. Head zone remains the top 28% for x2 damage; consenting friends only, on-device detection, no upload/recording.
+- Team mode: choose RED or BLUE in the lobby before camera mode. Up to five consenting friends are tracked as P1–P5 and auto-balanced between teams (P1 is always an opposing-team target, then teams alternate), with red/blue markers, a live 🔴:🔵 team-score HUD, team points for enemy head/body hits and DOWNs, and a −25 friendly-fire penalty with no HP damage to your own team.
