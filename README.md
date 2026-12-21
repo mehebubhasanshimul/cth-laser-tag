@@ -92,3 +92,9 @@ Version **2.6.0** — same game in the browser and in the Android app.
 - Hand/gun real skin: carbon-fiber procedural texture, metalness/roughness, per-weapon proportions (sniper long, pistol compact).
 - Gaming mode settings: one-tap gaming mode, gun volume, aim assist on/off + strength, crosshair color/size, plus existing quality/FPS/sensitivity/FOV/sound/vibration.
 - Real pistol viewmodel: "Compact Sidearm Pistol" GLB, CC0 1.0, 3DAssets.dev (https://3dassets.dev/assets/fps-survival-forest-outpost-weapon-sidearm-pistol-afb8da46), embedded base64 in pistol-model.js; procedural hand/grip stays, procedural gun is fallback. Sketchfab FPS arms checked: downloads require Sketchfab login (not bypassed); popular FP Arms by DJMaesen is CC BY-NC (rejected); CC BY arms models also login-gated.
+
+## v2.8.0 — HD full hands + reload animation
+- Full two-hand viewmodel: both hands with 3-segment fingers, knuckles, nails, thumbs, wrists, forearms and camo sleeves (watch on support arm), gripping the gun in camera + arena mode.
+- High-quality procedural textures (512px canvas): carbon-fiber weave, brushed/scratched metal, stippled polymer, skin, camo fabric and glove leather, with bump mapping and anisotropy; dedicated viewmodel key/rim/fill lighting so hands and gun skin stay clear.
+- Reload animation per weapon: support hand leaves the foregrip, magazine pulls out, spare magazine inserts, slide/bolt racks (shotgun: shell load + pump), synced with reload sound steps. Idle sway/breathing, recoil kick, muzzle flash core, weapon-switch dip, Aim/Scope toggle (Z key) moving the gun to center.
+- Graphics quality pixel-ratio caps raised (Medium 1.6x, High 2.2x, dynamic resolution still protects FPS). All v2.7 features kept: borderless camera, online room 1VS1, update popup, real gun sounds, armory, user logo, no emoji.
