@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>CTH Laser Tag 3D — FPS Arena</title>
 <meta name="description" content="CTH Laser Tag 3D FPS arena game. MEHEBUB HASAN SHIMUL · CYBER TEAM HELP">
-<meta name="theme-color" content="#030712"><link rel="icon" href="icon.svg"><script src="assets.js"></script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#030712"><link rel="icon" href="icon.svg"><script src="assets.js"></script><script src="pistol-model.js"></script><script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100dvh;width:100dvw;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:#030712;color:#fff;font-family:system-ui,'Noto Sans Bengali',sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -148,6 +148,28 @@ body[data-theme="gold"] h1{background:linear-gradient(90deg,#facc15,#fff7cc,#f59
 .lockTag{display:inline-block;background:rgba(220,38,38,.85);color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:2px}
 .ownTag{display:inline-block;background:rgba(22,163,74,.9);color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:2px}
 @media(orientation:landscape) and (max-height:520px){#loadout img{width:84px;height:47px}#loadout{padding:5px 10px;margin:3px 0}#startMatch{padding:11px;font-size:17px}}
+
+#netPill{display:none}
+#dmgFlash{position:fixed;inset:0;z-index:9;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(220,38,38,.75));opacity:0;transition:opacity .12s}
+#updateModal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,23,.78);backdrop-filter:blur(6px)}
+#updateModal.show{display:flex}
+.upCard{max-width:400px;width:100%;text-align:center;background:linear-gradient(160deg,rgba(8,47,73,.97),rgba(2,6,23,.97));border:1px solid rgba(250,204,21,.65);border-radius:24px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.upCard img{width:78px;height:78px;border-radius:20px;box-shadow:0 0 30px rgba(250,204,21,.5)}
+.upCard h2{margin:12px 0 4px;font-size:24px}
+.upCard p{color:#bae6fd;line-height:1.55;font-size:14px}
+.codeBox{display:flex;gap:8px;margin:10px 0}
+.codeBox input{flex:1;min-width:0;background:rgba(2,6,23,.85);border:1px solid rgba(34,211,238,.6);border-radius:14px;color:#fff;font-weight:1000;font-size:20px;letter-spacing:.28em;text-align:center;text-transform:uppercase;padding:13px 6px;outline:none}
+.codeBox button{flex:0 0 auto;padding:0 18px;border:0;border-radius:14px;font-weight:1000;color:#fff;background:linear-gradient(90deg,#0891b2,#2563eb)}
+#roomCodeBig{font-size:40px;font-weight:1000;letter-spacing:.3em;color:#facc15;text-shadow:0 0 24px rgba(250,204,21,.55);margin:8px 0}
+.roster{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.rosterCol{border-radius:16px;padding:12px;min-height:96px;text-align:left}
+.rosterCol.red{background:rgba(127,29,29,.45);border:1px solid rgba(248,113,113,.6)}
+.rosterCol.blue{background:rgba(23,37,84,.55);border:1px solid rgba(96,165,250,.6)}
+.rosterCol b{display:block;margin-bottom:8px;letter-spacing:.06em}
+.rosterCol div{font-weight:800;font-size:14px;padding:4px 0;color:#e0f2fe}
+#netStatus{font-weight:900;color:#a5f3fc;line-height:1.55;margin:8px 0}
+.setRow input[type=color]{width:52px;height:38px;border:0;background:transparent}
+@media(orientation:landscape) and (max-height:520px){#roomCodeBig{font-size:28px}}
 </style></head><body class="inLobby">
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.7 12 20 12 20z"/></symbol>
@@ -176,7 +198,7 @@ body[data-theme="gold"] h1{background:linear-gradient(90deg,#facc15,#fff7cc,#f59
 <div id="victory"><div class="vTitle">VICTORY</div><div class="vSub" id="victorySub">WIN</div></div>
 <video id="cam" autoplay playsinline muted></video><canvas id="detect"></canvas><div id="gl"></div>
 <div class="hud" id="top"><div class="pill"><svg class="ic16" style="color:#f87171"><use href="#i-heart"/></svg> <span id="hpTxt">200</span><div id="hpWrap"><div id="hp"></div></div></div>
-<div class="pill"><svg class="ic16" style="color:#facc15"><use href="#i-star"/></svg> <span id="score">0</span></div><div class="pill"><svg class="ic16" style="color:#facc15"><use href="#i-coin"/></svg> <span id="coins">0</span></div><div class="pill" id="wavePill"><svg class="ic16" style="color:#38bdf8"><use href="#i-wave"/></svg> Wave <span id="wave">1</span></div><div class="pill" id="teamScore"><span class="dot red"></span> <span id="redScore">0</span> : <span id="blueScore">0</span> <span class="dot blue"></span></div><div class="pill" id="fpsPill">FPS <span id="fpsN">60</span></div></div>
+<div class="pill"><svg class="ic16" style="color:#facc15"><use href="#i-star"/></svg> <span id="score">0</span></div><div class="pill"><svg class="ic16" style="color:#facc15"><use href="#i-coin"/></svg> <span id="coins">0</span></div><div class="pill" id="wavePill"><svg class="ic16" style="color:#38bdf8"><use href="#i-wave"/></svg> Wave <span id="wave">1</span></div><div class="pill" id="teamScore"><span class="dot red"></span> <span id="redScore">0</span> : <span id="blueScore">0</span> <span class="dot blue"></span></div><div class="pill" id="fpsPill">FPS <span id="fpsN">60</span></div><div class="pill" id="netPill">NET</div></div><div id="dmgFlash"></div>
 <div class="hud pill" id="camStatus"></div><button class="btn" id="exitCam" title="মেনু" aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 <div class="hud" id="cross"><svg viewBox="0 0 48 48" style="width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round"><circle cx="24" cy="24" r="13"/><path d="M24 2v12M24 34v12M2 24h12M34 24h12"/><circle cx="24" cy="24" r="2.2" fill="currentColor" stroke="none"/></svg></div><div id="hitmark">+</div><div class="hud" id="msg"></div>
 <div class="hud" id="ammo"><span id="ammoN">12</span><small id="wname">পিস্তল</small></div>
@@ -189,7 +211,7 @@ body[data-theme="gold"] h1{background:linear-gradient(90deg,#facc15,#fff7cc,#f59
 <div class="pill" id="coinPill"><svg class="ic16" style="color:#facc15"><use href="#i-coin"/></svg> <span id="coinsL">0</span></div></div>
 <div id="lobbyMid"><img id="logoImg" src="icon.svg" class="logoSrc" alt="CTH Laser Tag logo"><h1>CTH LASER TAG 3D</h1>
 <div class="sub">Full 3D FPS Arena — শত্রু রোবট আসবে, হেডশটে ডাবল ড্যামেজ!<br>বাম জয়স্টিক = হাঁটা · স্ক্রিন টেনে = তাকানো · টার্গেট বাটন = গুলি<br>কিলে কয়েন পাবে — মার্কেট থেকে গান/স্কিন আনলক করো!</div>
-<div class="chips"><span>Real Camera</span><span>Person Detect</span><span>Headshot x2</span><span>HP 200</span><span>Team 4-5</span><span>1 VS 1</span><span>Fullscreen</span></div><div id="detStatus">মানুষ ডিটেকশন প্রস্তুত হচ্ছে...</div>
+<div class="chips"><span>Real Camera</span><span>Person Detect</span><span>Headshot x2</span><span>HP 200</span><span>Team 4-5</span><span>1 VS 1</span><span>Fullscreen</span><span>Online 1VS1</span><span>Real Gun Sound</span></div><div id="detStatus">মানুষ ডিটেকশন প্রস্তুত হচ্ছে...</div>
 <div id="loadout"><img id="loImg" alt="Selected weapon"><div><div class="loName">LOADOUT · <span id="loName">পিস্তল</span></div><div class="loDs" id="loDs"></div></div></div>
 <button class="big" id="startMatch">START MATCH</button>
 <button class="ghost" id="play3d"><svg class="ic20"><use href="#i-play"/></svg> 3D ARENA খেলো</button>
@@ -197,7 +219,8 @@ body[data-theme="gold"] h1{background:linear-gradient(90deg,#facc15,#fff7cc,#f59
 <div id="modePick"><button id="modeTeam"><svg class="ic20"><use href="#i-users"/></svg> TEAM 4-5</button><button id="modeDuel"><svg class="ic20"><use href="#i-swords"/></svg> 1 VS 1</button></div>
 <div id="teamPick"><button id="teamRed"><span class="dot" style="background:#fff;color:#fff"></span> RED TEAM</button><button id="teamBlue"><span class="dot" style="background:#fff;color:#fff"></span> BLUE TEAM</button></div>
 <button class="ghost" id="playCam"><svg class="ic20"><use href="#i-cam"/></svg> ক্যামেরা মোড — TEAM / 1 VS 1</button>
-<div id="err"></div><div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.6.0</div></div>
+<button class="ghost" id="openRoom"><svg class="ic20"><use href="#i-users"/></svg> বন্ধু ইনভাইট · অনলাইন রুম (২ ফোন)</button>
+<div id="err"></div><div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.7.0</div></div>
 <div id="lobbyNav"><button data-panel="gunbox"><svg class="ic20"><use href="#i-bag"/></svg> আর্মরি</button><button data-panel="market"><svg class="ic20"><use href="#i-cart"/></svg> মার্কেট</button><button data-panel="features"><svg class="ic20"><use href="#i-star"/></svg> ফিচার</button><button data-panel="settings"><svg class="ic20"><use href="#i-gear"/></svg> সেটিংস</button></div>
 </div>
 <div class="panel" id="gunbox"><div class="panelHead"><h2>ARMORY · আর্মরি</h2><div class="pill"><svg class="ic16" style="color:#facc15"><use href="#i-coin"/></svg> <span class="coinsP">0</span></div><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -217,9 +240,12 @@ body[data-theme="gold"] h1{background:linear-gradient(90deg,#facc15,#fff7cc,#f59
 <div class="feat"><svg class="ic20"><use href="#i-bolt"/></svg><b>Three.js Engine</b><span>ওপেন সোর্স MIT ইঞ্জিন, dynamic resolution-এ ফাস্ট আর স্মুথ।</span></div>
 <div class="feat"><svg class="ic20"><use href="#i-eye"/></svg><b>Realistic View</b><span>FOV, গান sway, recoil, tracer, shell casing আর ড্যামেজ নম্বর।</span></div>
 <div class="feat"><svg class="ic20"><use href="#i-bag"/></svg><b>Armory + Loadout</b><span>NOVA, ECHO, VEGA, HALCYON সহ ৯টা গান — আনলক করে লোডআউট সিলেক্ট করে START MATCH।</span></div>
+<div class="feat"><svg class="ic20"><use href="#i-users"/></svg><b>Online Room 1VS1</b><span>রুম কোড/ইনভাইট লিংকে ২ ফোন কানেক্ট — ড্যামেজ, কিল, HP, স্কোর লাইভ সিঙ্ক।</span></div>
+<div class="feat"><svg class="ic20"><use href="#i-sound"/></svg><b>Real Gun Sound</b><span>প্রতিটা গানের আলাদা রিয়েল গানশট, রিলোড, হিট আর কিল সাউন্ড।</span></div>
+<div class="feat"><svg class="ic20"><use href="#i-target"/></svg><b>Real Pistol Model</b><span>Compact Sidearm Pistol 3D মডেল — CC0 লাইসেন্স (3DAssets.dev), পিস্তল সিলেক্ট করলেই আসল মডেল + হাত দেখাবে।</span></div>
 <div class="feat"><svg class="ic20"><use href="#i-shield"/></svg><b>Safe Play</b><span>শুধু সম্মত বন্ধুদের সাথে খেলো, সম্মতির বক্স বাধ্যতামূলক।</span></div>
 </div>
-<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · CTH Laser Tag 3D v2.6.0</span></div></div>
+<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · CTH Laser Tag 3D v2.7.0</span></div></div>
 </div></div>
 <div class="panel" id="settings"><div class="panelHead"><h2>সেটিংস</h2><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div class="panelBody">
@@ -232,9 +258,35 @@ body[data-theme="gold"] h1{background:linear-gradient(90deg,#facc15,#fff7cc,#f59
 <div class="setRow"><div>সাউন্ড<small>গুলি/হিটের শব্দ</small></div><button class="tgl" id="setSound"></button></div>
 <div class="setRow"><div>ভাইব্রেশন<small>গুলি/আঘাতে কাঁপবে</small></div><button class="tgl" id="setVib"></button></div>
 <div class="setRow"><div>Aim Sensitivity<small>স্ক্রিন টেনে তাকানোর স্পিড</small></div><input type="range" id="setSens" min="40" max="200" step="5"></div>
+<div class="setRow"><div>গেমিং মোড<small>এক ট্যাপে: FPS অন, সাউন্ড/ভাইব্রেশন অন, Aim Assist অন, স্মুথ গ্রাফিক্স</small></div><button class="tgl" id="setGaming"></button></div>
+<div class="setRow"><div>গানের সাউন্ড ভলিউম<small>রিয়েল গানশট, রিলোড, হিট সাউন্ড</small></div><input type="range" id="setSfxVol" min="0" max="100" step="5"></div>
+<div class="setRow"><div>Aim Assist<small>মানুষের কাছে গুলি লাগলেই হিট</small></div><button class="tgl" id="setAim"></button></div>
+<div class="setRow"><div>Aim Assist শক্তি<small>বেশি = সহজে হিট</small></div><input type="range" id="setAimStr" min="40" max="200" step="10"></div>
+<div class="setRow"><div>ক্রসহেয়ার রঙ<small>তাকানোর চিহ্নের রঙ</small></div><input type="color" id="setCrossColor"></div>
+<div class="setRow"><div>ক্রসহেয়ার সাইজ<small>ছোট / বড়</small></div><input type="range" id="setCrossSize" min="30" max="70" step="2"></div>
+<div class="setRow"><div>আপডেট চেক<small>GitHub-এ নতুন ভার্সন আছে কিনা দেখো</small></div><button class="closeBtn" id="checkUpdate" style="width:auto;border-radius:12px;padding:0 14px">চেক করো</button></div>
 <div class="setRow"><div>সেভ রিসেট<small>কয়েন/গান/স্কিন সব মুছে যাবে</small></div><button class="closeBtn" id="resetSave" style="width:auto;border-radius:12px;padding:0 14px">রিসেট</button></div>
-<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · v2.6.0 · Three.js (MIT)</span></div></div>
+<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · v2.7.0 · Three.js (MIT)</span></div></div>
 </div></div>
+
+<div class="panel" id="room"><div class="panelHead"><h2>অনলাইন রুম · ইনভাইট</h2><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="panelBody">
+<div class="sub" style="text-align:left">এক ফোনে <b>রুম তৈরি</b> করো, কোড বা ইনভাইট লিংক বন্ধুকে পাঠাও। বন্ধু অন্য ফোনে কোড দিয়ে জয়েন করলেই 1 VS 1-এ ড্যামেজ, কিল, HP আর স্কোর দুই ফোনে লাইভ দেখাবে। টিম মোডে রুমের সবাই RED/BLUE তালিকায় আসবে। কোনো ব্যক্তিগত তথ্য যায় না — শুধু গেমের নাম, টিম, HP, স্কোর।</div>
+<div id="roomCodeBig">------</div>
+<div id="netStatus">এখনো রুমে নেই।</div>
+<button class="big" id="createRoom">রুম তৈরি করো (হোস্ট)</button>
+<div class="codeBox"><input id="joinCode" maxlength="6" placeholder="CODE" autocomplete="off"><button id="joinRoom">জয়েন</button></div>
+<button class="ghost" id="inviteShare">ইনভাইট লিংক পাঠাও (WhatsApp / শেয়ার)</button>
+<button class="ghost" id="copyCode">কোড + লিংক কপি করো</button>
+<div class="roster"><div class="rosterCol red"><b><span class="dot" style="background:#f87171;color:#f87171"></span> RED TEAM</b><div id="rosterRed">—</div></div>
+<div class="rosterCol blue"><b><span class="dot" style="background:#60a5fa;color:#60a5fa"></span> BLUE TEAM</b><div id="rosterBlue">—</div></div></div>
+<button class="ghost" id="leaveRoom">রুম থেকে বের হও</button>
+<div class="credit">ইন্টারনেট লাগবে। কানেকশন না হলে লোকাল TEAM / 1 VS 1 আগের মতোই চলবে।</div>
+</div></div>
+<div id="updateModal"><div class="upCard"><img src="icon.svg" class="logoSrc" alt="CTH logo">
+<h2>নতুন আপডেট এসেছে</h2><p id="updateTxt">CTH Laser Tag-এর নতুন ভার্সন তৈরি।</p>
+<button class="big" id="updateNow">এখনই আপডেট করো</button>
+<button class="ghost" id="updateLater">পরে</button></div></div>
 <div id="toast"></div>
 <script type="module">
 const $=id=>document.getElementById(id);
@@ -397,7 +449,7 @@ const skins=[{name:'ডিফল্ট',price:0,accent:null,body:null,ds:'গা
 {name:'রয়্যাল পার্পল',price:750,accent:0xc084fc,body:0x3b0764,ds:'রাজকীয় বেগুনি'}];
 const SAVE_KEY='cthLaserTagV22';
 let save={coins:500,owned:[0,1,2],skinsOwned:[0],skin:0,weapon:0,best:0,name:'SHADOW',daily:0,
- team:'red',camModeType:'team',settings:{quality:'med',sound:true,vib:true,sens:100,theme:'neon',fov:72,fps:false}};
+ team:'red',camModeType:'team',settings:{quality:'med',sound:true,vib:true,sens:100,theme:'neon',fov:72,fps:false,sfxVol:80,aim:true,aimStr:100,crossColor:'#a3e635',crossSize:44,gaming:false}};
 try{const raw=localStorage.getItem(SAVE_KEY);if(raw){const d=JSON.parse(raw);
  save={...save,...d,settings:{...save.settings,...(d.settings||{})}}}}catch(e){}
 save.owned=[...new Set([...(save.owned||[]),...weapons.map((w,i)=>w.unlocked?i:-1).filter(i=>i>=0)])].filter(i=>weapons[i]);
@@ -412,9 +464,66 @@ function syncCoins(){['coins','coinsL'].forEach(id=>{const e=$(id);if(e)e.textCo
 let teamScores={red:0,blue:0},duelScores={you:0,opp:0};
 let wi=0,ammo=12,reloading=false,lastShot=0,playing=false,firing=false,mode='arena',camStream=null,detModel=null,detTimer=null,detBusy=false;const tracks=[];let trackSeq=0;
 let AC;function beep(f,d=.08,type='square',v=.12){if(!save.settings.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+
+// ===== Real gun sound engine (procedural WebAudio, no copyrighted audio) =====
+let noiseBuf=null,masterGain=null,echoSend=null;
+function audioCtx(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();
+ masterGain=AC.createGain();masterGain.gain.value=(save.settings.sfxVol??80)/100;
+ const comp=AC.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=8;
+ masterGain.connect(comp);comp.connect(AC.destination);
+ const delay=AC.createDelay(1);delay.delayTime.value=.13;
+ const fb=AC.createGain();fb.gain.value=.24;const wet=AC.createGain();wet.gain.value=.16;
+ echoSend=AC.createGain();echoSend.gain.value=1;echoSend.connect(delay);delay.connect(fb);fb.connect(delay);delay.connect(wet);wet.connect(masterGain);
+ noiseBuf=AC.createBuffer(1,AC.sampleRate*1.2,AC.sampleRate);
+ const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ if(AC.state==='suspended')AC.resume();return AC}
+function noiseHit(t0,dur,filterType,freq,q,vol,echo=0){const src=AC.createBufferSource();src.buffer=noiseBuf;
+ src.playbackRate.value=.9+Math.random()*.2;
+ const f=AC.createBiquadFilter();f.type=filterType;f.frequency.value=freq;f.Q.value=q;
+ const g=AC.createGain();g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.001,t0+dur);
+ src.connect(f);f.connect(g);g.connect(masterGain);if(echo>0){const eg=AC.createGain();eg.gain.value=echo;g.connect(eg);eg.connect(echoSend)}
+ src.start(t0,Math.random()*.5);src.stop(t0+dur+.05)}
+function toneHit(t0,f0,f1,dur,type,vol){const o=AC.createOscillator(),g=AC.createGain();
+ o.type=type;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t0+dur);
+ g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.001,t0+dur);
+ o.connect(g);g.connect(masterGain);o.start(t0);o.stop(t0+dur+.05)}
+const GUN_SND={pistol:{boom:150,crack:3200,body:900,dur:.22,vol:.9,echo:.25},
+ rifle:{boom:120,crack:2600,body:750,dur:.28,vol:1,echo:.4},
+ smg:{boom:170,crack:3600,body:1100,dur:.16,vol:.75,echo:.2},
+ sniper:{boom:75,crack:2000,body:480,dur:.75,vol:1.25,echo:1},
+ shotgun:{boom:85,crack:1500,body:420,dur:.6,vol:1.2,echo:.8}};
+function sfxShot(w){if(!save.settings.sound)return;try{audioCtx();const t0=AC.currentTime;
+ const p=GUN_SND[w.type]||GUN_SND.rifle;
+ noiseHit(t0,.045,'highpass',p.crack,.7,p.vol,p.echo);            // supersonic crack
+ noiseHit(t0,p.dur,'lowpass',p.body,.6,p.vol*.95,p.echo);          // muzzle blast body
+ toneHit(t0,p.boom,p.boom*.32,p.dur,'sine',p.vol*.9);              // chest thump
+ noiseHit(t0+.012,.09,'bandpass',p.crack*.55,1.4,p.vol*.5,0);      // mechanical snap
+ if(w.type==='shotgun')noiseHit(t0+.03,.35,'lowpass',300,.5,.7,.6);
+ if(w.type==='sniper')noiseHit(t0+.05,.8,'lowpass',900,.4,.35,1.2);
+}catch(e){}}
+function sfxReload(w){if(!save.settings.sound)return;try{audioCtx();const t0=AC.currentTime;
+ const step=(w.reload||1200)/1000;
+ noiseHit(t0,.05,'bandpass',1800,3,.5);toneHit(t0,320,180,.07,'square',.18);          // mag out
+ noiseHit(t0+step*.45,.06,'bandpass',1200,3,.55);toneHit(t0+step*.45,220,140,.08,'square',.2); // mag in
+ noiseHit(t0+step*.82,.05,'highpass',3000,1,.6);toneHit(t0+step*.82,700,420,.06,'square',.25); // bolt rack
+}catch(e){}}
+function sfxHit(head){if(!save.settings.sound)return;try{audioCtx();const t0=AC.currentTime;
+ noiseHit(t0,.09,'lowpass',700,.8,.8);toneHit(t0,head?1500:950,head?900:600,.09,'triangle',.35);
+ if(head)toneHit(t0+.02,2400,1800,.14,'sine',.3)}catch(e){}}
+function sfxKill(){if(!save.settings.sound)return;try{audioCtx();const t0=AC.currentTime;
+ toneHit(t0,880,440,.22,'triangle',.4);toneHit(t0+.1,1320,880,.25,'triangle',.35);
+ noiseHit(t0,.3,'lowpass',500,.6,.5,.4)}catch(e){}}
+function sfxHurt(){if(!save.settings.sound)return;try{audioCtx();const t0=AC.currentTime;
+ toneHit(t0,180,70,.22,'sawtooth',.4);noiseHit(t0,.16,'lowpass',600,.7,.6)}catch(e){}}
+function sfxEmpty(){if(!save.settings.sound)return;try{audioCtx();
+ noiseHit(AC.currentTime,.04,'highpass',3500,1,.4)}catch(e){}}
+function sfxVictory(){if(!save.settings.sound)return;try{audioCtx();const t0=AC.currentTime;
+ [523,659,784,1046,784,1046].forEach((f,i)=>{toneHit(t0+i*.16,f,f,.34,'triangle',.42);
+  toneHit(t0+i*.16,f/2,f/2,.34,'sine',.3)});
+ noiseHit(t0,.9,'lowpass',1200,.4,.18,.8)}catch(e){}}
 let roundWins=0;
 function showVictory(sub){const v=$('victory');$('victorySub').textContent=sub;v.classList.add('show');
- beep(880,.16,'triangle',.16);setTimeout(()=>beep(1174,.18,'triangle',.16),140);setTimeout(()=>beep(1568,.26,'triangle',.16),300);
+ sfxVictory();
  save.settings.vib&&navigator.vibrate&&navigator.vibrate([60,40,120]);
  const cols=['#facc15','#22d3ee','#f472b6','#a3e635','#fff'];
  for(let i=0;i<70;i++){const d=document.createElement('div');d.className='confetti';
@@ -428,26 +537,58 @@ function hud(){if(player.score>save.best){save.best=player.score;persist()}$('sc
  else{$('teamScore').innerHTML='<span class="dot red"></span> <span id="redScore">'+teamScores.red+'</span> : <span id="blueScore">'+teamScores.blue+'</span> <span class="dot blue"></span>'}$('ammoN').textContent=reloading?'...':ammo;$('wname').textContent=weapons[wi].name}
 const gunBodyMats=[];gun.traverse(o=>{if(o.isMesh&&!o.userData.noSkin&&o.material&&o.material.isMeshStandardMaterial)gunBodyMats.push(o.material)});
 const gunBodyOrig=gunBodyMats.map(m=>m.color.getHex());
+let carbonTex=null;
+function makeCarbonTex(){if(carbonTex)return carbonTex;const cv=document.createElement('canvas');cv.width=cv.height=128;
+ const x=cv.getContext('2d');x.fillStyle='#17181c';x.fillRect(0,0,128,128);
+ for(let i=0;i<16;i++)for(let j=0;j<16;j++){x.fillStyle=(i+j)%2?'#23252c':'#101116';
+  x.fillRect(i*8,j*8,8,8);x.fillStyle='rgba(255,255,255,.10)';x.fillRect(i*8,j*8,8,2)}
+ carbonTex=new THREE.CanvasTexture(cv);carbonTex.wrapS=carbonTex.wrapT=THREE.RepeatWrapping;
+ carbonTex.repeat.set(3,3);return carbonTex}
 function applySkin(){const sk=skins[save.skin];
+ gunBodyMats.forEach(m=>{m.map=makeCarbonTex();m.roughness=.38;m.metalness=.62;m.needsUpdate=true});
+ const wt=weapons[wi].type;gun.scale.set(1,wt==='sniper'?1.06:1,wt==='sniper'?1.22:wt==='shotgun'?1.12:wt==='pistol'?.82:1);
  accent.material.color.setHex(sk.accent??weapons[wi].color);
  gunBodyMats.forEach((m,i)=>m.color.setHex(sk.body??gunBodyOrig[i]))}
+// Real CC0 pistol GLB viewmodel (fallback: procedural gun if load fails/offline)
+let realGun=null,realGunLoaded=false;
+const procGunMeshes=[];gun.traverse(o=>{if(o.isMesh&&!o.userData.noSkin)procGunMeshes.push(o)});
+function syncRealGun(){const use=realGunLoaded&&weapons[wi].type==='pistol';
+ if(realGun)realGun.visible=use;
+ // hide procedural gun parts, keep glove/skin hand meshes + flash
+ gun.traverse(o=>{if(!o.isMesh||(realGun&&realGun.getObjectById(o.id)))return;
+  const c=o.material&&o.material.color?o.material.color.getHex():0;
+  const isHand=c===0x1c1917||c===0x9a5a35||c===0x92400e;
+  if(!isHand)o.visible=!use});
+ accent.visible=!use;flashMesh.visible=true}
+(async function loadRealPistol(){try{
+ if(!window.__CTH_PISTOL_GLB)return;
+ const {GLTFLoader}=await import('./gltf-loader.js');
+ const bin=atob(window.__CTH_PISTOL_GLB),bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ const gltf=await new GLTFLoader().parseAsync(bytes.buffer,'');
+ realGun=gltf.scene;realGun.scale.setScalar(3.3);
+ realGun.position.set(-.02,-.5,-.48);realGun.rotation.set(.03,Math.PI,0);
+ realGun.traverse(o=>{if(o.isMesh){o.castShadow=false;
+  if(o.material){o.material.roughness=.42;o.material.metalness=.55}}});
+ gun.add(realGun);realGunLoaded=true;syncRealGun();
+}catch(e){realGunLoaded=false}})();
 function buildWeaponBar(){const bar=$('weapons');bar.innerHTML='';
  save.owned.slice().sort((a,b)=>a-b).forEach(i=>{const b=document.createElement('button');
   b.innerHTML=gunSVG(weapons[i].color,weapons[i].type)+' '+weapons[i].name;b.className=i===wi?'on':'';
   b.onclick=()=>switchW(i);bar.appendChild(b)})}
 function syncLoadout(){const w=weapons[wi];const im=$('loImg');if(im)im.src=weaponIcon(w);const n=$('loName');if(n)n.textContent=w.name;const d=$('loDs');if(d)d.textContent='ড্যামেজ '+w.damage+' · হেডশট '+(w.damage*2)+' · '+w.mag+' গুলি'+(w.auto?' · অটো ফায়ার':'')}
 function switchW(i){if(!save.owned.includes(i)){toast('আগে মার্কেট থেকে আনলক করো');return}
- wi=i;save.weapon=i;persist();ammo=weapons[i].mag;reloading=false;applySkin();buildWeaponBar();syncLoadout();
+ wi=i;save.weapon=i;persist();ammo=weapons[i].mag;reloading=false;applySkin();syncRealGun();buildWeaponBar();syncLoadout();
  gun.position.y=-.55;hud();beep(520,.06)}
-function reload(){if(reloading||ammo===weapons[wi].mag)return;reloading=true;hud();beep(300,.15,'triangle');
- setTimeout(()=>{ammo=weapons[wi].mag;reloading=false;hud();beep(700,.08)},weapons[wi].reload)}
+function reload(){if(reloading||ammo===weapons[wi].mag)return;reloading=true;hud();sfxReload(weapons[wi]);
+ setTimeout(()=>{ammo=weapons[wi].mag;reloading=false;hud()},weapons[wi].reload)}
 $('reload').onclick=reload;
 const ray=new THREE.Raycaster();
 function shoot(){
  if(!playing||reloading)return;const now=performance.now(),w=weapons[wi];
  if(now-lastShot<w.rate)return;lastShot=now;
- if(ammo<=0){reload();return}ammo--;
- beep(wi===2?160:900,.09,'sawtooth',.16);save.settings.vib&&navigator.vibrate&&navigator.vibrate(18);
+ if(ammo<=0){sfxEmpty();reload();return}ammo--;
+ sfxShot(w);save.settings.vib&&navigator.vibrate&&navigator.vibrate(18);
  flash.intensity=26;flashMesh.material.opacity=.95;gun.position.z=-.66;gun.rotation.x=.09;
  if(mode==='camera'){camShoot(w);if(ammo===0)setTimeout(reload,250);hud();return}
  ray.setFromCamera({x:0,y:0},camera);
@@ -459,9 +600,9 @@ function shoot(){
  scene.add(line);setTimeout(()=>{scene.remove(line);line.geometry.dispose()},70);
  if(hit){const e=hit.object.userData.enemy,isHead=!!hit.object.userData.head,dmg=w.dmg*(isHead?2:1);e.hp-=dmg;
   burst(hit.point,isHead?0xff2222:0xfbbf24,isHead?30:18);
-  showMsg(isHead?'HEADSHOT -'+dmg:'-'+dmg);beep(isHead?1200:800,.07);
+  showMsg(isHead?'HEADSHOT -'+dmg:'-'+dmg);sfxHit(isHead);
   if(e.hp<=0&&!e.dead){e.dead=true;player.score+=e.boss?500:100;burst(e.g.position.clone().setY(1.4),0xf472b6,42);
-   showMsg(e.boss?'BOSS DOWN +500':'+100');addCoins(e.boss?100:20,e.boss?'Boss kill':'Kill');scene.remove(e.g);
+   showMsg(e.boss?'BOSS DOWN +500':'+100');sfxKill();addCoins(e.boss?100:20,e.boss?'Boss kill':'Kill');scene.remove(e.g);
    if(enemies.every(x=>x.dead)){addCoins(50,'Wave clear');player.wave++;player.hp=Math.min(200,player.hp+50);enemies.length=0;setTimeout(spawnWave,900)}}}
  if(ammo===0)setTimeout(reload,250);hud()}
 $('fire').addEventListener('pointerdown',e=>{e.preventDefault();firing=true;shoot()});
@@ -588,16 +729,16 @@ function dmgPop(x,y,text,color,size){const d=document.createElement('div');d.cla
  document.body.appendChild(d);setTimeout(()=>d.remove(),1050)}
 function camShoot(w){const cx=innerWidth/2,cy=innerHeight/2,now=performance.now();
  const muzzleX=innerWidth*.59,muzzleY=innerHeight*.73;
- const pellets=w.name==='শটগান'?6:1;
+ const pellets=w.type==='shotgun'?6:1;
  for(let i=0;i<pellets;i++){const spread=pellets>1?(Math.random()-.5)*54:0,spreadY=pellets>1?(Math.random()-.5)*38:0;
-  camFx.push({type:'tracer',x1:muzzleX,y1:muzzleY,x2:cx+spread,y2:cy+spreadY,t0:now+i*12,life:150,width:w.name==='স্নাইপার'?5:3,color:'#'+w.color.toString(16).padStart(6,'0')})}
+  camFx.push({type:'tracer',x1:muzzleX,y1:muzzleY,x2:cx+spread,y2:cy+spreadY,t0:now+i*12,life:150,width:w.type==='sniper'?5:3,color:'#'+w.color.toString(16).padStart(6,'0')})}
  camFx.push({type:'shell',x:innerWidth*.63,y:innerHeight*.7,t0:now,life:620});
  const candidates=tracks.filter(x=>now-x.seen<1200&&now>=x.downUntil)
   .map(x=>{const r=x.box,d=trackBox(x);
    const b={x:Math.min(r.x,d.x),y:Math.min(r.y,d.y),
     w:Math.max(r.x+r.w,d.x+d.w)-Math.min(r.x,d.x),
     h:Math.max(r.y+r.h,d.y+d.h)-Math.min(r.y,d.y)};
-   const tol=Math.max(26,Math.min(54,b.w*.22));
+   const tol=save.settings.aim===false?6:Math.max(26,Math.min(54,b.w*.22))*((save.settings.aimStr||100)/100);
    const dx=Math.max(b.x-cx,0,cx-(b.x+b.w)),dy=Math.max(b.y-cy,0,cy-(b.y+b.h));
    return{x,b,dist:Math.hypot(dx,dy),tol,inside:dx===0&&dy===0}})
   .filter(o=>o.dist<=o.tol)
@@ -613,10 +754,10 @@ function camShoot(w){const cx=innerWidth/2,cy=innerHeight/2,now=performance.now(
  camFx.push({type:'impact',x:cx,y:cy,t0:now,life:head?520:400,color:head?'#ef4444':'#f59e0b',seed:Math.random()*6});
  const hm=$('hitmark');hm.style.color=head?'#f87171':'#fff';hm.classList.remove('show');void hm.offsetWidth;hm.classList.add('show');
  dmgPop(cx,cy-46,(head?'HEADSHOT ':'BODY ')+'-'+dmg+'  +'+pts,head?'#f87171':'#fbbf24',head?30:23);
- showMsg(head?'HEADSHOT -'+dmg+' HP':'BODY SHOT -'+dmg+' HP · বাকি '+Math.max(0,Math.ceil(t.hp)));beep(head?1300:850,.08);
+ showMsg(head?'HEADSHOT -'+dmg+' HP':'BODY SHOT -'+dmg+' HP · বাকি '+Math.max(0,Math.ceil(t.hp)));sfxHit(head);netSendHit(dmg,head,w);
  save.settings.vib&&navigator.vibrate&&navigator.vibrate(head?45:25);
  if(t.hp<=0){t.downUntil=now+5000;player.score+=150;if(save.camModeType==='duel')duelScores.you+=150;else teamScores[save.team]+=150;
-  addCoins(30,'Player DOWN');dmgPop(cx,cy-96,'P'+t.id+' DOWN +150','#a3e635',28);
+  addCoins(30,'Player DOWN');sfxKill();netSendKill();dmgPop(cx,cy-96,'P'+t.id+' DOWN +150','#a3e635',28);
   if(save.camModeType==='duel'){roundWins++;showVictory('WIN · 1 VS 1 · Round Wins '+roundWins+' · ৫ সেকেন্ডে আবার উঠবে')}
   else{const foes=tracks.filter(x=>x.team!==save.team&&now-x.seen<2500);
    if(foes.length&&foes.every(x=>now<x.downUntil))showVictory('WIN · '+(save.team==='red'?'RED':'BLUE')+' TEAM');
@@ -795,7 +936,7 @@ function animate(){requestAnimationFrame(animate);
   e.armL.rotation.x=Math.sin(e.walk)*.7;e.armR.rotation.x=-Math.sin(e.walk)*.7;
   e.legL.rotation.x=-Math.sin(e.walk)*.7;e.legR.rotation.x=Math.sin(e.walk)*.7;
   if(d>2.1){p.x+=dx/d*e.speed*dt;p.z+=dz/d*e.speed*dt}
-  else{e.atk-=dt;if(e.atk<=0){e.atk=.9;player.hp-=e.boss?14:7;showMsg('আঘাত!');beep(140,.18,'sawtooth',.18);
+  else{e.atk-=dt;if(e.atk<=0){e.atk=.9;player.hp-=e.boss?14:7;showMsg('আঘাত!');sfxHurt();dmgFlash();
    save.settings.vib&&navigator.vibrate&&navigator.vibrate(90);hud();
    if(player.hp<=0){playing=false;$('lobby').classList.remove('hidden');document.body.classList.add('inLobby');
     $('err').textContent='GAME OVER · Score '+player.score+' — আবার খেলতে 3D ARENA চাপো।';
@@ -804,6 +945,199 @@ function animate(){requestAnimationFrame(animate);
   if(p.life<=0){scene.remove(p.m);parts.splice(i,1)}}
  renderer.render(scene,camera)}
 animate();hud();
+
+// ===== v2.7.0 Online room (PeerJS WebRTC host-relay + MQTT fallback), invite, update popup =====
+const APP_VERSION='2.7.0';
+function dmgFlash(){const e=$('dmgFlash');if(!e)return;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,180)}
+function openExternal(url){try{if(window.AndroidBridge&&AndroidBridge.openUrl){AndroidBridge.openUrl(url);return}}catch(e){}
+ try{window.open(url,'_blank')}catch(e){location.href=url}}
+async function shareText(text,url){try{if(window.AndroidBridge&&AndroidBridge.shareText){AndroidBridge.shareText(text);return true}}catch(e){}
+ try{if(navigator.share){await navigator.share({title:'CTH Laser Tag',text,url});return true}}catch(e){}
+ try{await navigator.clipboard.writeText(text);toast('ইনভাইট কপি হয়েছে — WhatsApp-এ পেস্ট করো');return true}catch(e){}
+ toast('কপি হয়নি — কোডটা নিজে পাঠাও');return false}
+
+// ---- update popup: GitHub latest release, once per version ----
+let pendingUpdate=null;
+function verCmp(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);
+ for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0)}return 0}
+async function checkUpdate(manual){try{
+ const r=await fetch('https://api.github.com/repos/mehebubhasanshimul/cth-laser-tag/releases/latest',
+  {headers:{Accept:'application/vnd.github+json'}});
+ if(!r.ok)throw new Error('gh');const j=await r.json();
+ const latest=(j.tag_name||'').replace(/^v/,'');
+ if(latest&&verCmp(latest,APP_VERSION)>0){
+  const apk=(j.assets||[]).find(a=>/\.apk$/i.test(a.name));
+  pendingUpdate={version:latest,url:apk?apk.browser_download_url:j.html_url};
+  let dismissed='';try{dismissed=localStorage.getItem('cthUpdateDismissed')||''}catch(e){}
+  if(manual||dismissed!==latest){
+   $('updateTxt').textContent='CTH Laser Tag v'+latest+' তৈরি (তুমি আছো v'+APP_VERSION+')। আপডেট করলে নতুন ফিচার পাবে।';
+   $('updateModal').classList.add('show')}
+ }else if(manual)toast('তুমি সর্বশেষ ভার্সনে আছো · v'+APP_VERSION);
+}catch(e){if(manual)toast('আপডেট চেক হয়নি — ইন্টারনেট চেক করো')}}
+$('updateNow').onclick=()=>{if(pendingUpdate)openExternal(pendingUpdate.url);$('updateModal').classList.remove('show')};
+$('updateLater').onclick=()=>{if(pendingUpdate)try{localStorage.setItem('cthUpdateDismissed',pendingUpdate.version)}catch(e){}
+ $('updateModal').classList.remove('show')};
+$('checkUpdate').onclick=()=>checkUpdate(true);
+setTimeout(()=>checkUpdate(false),2500);
+
+// ---- online room state ----
+const net={peer:null,conns:new Map(),mqtt:null,code:'',isHost:false,connected:false,
+ myId:Math.random().toString(36).slice(2,9),roster:new Map(),oppHp:200,oppName:'',kills:0,deaths:0,stateTimer:null};
+function myInfo(){return{id:net.myId,name:save.name||'SHADOW',team:save.team,hp:Math.max(0,Math.ceil(player.hp)),
+ score:player.score,kills:net.kills,deaths:net.deaths,mode:save.camModeType}}
+function netStatus(t){const e=$('netStatus');if(e)e.textContent=t;
+ const pill=$('netPill');if(pill){pill.style.display=net.connected?'block':'none';
+  pill.textContent=net.connected?('NET '+net.code+(net.oppName?' · '+net.oppName+' HP '+Math.max(0,Math.ceil(net.oppHp)):'')):''}}
+function renderRoster(){net.roster.set(net.myId,myInfo());
+ const now=Date.now();for(const[k,v]of net.roster)if(k!==net.myId&&now-(v.seen||0)>12000)net.roster.delete(k);
+ const line=v=>'<div>'+(v.id===net.myId?'তুমি · ':'')+escapeHtml(v.name)+' · HP '+v.hp+' · স্কোর '+v.score+'</div>';
+ const red=[...net.roster.values()].filter(v=>v.team==='red'),blue=[...net.roster.values()].filter(v=>v.team!=='red');
+ $('rosterRed').innerHTML=red.length?red.map(line).join(''):'—';
+ $('rosterBlue').innerHTML=blue.length?blue.map(line).join(''):'—';
+ const opp=[...net.roster.values()].find(v=>v.id!==net.myId);
+ if(opp){net.oppName=opp.name;net.oppHp=opp.hp}netStatus(net.connected?
+  ('রুম '+net.code+' · '+(net.isHost?'হোস্ট':'জয়েন করা')+' · '+net.roster.size+' জন অনলাইন'+
+   (net.roster.size<2?' — বন্ধুর জয়েনের অপেক্ষা…':' — কানেক্টেড! ক্যামেরা মোডে খেলো')):'এখনো রুমে নেই।')}
+function escapeHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function netBroadcast(msg){msg.from=net.myId;const raw=JSON.stringify(msg);
+ for(const c of net.conns.values()){try{c.send(raw)}catch(e){}}
+ if(net.mqtt&&net.mqtt.readyState===1)try{net.mqttSend(raw)}catch(e){}}
+function netSendState(){if(net.connected)netBroadcast({t:'state',...myInfo()})}
+function netSendHit(dmg,head,w){if(!net.connected)return;
+ netBroadcast({t:'hit',dmg,head:!!head,weapon:w.name,team:save.team,...myInfo()})}
+function netSendKill(){if(!net.connected)return;net.kills++;
+ netBroadcast({t:'kill',team:save.team,...myInfo()});renderRoster()}
+function onNetMsg(raw,fromConn){let m;try{m=JSON.parse(raw)}catch(e){return}
+ if(!m||m.from===net.myId)return;
+ // host relays guest messages to other guests (team rooms)
+ if(net.isHost){for(const[id,c]of net.conns)if(c!==fromConn){try{c.send(raw)}catch(e){}}}
+ if(m.t==='hello'||m.t==='state'||m.t==='hit'||m.t==='kill'){
+  net.roster.set(m.from,{id:m.from,name:m.name||'PLAYER',team:m.team||'blue',
+   hp:m.hp??200,score:m.score||0,seen:Date.now()})}
+ if(m.t==='hello'){toast((m.name||'বন্ধু')+' রুমে জয়েন করেছে');beep(900,.1);netSendState()}
+ if(m.t==='hit'&&m.team!==save.team){
+  // In 1VS1 every enemy hit lands on me; in team mode hits are shown as team events.
+  if(save.camModeType==='duel'){
+   player.hp=Math.max(0,player.hp-(m.dmg||0));dmgFlash();sfxHurt();
+   save.settings.vib&&navigator.vibrate&&navigator.vibrate(m.head?90:55);
+   dmgPop(innerWidth/2,innerHeight/2-70,(m.head?'HEADSHOT ':'')+'-'+m.dmg+' HP','#f87171',30);
+   showMsg((m.name||'প্রতিপক্ষ')+' গুলি করেছে · তোমার HP '+Math.ceil(player.hp));hud();
+   if(player.hp<=0){net.deaths++;netBroadcast({t:'down',team:save.team,...myInfo()});
+    showMsg('DOWN! ৫ সেকেন্ডে আবার উঠবে');save.settings.vib&&navigator.vibrate&&navigator.vibrate([120,60,180]);
+    setTimeout(()=>{player.hp=200;hud();netSendState();showMsg('আবার উঠেছো · HP 200')},5000)}
+   netSendState();
+  }else showMsg((m.name||'সতীর্থ/শত্রু')+' হিট করেছে -'+m.dmg)}
+ if(m.t==='down'){roundWins++;player.score+=150;addCoins(30,'Online kill');
+  showVictory('WIN · 1 VS 1 Online · '+(m.name||'প্রতিপক্ষ')+' DOWN');hud()}
+ if(m.t==='kill')showMsg((m.name||'বন্ধু')+' একজনকে DOWN করেছে');
+ if(m.t==='leave'){net.roster.delete(m.from);toast((m.name||'বন্ধু')+' রুম ছেড়েছে')}
+ renderRoster()}
+function wireConn(conn){net.conns.set(conn.peer,conn);
+ conn.on('data',d=>onNetMsg(typeof d==='string'?d:JSON.stringify(d),conn));
+ conn.on('open',()=>{net.connected=true;netBroadcast({t:'hello',...myInfo()});renderRoster()});
+ conn.on('close',()=>{net.conns.delete(conn.peer);
+  if(!net.conns.size&&!net.isHost){net.connected=false;netStatus('কানেকশন ছিন্ন — আবার জয়েন করো, লোকাল মোড চলবে')}
+  renderRoster()});
+ conn.on('error',()=>{})}
+async function loadPeerJs(){if(window.Peer)return true;
+ try{await loadScript('peerjs.min.js');if(window.Peer)return true;throw 0}
+ catch(e){try{await loadScript('https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js');
+  return !!window.Peer}catch(e2){return false}}}
+function roomCodeGen(){const ch='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';
+ for(let i=0;i<6;i++)c+=ch[Math.floor(Math.random()*ch.length)];return c}
+async function createRoom(){leaveRoom(true);net.code=roomCodeGen();net.isHost=true;
+ $('roomCodeBig').textContent=net.code;netStatus('রুম তৈরি হচ্ছে…');
+ if(await loadPeerJs()){
+  net.peer=new Peer('cth-laser-'+net.code.toLowerCase()+'-host',{debug:0});
+  net.peer.on('open',()=>{net.connected=true;netStatus('রুম তৈরি! কোড '+net.code+' বন্ধুকে পাঠাও');
+   renderRoster();startStateLoop()});
+  net.peer.on('connection',c=>wireConn(c));
+  net.peer.on('error',e=>{if(e.type==='unavailable-id'){netStatus('কোড মিলে গেছে, আবার রুম তৈরি করো')}
+   else mqttFallback()});
+ }else mqttFallback()}
+async function joinRoom(code){code=(code||'').trim().toUpperCase();if(code.length<4){toast('সঠিক রুম কোড দাও');return}
+ leaveRoom(true);net.code=code;net.isHost=false;$('roomCodeBig').textContent=code;
+ netStatus('রুম '+code+'-এ কানেক্ট হচ্ছে…');
+ if(await loadPeerJs()){
+  net.peer=new Peer({debug:0});
+  net.peer.on('open',()=>{const c=net.peer.connect('cth-laser-'+code.toLowerCase()+'-host',{reliable:true});
+   wireConn(c);setTimeout(()=>{if(!net.connected)mqttFallback()},9000)});
+  net.peer.on('error',()=>mqttFallback());
+ }else mqttFallback()}
+// MQTT fallback (public brokers) if PeerJS cloud is unreachable
+function mqttFallback(){if(net.mqtt)return;netStatus('সরাসরি কানেকশন হয়নি, ব্যাকআপ সার্ভারে চেষ্টা…');
+ const brokers=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+ let bi=0;const topic='cthlasertag/v1/room/'+net.code;
+ const encLen=n=>{const o=[];do{let b=n%128;n=Math.floor(n/128);if(n>0)b|=128;o.push(b)}while(n>0);return o};
+ const mstr=s=>{const b=[...new TextEncoder().encode(s)];return[b.length>>8,b.length&255,...b]};
+ const pkt=(t,body)=>new Uint8Array([t,...encLen(body.length),...body]);
+ const tryNext=()=>{if(bi>=brokers.length){netStatus('অনলাইন কানেকশন হয়নি — ইন্টারনেট চেক করো। লোকাল TEAM / 1 VS 1 চলবে।');return}
+  let ws;try{ws=new WebSocket(brokers[bi++],'mqtt')}catch(e){tryNext();return}
+  ws.binaryType='arraybuffer';const to=setTimeout(()=>{try{ws.close()}catch(e){}tryNext()},7000);
+  ws.onopen=()=>{ws.send(pkt(0x10,[0,4,77,81,84,84,4,2,0,60,...mstr('cth'+net.myId)]))};
+  ws.onmessage=e=>{const d=new Uint8Array(e.data),type=d[0]>>4;
+   if(type===2){clearTimeout(to);net.mqtt=ws;
+    net.mqttSend=raw=>ws.send(pkt(0x30,[...mstr(topic),...new TextEncoder().encode(raw)]));
+    ws.send(pkt(0x82,[0,1,...mstr(topic),0]));net.connected=true;
+    netBroadcast({t:'hello',...myInfo()});renderRoster();startStateLoop();
+    net.pingTimer=setInterval(()=>{try{ws.send(pkt(0xc0,[]))}catch(e){}},25000)}
+   if(type===3){let i=1,m=1;while(true){const b=d[i++];m*=128;if(!(b&128))break}
+    const tl=(d[i]<<8)|d[i+1];onNetMsg(new TextDecoder().decode(d.slice(i+2+tl)),null)}};
+  ws.onerror=()=>{clearTimeout(to);tryNext()}};
+ tryNext()}
+function startStateLoop(){if(net.stateTimer)clearInterval(net.stateTimer);
+ net.stateTimer=setInterval(()=>{netSendState();renderRoster()},3000)}
+function leaveRoom(silent){if(net.connected&&!silent)netBroadcast({t:'leave',...myInfo()});
+ for(const c of net.conns.values()){try{c.close()}catch(e){}}net.conns.clear();
+ if(net.peer){try{net.peer.destroy()}catch(e){}net.peer=null}
+ if(net.mqtt){try{net.mqtt.close()}catch(e){}net.mqtt=null}
+ if(net.pingTimer)clearInterval(net.pingTimer);
+ if(net.stateTimer)clearInterval(net.stateTimer);
+ net.connected=false;net.roster.clear();net.oppName='';
+ if(!silent){net.code='';$('roomCodeBig').textContent='------';netStatus('রুম থেকে বের হয়েছো।');renderRoster()}}
+function inviteLink(){return 'https://cth-laser-tag.vercel.app/?room='+net.code+'&mode='+(save.camModeType==='duel'?'duel':'team')}
+$('openRoom').onclick=()=>{$('room').classList.add('open');renderRoster();beep(600,.05)};
+$('createRoom').onclick=()=>{audioCtx();createRoom()};
+$('joinRoom').onclick=()=>joinRoom($('joinCode').value);
+$('leaveRoom').onclick=()=>leaveRoom(false);
+$('inviteShare').onclick=()=>{if(!net.code){toast('আগে রুম তৈরি করো');return}
+ shareText('CTH Laser Tag খেলবি? আমার রুমে জয়েন কর — কোড: '+net.code+'\n'+inviteLink(),inviteLink())};
+$('copyCode').onclick=()=>{if(!net.code){toast('আগে রুম তৈরি করো');return}
+ shareText('CTH Laser Tag রুম কোড: '+net.code+'\n'+inviteLink(),inviteLink())};
+// invite link deep-link: ?room=CODE&mode=duel
+(function(){try{const q=new URLSearchParams(location.search),rc=q.get('room');
+ if(rc){$('joinCode').value=rc.toUpperCase();$('roomCodeBig').textContent=rc.toUpperCase();
+  if(q.get('mode')==='duel'){save.camModeType='duel';persist();syncModePick()}
+  $('room').classList.add('open');netStatus('ইনভাইট রুম '+rc.toUpperCase()+' — জয়েন চাপো, তারপর সম্মতির বক্সে টিক দিয়ে ক্যামেরা মোড খেলো')}
+}catch(e){}})();
+window.__cthNet={net,createRoom,joinRoom,leaveRoom,netSendHit,netSendKill,onNetMsg,
+ get connected(){return net.connected},get rosterSize(){return net.roster.size}};
+
+// ---- gaming settings bindings ----
+function applyCross(){const c=$('cross');c.style.color=save.settings.crossColor||'#a3e635';
+ const sz=(save.settings.crossSize||44)+'px';const svg=c.querySelector('svg');
+ if(svg){svg.style.width=sz;svg.style.height=sz}}
+bindToggle('setAim','aim');bindToggle('setGaming','gaming');
+$('setSfxVol').value=save.settings.sfxVol??80;
+$('setSfxVol').oninput=e=>{save.settings.sfxVol=+e.target.value;persist();
+ if(masterGain)masterGain.gain.value=save.settings.sfxVol/100};
+$('setSfxVol').onchange=()=>sfxShot(weapons[wi]);
+$('setAimStr').value=save.settings.aimStr||100;
+$('setAimStr').oninput=e=>{save.settings.aimStr=+e.target.value;persist()};
+$('setCrossColor').value=save.settings.crossColor||'#a3e635';
+$('setCrossColor').oninput=e=>{save.settings.crossColor=e.target.value;persist();applyCross()};
+$('setCrossSize').value=save.settings.crossSize||44;
+$('setCrossSize').oninput=e=>{save.settings.crossSize=+e.target.value;persist();applyCross()};
+applyCross();
+$('setGaming').addEventListener('click',()=>{if(!save.settings.gaming)return;
+ save.settings.fps=true;save.settings.sound=true;save.settings.vib=true;save.settings.aim=true;
+ if(save.settings.quality==='high')save.settings.quality='med';
+ persist();applyQuality();syncFps();
+ $('setQuality').value=save.settings.quality;
+ ['setSound','setVib','setFps','setAim'].forEach((id,i)=>$(id).classList.toggle('on',
+  [save.settings.sound,save.settings.vib,save.settings.fps,save.settings.aim][i]));
+ toast('গেমিং মোড অন — FPS, সাউন্ড, Aim Assist চালু')});
+
 (function preloadDetector(){const go=()=>loadDetector().catch(()=>setDetStatus('ডিটেকশন এখন লোড হয়নি — ক্যামেরা মোডে আবার চেষ্টা হবে'));
  if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2500});else setTimeout(go,600)})();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});

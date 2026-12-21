@@ -83,3 +83,12 @@ Version **2.6.0** — same game in the browser and in the Android app.
 - Real gun-skin icons: procedurally drawn PNG/WebP artwork per weapon in `weapons/<id>.png|.webp`, embedded as WebP data URIs in `assets.js` so web + APK both show them.
 - Lobby shows the selected loadout card (icon, name, damage/headshot/mag) with a **START MATCH** button (camera TEAM / 1 VS 1, consent still required); 3D Arena remains available.
 - Armory panel (formerly Gun Box) is a card grid of all 9 weapons with LOCKED/UNLOCKED tags, damage stats, unlock-by-coins and select; Market shows the same cards. Unlocks and the selected loadout persist in localStorage (`cthLaserTagV22`, migrated: default-unlocked weapons are always owned, invalid selections fall back safely).
+
+## v2.7.0 (2026-12-21)
+- Real procedural gun sounds per weapon type (crack + muzzle blast + thump + echo), reload/hit/headshot/kill/hurt/victory sounds. No copyrighted audio.
+- In-app update popup: checks GitHub latest release, Update now / Later (once per version), manual check in Settings.
+- Online room + invite: create room code, share invite link (WhatsApp/share sheet/clipboard), RED/BLUE roster.
+- 1 VS 1 two phones: PeerJS WebRTC host-relay (MQTT public-broker fallback) syncs damage, DOWN/kill, HP, score, respawn between phones. Team room syncs roster/score. Internet required; local TEAM/1VS1 still works offline.
+- Hand/gun real skin: carbon-fiber procedural texture, metalness/roughness, per-weapon proportions (sniper long, pistol compact).
+- Gaming mode settings: one-tap gaming mode, gun volume, aim assist on/off + strength, crosshair color/size, plus existing quality/FPS/sensitivity/FOV/sound/vibration.
+- Real pistol viewmodel: "Compact Sidearm Pistol" GLB, CC0 1.0, 3DAssets.dev (https://3dassets.dev/assets/fps-survival-forest-outpost-weapon-sidearm-pistol-afb8da46), embedded base64 in pistol-model.js; procedural hand/grip stays, procedural gun is fallback. Sketchfab FPS arms checked: downloads require Sketchfab login (not bypassed); popular FP Arms by DJMaesen is CC BY-NC (rejected); CC BY arms models also login-gated.
