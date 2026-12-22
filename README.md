@@ -112,3 +112,8 @@ Version **2.6.0** — same game in the browser and in the Android app.
 - Original city arena map: street with lane markings, sidewalks, window buildings, parked bus, striped barriers, crate stacks, street lights. No copied map assets.
 - Android versionCode 21, versionName 3.0.0. Update popup checks GitHub latest release.
 - Free3D weapons page checked 2026-12-22: listing shows no clear per-model CC0/commercial license, so no Free3D model was downloaded or copied. Guns remain original high-detail procedural viewmodels with 512px textures, laser/flashlight/controls/screws detail kit.
+
+## v3.1.0 — tan tactical gloves, detailed pistol, Zombie Mode
+- Original procedural viewmodel upgrade: tan tactical gloves/sleeves, detailed fingers with knuckle pads and stitching gripping the gun (pistol + long guns).
+- New original detailed pistol: iron sights (rear notch + front post red dot), rear/front slide serrations, ejection port, accessory rail, textured grip panels, animated slide recoil and magazine drop/insert on reload with support-hand choreography. No Sketchfab/Mixamo assets downloaded or embedded (login/copyright) — all geometry is original code.
+- Zombie Mode (sidebar + profile mode card): original green zombie character with glowing eyes, open jaw/teeth, torn clothes, hunched walk, run when close, arms-forward claw attack, death fall animation, zombie waves and boss, green damage effects, markers/minimap support.
