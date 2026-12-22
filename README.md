@@ -105,3 +105,10 @@ Version **2.6.0** — same game in the browser and in the Android app.
 - Professional sidebar navigation (Home/Play/Armory/Market/3D Arena/Camera/Room/Profile/Settings), mode cards, profile stats page, in-game side rail (menu/aim/weapon switch). Bottom serial nav removed.
 - HUD: enemy markers with distance in meters (e.g. 42m) + HP bar, circular minimap with enemy dots/distance, crouch button (C key), colorful damage numbers + hitmarker, ammo HUD card. Settings toggles: markers, minimap, colorful hit effects.
 - Android versionCode 20, versionName 2.9.0. Update popup checks GitHub latest release.
+
+## v3.0.0 — home layout, long/short gun hands, city arena map
+- Home: center only START MATCH / 3D ARENA খেলো / ক্যামেরা মোড; right panel consent checkbox, TEAM 4-5, 1 VS 1, আর্মরি, RED TEAM, BLUE TEAM, loadout. Left sidebar kept.
+- Original procedural long-arm rifle viewmodel (long handguard/barrel, far support hand) and short-arm compact pistol viewmodel (short slide/body, support hand on grip). No Sketchfab assets downloaded or copied.
+- Original city arena map: street with lane markings, sidewalks, window buildings, parked bus, striped barriers, crate stacks, street lights. No copied map assets.
+- Android versionCode 21, versionName 3.0.0. Update popup checks GitHub latest release.
+- Free3D weapons page checked 2026-12-22: listing shows no clear per-model CC0/commercial license, so no Free3D model was downloaded or copied. Guns remain original high-detail procedural viewmodels with 512px textures, laser/flashlight/controls/screws detail kit.
