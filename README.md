@@ -118,3 +118,10 @@ Version **2.6.0** — same game in the browser and in the Android app.
 - New original detailed pistol: iron sights (rear notch + front post red dot), rear/front slide serrations, ejection port, accessory rail, textured grip panels, animated slide recoil and magazine drop/insert on reload with support-hand choreography. No Sketchfab/Mixamo assets downloaded or embedded (login/copyright) — all geometry is original code.
 - Zombie Mode (sidebar + profile mode card): original green zombie character with glowing eyes, open jaw/teeth, torn clothes, hunched walk, run when close, arms-forward claw attack, death fall animation, zombie waves and boss, green damage effects, markers/minimap support.
 - v3.1.1 offline/fast detection: TensorFlow.js + COCO-SSD libs bundled locally (no CDN), detection model downloaded into APK assets at build time (~18MB, Apache-2.0) so person detection works offline in the app; web version caches shell+model via service worker after first load. Preload starts immediately on app open, inference on downscaled frame with dynamic resolution (224-384px) and 50ms loop.
+
+## v3.2.0 — visible zombie mode + daytime city + bigger gloves
+- Prominent green "জম্বি মোড" button in home center; one tap starts zombie wave immediately with zombies spawning in front of the player (6.5-17m), bigger green detailed zombies (torn clothes, claws, glowing eyes, walk/run/attack/death).
+- Daytime city arena: blue sky/clouds/sun, asphalt road texture with lane markings, concrete sidewalks, building facades with windows/balconies/AC/shop signs/awnings on all street faces, detailed bus (windshield/route sign/headlights/mirrors), wood crates, leafy trees. Night grid floor and solid yellow wall removed.
+- Viewmodel: larger tan tactical gloves with wrapped fingers gripping pistol/rifle, sleeves, metal gun textures, sights/scope; neon accent strip removed.
+- Enemy markers limited to nearest 5 to avoid overlap. Fast offline person detection unchanged (bundled TF.js/COCO-SSD + APK model).
+- Verified headless screenshots: home zombie button, zombie wave close, pistol + rifle viewmodels (screenshot-v32-*.png). Real-phone test pending.

@@ -23,7 +23,7 @@ tasks.register('generateLauncherIcon') {
 }
 tasks.named('preBuild').configure { dependsOn tasks.named('generateLauncherIcon') }
 
-// v3.1.1: bundle person-detection model into APK assets at build time
+// v3.2.0: bundle person-detection model into APK assets at build time
 // (binary weights cannot be pushed via GitHub connector; CI downloads the
 // official TFJS COCO-SSD lite_mobilenet_v2 model, Apache-2.0, ~18MB).
 // App then runs detection fully offline. If download fails, app falls back
@@ -55,7 +55,7 @@ tasks.named('preBuild').configure { dependsOn tasks.named('downloadDetectModel')
 android {
   namespace 'com.cyberteamhelp.lasertag'
   compileSdk 34
-  defaultConfig { applicationId 'com.cyberteamhelp.lasertag'; minSdk 24; targetSdk 34; versionCode 23; versionName '3.1.1' }
+  defaultConfig { applicationId 'com.cyberteamhelp.lasertag'; minSdk 24; targetSdk 34; versionCode 24; versionName '3.2.0' }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
   kotlinOptions { jvmTarget = '17' }
   buildTypes { release { minifyEnabled false } }
