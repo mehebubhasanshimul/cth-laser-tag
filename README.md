@@ -98,3 +98,10 @@ Version **2.6.0** — same game in the browser and in the Android app.
 - High-quality procedural textures (512px canvas): carbon-fiber weave, brushed/scratched metal, stippled polymer, skin, camo fabric and glove leather, with bump mapping and anisotropy; dedicated viewmodel key/rim/fill lighting so hands and gun skin stay clear.
 - Reload animation per weapon: support hand leaves the foregrip, magazine pulls out, spare magazine inserts, slide/bolt racks (shotgun: shell load + pump), synced with reload sound steps. Idle sway/breathing, recoil kick, muzzle flash core, weapon-switch dip, Aim/Scope toggle (Z key) moving the gun to center.
 - Graphics quality pixel-ratio caps raised (Medium 1.6x, High 2.2x, dynamic resolution still protects FPS). All v2.7 features kept: borderless camera, online room 1VS1, update popup, real gun sounds, armory, user logo, no emoji.
+
+## v2.9.0 — human characters, sidebar app shell, HUD markers/minimap
+- 3D arena robot enemies replaced with original procedural human characters: head/hair/cap, jacket+vest, articulated arms holding a gun, legs/shoes, team headband/armband, boss gold. Walk/idle/aim/hit-flinch animation. No Sketchfab/Free Fire assets copied — weapon types only inspired original procedural equivalents.
+- Camera/arena viewmodel per-weapon shot animations: pistol slide, shotgun pump (support hand moves), sniper bolt, SMG fast cycle, rifle cycle, plus reload/recoil/aim/switch. 4 new guns: Tactical Pistol, Auto Shotgun, Pump Shotgun, Marksman (13 total).
+- Professional sidebar navigation (Home/Play/Armory/Market/3D Arena/Camera/Room/Profile/Settings), mode cards, profile stats page, in-game side rail (menu/aim/weapon switch). Bottom serial nav removed.
+- HUD: enemy markers with distance in meters (e.g. 42m) + HP bar, circular minimap with enemy dots/distance, crouch button (C key), colorful damage numbers + hitmarker, ammo HUD card. Settings toggles: markers, minimap, colorful hit effects.
+- Android versionCode 20, versionName 2.9.0. Update popup checks GitHub latest release.

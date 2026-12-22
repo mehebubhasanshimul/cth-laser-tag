@@ -18,7 +18,7 @@ html,body{margin:0;height:100dvh;width:100dvw;position:fixed;inset:0;overflow:hi
 #hp{height:100%;width:100%;background:linear-gradient(90deg,#22c55e,#a3e635);transition:width .2s}
 #cross{left:50%;top:50%;transform:translate(-50%,-50%);font-size:34px;color:#a3e635;text-shadow:0 0 12px #22c55e;pointer-events:none}
 #msg{left:50%;top:22%;transform:translateX(-50%);font-size:26px;font-weight:900;text-shadow:0 2px 14px #000;pointer-events:none;text-align:center;white-space:nowrap}
-#ammo{right:calc(env(safe-area-inset-right,0px) + 104px);bottom:calc(env(safe-area-inset-bottom,0px) + 132px);text-align:right;font-size:28px;font-weight:900;text-shadow:0 2px 10px #000;pointer-events:none}
+#ammo{right:calc(env(safe-area-inset-right,0px) + 104px);bottom:calc(env(safe-area-inset-bottom,0px) + 196px);text-align:right;font-size:28px;font-weight:900;text-shadow:0 2px 10px #000;pointer-events:none}
 #ammo small{display:block;font-size:13px;color:#a5f3fc}
 .btn{position:fixed;z-index:6;border:1px solid rgba(34,211,238,.6);background:rgba(2,6,23,.68);color:#fff;border-radius:50%;font-weight:900;backdrop-filter:blur(8px)}
 .btn:active{transform:scale(.94)}
@@ -73,7 +73,7 @@ body.camMode #top .pill,body.camMode #camStatus{background:linear-gradient(135de
 #plevel{color:#a5f3fc;font-size:12px;font-weight:800}
 #coinPill{cursor:pointer}
 #lobbyMid{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:430px;width:100%;margin:0 auto;text-align:center}
-#lobbyNav{display:flex;gap:8px;max-width:430px;width:100%;margin:0 auto}
+#lobbyNav{display:none;gap:8px;max-width:430px;width:100%;margin:0 auto}
 #lobbyNav button{flex:1;padding:13px 4px;border-radius:16px;border:1px solid rgba(34,211,238,.55);background:rgba(8,47,73,.85);color:#e0f2fe;font-weight:900;font-size:14px}
 #lobbyNav button:active{transform:scale(.96)}
 .panel{position:fixed;inset:0;z-index:11;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 12px);background:rgba(2,6,23,.94)}
@@ -170,6 +170,53 @@ body[data-theme="gold"] h1{background:linear-gradient(90deg,#facc15,#fff7cc,#f59
 #netStatus{font-weight:900;color:#a5f3fc;line-height:1.55;margin:8px 0}
 .setRow input[type=color]{width:52px;height:38px;border:0;background:transparent}
 @media(orientation:landscape) and (max-height:520px){#roomCodeBig{font-size:28px}}
+
+/* ===== v2.9.0 Sidebar app shell ===== */
+#sideBar{position:fixed;left:0;top:0;bottom:0;width:104px;z-index:15;display:flex;flex-direction:column;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 10px) 8px calc(env(safe-area-inset-bottom,0px) + 10px);background:linear-gradient(180deg,rgba(2,6,23,.94),rgba(8,47,73,.88));border-right:1px solid rgba(34,211,238,.45);backdrop-filter:blur(14px)}
+#sideBar .sbLogo{width:52px;height:52px;border-radius:16px;margin:0 auto 4px;display:block;box-shadow:0 0 22px rgba(34,211,238,.5)}
+#sideBar .sbTitle{text-align:center;font-weight:1000;font-size:11px;letter-spacing:.08em;color:#a5f3fc;margin-bottom:6px}
+#sideBar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px;border:1px solid transparent;border-radius:16px;background:transparent;color:#cbd5e1;font-weight:900;font-size:12px;cursor:pointer}
+#sideBar button .ic20{width:24px;height:24px}
+#sideBar button.on{background:linear-gradient(160deg,rgba(8,145,178,.85),rgba(124,58,237,.75));color:#fff;border-color:rgba(103,232,249,.8);box-shadow:0 8px 24px rgba(8,145,178,.45)}
+#sideBar button:active{transform:scale(.96)}
+#sideBar .sbSpacer{flex:1}
+#sideBar .sbVer{text-align:center;color:#64748b;font-size:10px;font-weight:800}
+body.inLobby #lobby{left:104px;width:calc(100dvw - 104px)}
+body:not(.inLobby) #sideBar{display:none}
+.panel{left:104px}
+@media(max-width:640px){#sideBar{width:64px;padding-left:5px;padding-right:5px}#sideBar button{font-size:10px;padding:8px 1px}#sideBar .sbLogo{width:40px;height:40px}#sideBar .sbTitle{display:none}body.inLobby #lobby{left:64px;width:calc(100dvw - 64px)}.panel{left:64px}}
+@media(orientation:landscape) and (min-width:760px){#sideBar{width:124px}#sideBar button{flex-direction:row;justify-content:flex-start;gap:9px;padding:11px 12px;font-size:13.5px}body.inLobby #lobby{left:124px;width:calc(100dvw - 124px)}.panel{left:124px}}
+#gameRail{position:fixed;left:calc(env(safe-area-inset-left,0px) + 8px);top:50%;transform:translateY(-50%);z-index:7;display:flex;flex-direction:column;gap:9px}
+#gameRail button{width:50px;height:50px;border-radius:16px;border:1px solid rgba(34,211,238,.55);background:rgba(2,6,23,.62);color:#e0f2fe;font-weight:900;backdrop-filter:blur(8px)}
+#gameRail button.on{background:rgba(8,145,178,.85);color:#fff}
+body.inLobby #gameRail{display:none}
+.statGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.statCard{background:rgba(8,47,73,.65);border:1px solid rgba(34,211,238,.4);border-radius:16px;padding:16px;text-align:center}
+.statCard b{display:block;font-size:26px;color:#facc15}
+.statCard span{color:#bae6fd;font-size:12px;font-weight:800}
+.modeCards{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0}
+.modeCard{border:1px solid rgba(34,211,238,.5);border-radius:18px;padding:14px 10px;background:linear-gradient(160deg,rgba(8,47,73,.9),rgba(2,6,23,.9));color:#fff;font-weight:1000;cursor:pointer;text-align:center}
+.modeCard small{display:block;color:#bae6fd;font-weight:700;margin-top:3px;font-size:11.5px}
+.modeCard:active{transform:scale(.97)}
+
+/* ===== v2.9.0 HUD: markers, minimap, crouch, colorful hits ===== */
+#markers{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.enemyMark{position:absolute;transform:translate(-50%,-100%);text-align:center;font-weight:1000;font-size:12px;color:#fff;text-shadow:0 2px 8px #000;white-space:nowrap}
+.enemyMark .dia{width:13px;height:13px;margin:0 auto 2px;transform:rotate(45deg);border:2px solid #fff;box-shadow:0 0 12px currentColor}
+.enemyMark .dist{background:rgba(2,6,23,.68);border-radius:99px;padding:2px 8px;border:1px solid currentColor}
+.enemyMark .ehp{width:52px;height:6px;background:rgba(2,6,23,.7);border-radius:99px;margin:3px auto 0;overflow:hidden}
+.enemyMark .ehp i{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#facc15,#22c55e)}
+#minimap{position:fixed;left:calc(env(safe-area-inset-left,0px) + 10px);top:calc(env(safe-area-inset-top,0px) + 64px);z-index:6;width:128px;height:128px;border-radius:50%;border:2px solid rgba(34,211,238,.65);background:rgba(2,6,23,.62);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 24px rgba(34,211,238,.25);backdrop-filter:blur(6px)}
+body.inLobby #minimap,body.camMode #minimap{display:none}
+#crouch{right:calc(env(safe-area-inset-right,0px) + 120px);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);width:56px;height:56px;font-size:20px}
+#crouch.on{background:rgba(8,145,178,.85)}
+body.inLobby #crouch{display:none}
+#ammo{background:rgba(2,6,23,.55);border:1px solid rgba(250,204,21,.55);border-radius:16px;padding:6px 14px;backdrop-filter:blur(8px)}
+#ammoN{color:#facc15}
+.dmg{animation:dmgUp 1s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes dmgUp{0%{opacity:0;margin-top:16px;transform:translate(-50%,-50%) scale(.6) rotate(-4deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(2deg)}100%{opacity:0;margin-top:-64px;transform:translate(-50%,-50%) scale(1)}}
+#hitmark{filter:drop-shadow(0 0 10px #f472b6)}
+@media(max-width:640px){#minimap{width:96px;height:96px;top:58px}}
 </style></head><body class="inLobby">
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.7 12 20 12 20z"/></symbol>
@@ -204,15 +251,19 @@ body[data-theme="gold"] h1{background:linear-gradient(90deg,#facc15,#fff7cc,#f59
 <div class="hud" id="ammo"><span id="ammoN">12</span><small id="wname">পিস্তল</small></div>
 <div id="joy"><div id="stick"></div></div>
 <button class="btn" id="fire" aria-label="Fire"><svg class="ic20" style="width:38px;height:38px;color:#fff"><use href="#i-target"/></svg></button><button class="btn" id="reload" aria-label="Reload"><svg class="ic20" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 3v5h-5"/></svg></button><button class="btn" id="jump" aria-label="Jump"><svg class="ic20" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
+
+<div id="markers"></div>
+<canvas id="minimap" width="256" height="256"></canvas>
+<button class="btn" id="crouch" aria-label="Crouch"><svg class="ic20" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M12 4v11M5 12l7 7 7-7"/></svg></button>
 <div id="weapons"><button data-w="0" class="on">পিস্তল</button><button data-w="1">রাইফেল</button><button data-w="2">স্নাইপার</button></div>
 <div id="lobby">
 <div id="lobbyTop"><div id="playerCard"><img id="avatar" src="icon.svg" class="logoSrc" alt="CTH" style="object-fit:cover"><div>
 <input id="pname" maxlength="16" value="SHADOW"><div id="plevel">Level 1 · Best 0</div></div></div>
 <div class="pill" id="coinPill"><svg class="ic16" style="color:#facc15"><use href="#i-coin"/></svg> <span id="coinsL">0</span></div></div>
 <div id="lobbyMid"><img id="logoImg" src="icon.svg" class="logoSrc" alt="CTH Laser Tag logo"><h1>CTH LASER TAG 3D</h1>
-<div class="sub">Full 3D FPS Arena — শত্রু রোবট আসবে, হেডশটে ডাবল ড্যামেজ!<br>বাম জয়স্টিক = হাঁটা · স্ক্রিন টেনে = তাকানো · টার্গেট বাটন = গুলি<br>কিলে কয়েন পাবে — মার্কেট থেকে গান/স্কিন আনলক করো!</div>
+<div class="sub">Full 3D FPS Arena — শত্রু ক্যারেক্টার আসবে, হেডশটে ডাবল ড্যামেজ!<br>বাম জয়স্টিক = হাঁটা · স্ক্রিন টেনে = তাকানো · টার্গেট বাটন = গুলি<br>কিলে কয়েন পাবে — মার্কেট থেকে গান/স্কিন আনলক করো!</div>
 <div class="chips"><span>Real Camera</span><span>Person Detect</span><span>Headshot x2</span><span>HP 200</span><span>Team 4-5</span><span>1 VS 1</span><span>Fullscreen</span><span>Online 1VS1</span><span>Real Gun Sound</span></div><div id="detStatus">মানুষ ডিটেকশন প্রস্তুত হচ্ছে...</div>
-<div id="loadout"><img id="loImg" alt="Selected weapon"><div><div class="loName">LOADOUT · <span id="loName">পিস্তল</span></div><div class="loDs" id="loDs"></div></div></div>
+<div class="modeCards"><button class="modeCard" id="cardArena">3D ARENA<small>ক্যারেক্টার শত্রু · ওয়েভ ফাইট</small></button><button class="modeCard" id="cardCam">CAMERA TEAM<small>বন্ধুদের সাথে লাইভ</small></button></div><div id="loadout"><img id="loImg" alt="Selected weapon"><div><div class="loName">LOADOUT · <span id="loName">পিস্তল</span></div><div class="loDs" id="loDs"></div></div></div>
 <button class="big" id="startMatch">START MATCH</button>
 <button class="ghost" id="play3d"><svg class="ic20"><use href="#i-play"/></svg> 3D ARENA খেলো</button>
 <label class="consent"><input type="checkbox" id="consent"><span>ক্যামেরা মোড শুধু <b>সম্মত বন্ধুদের</b> সাথে খেলবো। মানুষ ডিটেকশন ফোনেই হয়, ভিডিও আপলোড/রেকর্ড হয় না।</span></label>
@@ -220,7 +271,7 @@ body[data-theme="gold"] h1{background:linear-gradient(90deg,#facc15,#fff7cc,#f59
 <div id="teamPick"><button id="teamRed"><span class="dot" style="background:#fff;color:#fff"></span> RED TEAM</button><button id="teamBlue"><span class="dot" style="background:#fff;color:#fff"></span> BLUE TEAM</button></div>
 <button class="ghost" id="playCam"><svg class="ic20"><use href="#i-cam"/></svg> ক্যামেরা মোড — TEAM / 1 VS 1</button>
 <button class="ghost" id="openRoom"><svg class="ic20"><use href="#i-users"/></svg> বন্ধু ইনভাইট · অনলাইন রুম (২ ফোন)</button>
-<div id="err"></div><div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.8.0</div></div>
+<div id="err"></div><div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.9.0</div></div>
 <div id="lobbyNav"><button data-panel="gunbox"><svg class="ic20"><use href="#i-bag"/></svg> আর্মরি</button><button data-panel="market"><svg class="ic20"><use href="#i-cart"/></svg> মার্কেট</button><button data-panel="features"><svg class="ic20"><use href="#i-star"/></svg> ফিচার</button><button data-panel="settings"><svg class="ic20"><use href="#i-gear"/></svg> সেটিংস</button></div>
 </div>
 <div class="panel" id="gunbox"><div class="panelHead"><h2>ARMORY · আর্মরি</h2><div class="pill"><svg class="ic16" style="color:#facc15"><use href="#i-coin"/></svg> <span class="coinsP">0</span></div><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -238,14 +289,14 @@ body[data-theme="gold"] h1{background:linear-gradient(90deg,#facc15,#fff7cc,#f59
 <div class="feat"><svg class="ic20"><use href="#i-heart"/></svg><b>HP 200</b><span>প্রতিপক্ষের HP 200, হেডশটে ডাবল ড্যামেজ, HP শেষ হলেই DOWN।</span></div>
 <div class="feat"><svg class="ic20"><use href="#i-target"/></svg><b>Person Detection</b><span>অ্যাপ খুললেই ডিটেকশন প্রস্তুত হয়, ফোনেই চলে, ভিডিও আপলোড হয় না।</span></div>
 <div class="feat"><svg class="ic20"><use href="#i-bolt"/></svg><b>Three.js Engine</b><span>ওপেন সোর্স MIT ইঞ্জিন, dynamic resolution-এ ফাস্ট আর স্মুথ।</span></div>
-<div class="feat"><svg class="ic20"><use href="#i-eye"/></svg><b>HD Hands + Reload</b><span>ফুল দুই হাত, বাহু ও স্লিভ, হাই-কোয়ালিটি গান স্কিন, ম্যাগাজিন খুলে লাগানো রিলোড অ্যানিমেশন, sway/recoil। Z চাপলে Aim/Scope।</span></div>
+<div class="feat"><svg class="ic20"><use href="#i-eye"/></svg><b>HD Hands + Weapon Animations</b><span>ফুল দুই হাত, বাহু ও স্লিভ, হাই-কোয়ালিটি গান স্কিন, পিস্তল স্লাইড, শটগান পাম্প, স্নাইপার বোল্ট, SMG সাইকেল, রিলোড অ্যানিমেশন, sway/recoil। 3D অ্যারিনায় মানুষ ক্যারেক্টার শত্রু — হাঁটা, তাকানো, হিট ফ্লিঞ্চ অ্যানিমেশন। সাইডবার নেভিগেশন। Z চাপলে Aim/Scope।</span></div>
 <div class="feat"><svg class="ic20"><use href="#i-bag"/></svg><b>Armory + Loadout</b><span>NOVA, ECHO, VEGA, HALCYON সহ ৯টা গান — আনলক করে লোডআউট সিলেক্ট করে START MATCH।</span></div>
 <div class="feat"><svg class="ic20"><use href="#i-users"/></svg><b>Online Room 1VS1</b><span>রুম কোড/ইনভাইট লিংকে ২ ফোন কানেক্ট — ড্যামেজ, কিল, HP, স্কোর লাইভ সিঙ্ক।</span></div>
 <div class="feat"><svg class="ic20"><use href="#i-sound"/></svg><b>Real Gun Sound</b><span>প্রতিটা গানের আলাদা রিয়েল গানশট, রিলোড, হিট আর কিল সাউন্ড।</span></div>
 <div class="feat"><svg class="ic20"><use href="#i-target"/></svg><b>Real Pistol Model</b><span>Compact Sidearm Pistol 3D মডেল — CC0 লাইসেন্স (3DAssets.dev), পিস্তল সিলেক্ট করলেই আসল মডেল + হাত দেখাবে।</span></div>
 <div class="feat"><svg class="ic20"><use href="#i-shield"/></svg><b>Safe Play</b><span>শুধু সম্মত বন্ধুদের সাথে খেলো, সম্মতির বক্স বাধ্যতামূলক।</span></div>
 </div>
-<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · CTH Laser Tag 3D v2.8.0</span></div></div>
+<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · CTH Laser Tag 3D v2.9.0</span></div></div>
 </div></div>
 <div class="panel" id="settings"><div class="panelHead"><h2>সেটিংস</h2><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div class="panelBody">
@@ -264,9 +315,13 @@ body[data-theme="gold"] h1{background:linear-gradient(90deg,#facc15,#fff7cc,#f59
 <div class="setRow"><div>Aim Assist শক্তি<small>বেশি = সহজে হিট</small></div><input type="range" id="setAimStr" min="40" max="200" step="10"></div>
 <div class="setRow"><div>ক্রসহেয়ার রঙ<small>তাকানোর চিহ্নের রঙ</small></div><input type="color" id="setCrossColor"></div>
 <div class="setRow"><div>ক্রসহেয়ার সাইজ<small>ছোট / বড়</small></div><input type="range" id="setCrossSize" min="30" max="70" step="2"></div>
+
+<div class="setRow"><div>Enemy Marker + Distance<small>শত্রুর উপরে চিহ্ন ও মিটার দূরত্ব (42m)</small></div><button class="tgl" id="setMarkers"></button></div>
+<div class="setRow"><div>Minimap<small>গোল ম্যাপে শত্রু ও নিজের অবস্থান</small></div><button class="tgl" id="setMinimap"></button></div>
+<div class="setRow"><div>Colorful Hit Effect<small>রঙিন ড্যামেজ নম্বর ও হিটমার্কার</small></div><button class="tgl" id="setHitFx"></button></div>
 <div class="setRow"><div>আপডেট চেক<small>GitHub-এ নতুন ভার্সন আছে কিনা দেখো</small></div><button class="closeBtn" id="checkUpdate" style="width:auto;border-radius:12px;padding:0 14px">চেক করো</button></div>
 <div class="setRow"><div>সেভ রিসেট<small>কয়েন/গান/স্কিন সব মুছে যাবে</small></div><button class="closeBtn" id="resetSave" style="width:auto;border-radius:12px;padding:0 14px">রিসেট</button></div>
-<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · v2.8.0 · Three.js (MIT)</span></div></div>
+<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · v2.9.0 · Three.js (MIT)</span></div></div>
 </div></div>
 
 <div class="panel" id="room"><div class="panelHead"><h2>অনলাইন রুম · ইনভাইট</h2><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -288,6 +343,45 @@ body[data-theme="gold"] h1{background:linear-gradient(90deg,#facc15,#fff7cc,#f59
 <button class="big" id="updateNow">এখনই আপডেট করো</button>
 <button class="ghost" id="updateLater">পরে</button></div></div>
 <div id="toast"></div>
+<nav id="sideBar" aria-label="Main">
+<img class="sbLogo logoSrc" src="icon.svg" alt="CTH">
+<div class="sbTitle">CTH<br>LASER TAG</div>
+<button data-nav="home" class="on"><svg class="ic20"><use href="#i-play"/></svg>হোম</button>
+<button data-nav="play"><svg class="ic20"><use href="#i-swords"/></svg>প্লে</button>
+<button data-nav="gunbox"><svg class="ic20"><use href="#i-bag"/></svg>আর্মরি</button>
+<button data-nav="market"><svg class="ic20"><use href="#i-cart"/></svg>মার্কেট</button>
+<button data-nav="arena"><svg class="ic20"><use href="#i-target"/></svg>3D অ্যারিনা</button>
+<button data-nav="camera"><svg class="ic20"><use href="#i-cam"/></svg>ক্যামেরা</button>
+<button data-nav="room"><svg class="ic20"><use href="#i-users"/></svg>রুম</button>
+<div class="sbSpacer"></div>
+<button data-nav="profile"><svg class="ic20"><use href="#i-star"/></svg>প্রোফাইল</button>
+<button data-nav="settings"><svg class="ic20"><use href="#i-gear"/></svg>সেটিংস</button>
+<div class="sbVer">v2.9.0</div>
+</nav>
+<div id="gameRail">
+<button id="railMenu" title="মেনু" aria-label="Menu"><svg class="ic20" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button id="railAim" title="Aim" aria-label="Aim"><svg class="ic20"><use href="#i-eye"/></svg></button>
+<button id="railWeapon" title="গান বদলাও" aria-label="Next weapon"><svg class="ic20"><use href="#i-bolt"/></svg></button>
+</div>
+<div class="panel" id="profile"><div class="panelHead"><h2>প্রোফাইল</h2><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="panelBody">
+<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b id="profName">SHADOW</b><br><span style="color:#bae6fd;font-size:13px" id="profSub">Level 1 · CYBER TEAM HELP</span></div></div>
+<div class="statGrid">
+<div class="statCard"><b id="profCoins">0</b><span>কয়েন</span></div>
+<div class="statCard"><b id="profBest">0</b><span>বেস্ট স্কোর</span></div>
+<div class="statCard"><b id="profGuns">0</b><span>আনলক গান</span></div>
+<div class="statCard"><b id="profWeapon">-</b><span>লোডআউট গান</span></div>
+</div>
+<div class="sec">মোড বাছো</div>
+<div class="modeCards">
+<button class="modeCard" id="profArena">3D ARENA<small>মানুষ ক্যারেক্টার শত্রু · ওয়েভ</small></button>
+<button class="modeCard" id="profCam">CAMERA<small>টিম ৪-৫ / ১ বনাম ১</small></button>
+<button class="modeCard" id="profRoom">ONLINE ROOM<small>২ ফোনে ১ বনাম ১</small></button>
+<button class="modeCard" id="profArmory">ARMORY<small>গান সিলেক্ট / আনলক</small></button>
+</div>
+<div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v2.9.0</div>
+</div></div>
+
 <script type="module">
 const $=id=>document.getElementById(id);
 if(window.__CTH_ASSETS){document.querySelectorAll('.logoSrc').forEach(e=>e.src=__CTH_ASSETS.icon);const lb=$('lobby');if(lb)lb.style.backgroundImage="linear-gradient(180deg,rgba(2,6,23,.42),rgba(2,6,23,.55) 45%,rgba(2,6,23,.92)),url('"+__CTH_ASSETS.banner+"')"}
@@ -323,7 +417,7 @@ for(let i=0;i<14;i++){const x=(Math.random()-.5)*60,z=(Math.random()-.5)*60;if(M
  const c=new THREE.Mesh(new THREE.ConeGeometry(1.7,4.2,10),mat(0x15803d));c.position.set(x,4.4,z);c.castShadow=true;scene.add(c);colliders.push({x,z,r:.6})}
 box(0,4,-15,5,8,5,0x0e7490);
 const beacon=new THREE.Mesh(new THREE.SphereGeometry(.7,18,18),new THREE.MeshBasicMaterial({color:0xf472b6}));beacon.position.set(0,9,-15);scene.add(beacon);
-// ===== Gun viewmodel v2.8.0: full two hands + forearms, HQ procedural textures, reload rig =====
+// ===== Gun viewmodel v2.9.0: full two hands + forearms, HQ procedural textures, reload rig =====
 const gun=new THREE.Group();camera.add(gun);scene.add(camera);gun.position.set(.30,-.32,-.70);gun.rotation.y=.05;
 // Viewmodel lighting: key + rim + fill so hands/gun stay clear in camera + arena mode
 const vmKeyLight=new THREE.DirectionalLight(0xfff2e0,3.6);vmKeyLight.position.set(-1.2,1.6,.8);camera.add(vmKeyLight);
@@ -514,11 +608,11 @@ function syncWeaponShape(type){vmType=type;
  partSmg.visible=type==='smg';partPistol.visible=type==='pistol';
  pumpGroup.visible=type==='shotgun';
  magGroup.visible=type!=='shotgun';
- slideGroup.visible=type==='rifle'||type==='smg'||type==='sniper';
+ slideGroup.visible=type!=='shotgun';
  flashMesh.position.z=type==='sniper'?-1.62:type==='smg'?-1.32:-1.25;
  flashCore.position.z=flashMesh.position.z+.13;flash.position.z=flashMesh.position.z+.1}
 // Viewmodel animation state
-const vm={reloadStart:0,reloadDur:1200,switchStart:0,recoil:0,aim:0,aimTarget:0,freeze:null,slideKick:0};
+const vm={reloadStart:0,reloadDur:1200,switchStart:0,recoil:0,aim:0,aimTarget:0,freeze:null,slideKick:0,shotStart:0,shotType:'rifle'};
 function vmSmooth(a,b,x){const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)}
 function vmKeyframe(p,keys){ // keys: [phase,x,y,z] -> interpolated offset
  if(p<=keys[0][0])return keys[0].slice(1);
@@ -557,6 +651,16 @@ function vmAnimate(t,dt){
   }
   handRot=[Math.sin(rp*Math.PI)*.5,0,Math.sin(rp*Math.PI)*-.35];
  }
+ // Per-weapon shot cycle: pistol slide, shotgun pump, sniper bolt, SMG fast cycle
+ const shotAge=(performance.now()-vm.shotStart)/1000;
+ if(rp<0&&shotAge<.9){
+  if(vm.shotType==='shotgun')pumpOff=Math.sin(Math.min(1,shotAge/.55)*Math.PI)*.13;
+  else if(vm.shotType==='sniper')slideOff=Math.sin(Math.min(1,shotAge/.8)*Math.PI)*.11;
+  else if(vm.shotType==='pistol')slideOff=Math.sin(Math.min(1,shotAge/.28)*Math.PI)*.085;
+  else if(vm.shotType==='smg')slideOff=Math.sin(Math.min(1,shotAge/.12)*Math.PI)*.05;
+  else slideOff=Math.sin(Math.min(1,shotAge/.18)*Math.PI)*.06;
+  if(vm.shotType==='shotgun'){handOff[2]+=pumpOff;handOff[1]+=pumpOff*.15}
+ }
  gun.position.set(px,py,pz);gun.rotation.set(rx,ry,rz);
  const home=HAND_HOME[vmType]||HAND_HOME.rifle;
  handR.position.set(...home.r);handR.rotation.set(...home.rr);
@@ -576,19 +680,69 @@ window.__cthVM={gun,handL,handR,magGroup,slideGroup,vm,
 // Enemies
 const enemies=[];
 function makeEnemy(boss){
- const g=new THREE.Group(),bodyC=boss?0x7c2d12:0x334155,glowC=boss?0xff0000:0xf472b6;
- const torso=new THREE.Mesh(new THREE.BoxGeometry(.72,1,.42),mat(bodyC,.5,.4));torso.position.y=1.25;torso.castShadow=true;g.add(torso);
- const chest=new THREE.Mesh(new THREE.BoxGeometry(.4,.4,.06),new THREE.MeshBasicMaterial({color:glowC}));chest.position.set(0,1.35,.24);g.add(chest);
- const head=new THREE.Mesh(new THREE.BoxGeometry(.46,.46,.46),mat(0x1f2937,.45,.5));head.position.y=2.02;head.castShadow=true;g.add(head);
- const eye=new THREE.Mesh(new THREE.BoxGeometry(.34,.07,.04),new THREE.MeshBasicMaterial({color:0xff2222}));eye.position.set(0,2.06,.25);g.add(eye);
- const armL=new THREE.Mesh(new THREE.BoxGeometry(.2,.95,.2),mat(bodyC));armL.position.set(-.5,1.25,0);g.add(armL);
- const armR=armL.clone();armR.position.x=.5;g.add(armR);
- const legL=new THREE.Mesh(new THREE.BoxGeometry(.24,1,.24),mat(0x111827));legL.position.set(-.2,.5,0);g.add(legL);
- const legR=legL.clone();legR.position.x=.2;g.add(legR);
- if(boss){const cr=new THREE.Mesh(new THREE.ConeGeometry(.34,.5,6),new THREE.MeshBasicMaterial({color:0xfacc15}));cr.position.y=2.5;g.add(cr)}
- g.scale.setScalar(boss?1.55:1);
+ // Original human character (procedural, no copied assets): head/hair/cap, jacket torso,
+ // articulated arms holding a gun, legs with shoes. Team headband red/blue, boss gold.
+ const g=new THREE.Group();
+ const teamC=Math.random()<.5?0xdc2626:0x2563eb;
+ const skinC=[0x8d5524,0xa9713f,0xc68642,0x6b3f22][Math.floor(Math.random()*4)];
+ const jacketC=boss?0x713f12:[0x1e3a5f,0x14532d,0x3b0764,0x500724,0x164e63][Math.floor(Math.random()*5)];
+ const pantsC=boss?0x1c1005:0x1f2937;
+ const skinM=mat(skinC,.6,0),jacketM=mat(jacketC,.8,.05),pantsM=mat(pantsC,.85,0);
+ const darkM=mat(0x111827,.7,.2),teamM=new THREE.MeshBasicMaterial({color:boss?0xfacc15:teamC});
+ function part(parent,geo,m,x,y,z){const mm=new THREE.Mesh(geo,m);mm.position.set(x,y,z);mm.castShadow=true;parent.add(mm);return mm}
+ const hips=new THREE.Group();hips.position.y=.98;g.add(hips);
+ part(hips,new THREE.BoxGeometry(.44,.24,.3),pantsM,0,0,0);                    // pelvis
+ part(hips,new THREE.BoxGeometry(.46,.07,.32),darkM,0,.1,0);                   // belt
+ part(hips,new THREE.BoxGeometry(.1,.05,.02),new THREE.MeshBasicMaterial({color:0xfacc15}),0,.1,.17); // buckle
+ const torsoG=new THREE.Group();torsoG.position.y=.12;hips.add(torsoG);
+ const torso=part(torsoG,new THREE.CylinderGeometry(.27,.21,.62,14),jacketM,0,.31,0); torso.scale.z=.72;
+ part(torsoG,new THREE.BoxGeometry(.4,.42,.1),darkM,0,.34,.17);                // vest
+ part(torsoG,new THREE.BoxGeometry(.3,.09,.03),teamM,0,.46,.23);               // team stripe
+ part(torsoG,new THREE.BoxGeometry(.12,.16,.05),darkM,-.12,.2,.22);            // pouch
+ part(torsoG,new THREE.BoxGeometry(.12,.16,.05),darkM,.12,.2,.22);
+ const neck=part(torsoG,new THREE.CylinderGeometry(.07,.08,.14,10),skinM,0,.68,0);
+ const headG=new THREE.Group();headG.position.y=.82;torsoG.add(headG);
+ const head=part(headG,new THREE.SphereGeometry(.21,22,18),skinM,0,.08,0);head.scale.set(.92,1.08,.98);
+ part(headG,new THREE.SphereGeometry(.215,22,12,0,Math.PI*2,0,Math.PI*.52),mat(0x1a120b,.9,0),0,.11,-.015); // hair
+ const cap=part(headG,new THREE.CylinderGeometry(.225,.235,.1,20),jacketM,0,.24,0); // cap
+ part(headG,new THREE.BoxGeometry(.3,.03,.18),jacketM,0,.2,.24);               // cap brim
+ part(headG,new THREE.TorusGeometry(.215,.028,8,24),teamM,0,.17,0).rotation.x=Math.PI/2; // headband
+ for(const sx of[-1,1]){part(headG,new THREE.SphereGeometry(.028,10,8),new THREE.MeshBasicMaterial({color:0x111111}),sx*.075,.1,.19);
+  part(headG,new THREE.BoxGeometry(.07,.018,.02),darkM,sx*.075,.155,.195)}     // eyes+brows
+ part(headG,new THREE.ConeGeometry(.032,.09,8),skinM,0,.03,.21).rotation.x=Math.PI/2.4; // nose
+ part(headG,new THREE.BoxGeometry(.09,.02,.02),mat(0x7c2d12,.7,0),0,-.055,.195); // mouth
+ for(const sx of[-1,1])part(headG,new THREE.SphereGeometry(.045,10,8),skinM,sx*.2,.06,0); // ears
+ if(boss)part(headG,new THREE.ConeGeometry(.16,.3,6),new THREE.MeshBasicMaterial({color:0xfacc15}),0,.48,0);
+ function makeArm(side){
+  const sh=new THREE.Group();sh.position.set(side*.3,.56,0);torsoG.add(sh);
+  part(sh,new THREE.SphereGeometry(.11,14,12),jacketM,0,0,0);                 // shoulder pad
+  part(sh,new THREE.CylinderGeometry(.085,.075,.34,12),jacketM,0,-.17,0);      // upper arm
+  part(sh,new THREE.TorusGeometry(.082,.022,8,18),teamM,0,-.1,0).rotation.x=Math.PI/2; // armband
+  const el=new THREE.Group();el.position.y=-.34;sh.add(el);
+  part(el,new THREE.CylinderGeometry(.07,.06,.32,12),skinM,0,-.16,0);          // forearm
+  const hand=part(el,new THREE.SphereGeometry(.075,14,12),skinM,0,-.36,0);hand.scale.set(.9,1.15,1);
+  return{sh,el,hand}}
+ const armL=makeArm(-1),armR=makeArm(1);
+ // Gun held in right hand, left hand supports
+ const eg=new THREE.Group();eg.position.set(0,-.38,.06);eg.rotation.x=Math.PI/2.15;armR.el.add(eg);
+ part(eg,new THREE.BoxGeometry(.07,.1,.52),darkM,0,0,-.1);
+ part(eg,new THREE.CylinderGeometry(.022,.022,.3,10),mat(0x374151,.4,.7),0,.03,-.48).rotation.x=Math.PI/2;
+ part(eg,new THREE.BoxGeometry(.06,.16,.09),darkM,0,-.11,.02);
+ part(eg,new THREE.BoxGeometry(.055,.2,.08),darkM,0,-.13,-.16).rotation.x=.18;
+ part(eg,new THREE.BoxGeometry(.075,.025,.3),teamM,0,.06,-.12);
+ function makeLeg(side){
+  const hip=new THREE.Group();hip.position.set(side*.14,-.08,0);hips.add(hip);
+  part(hip,new THREE.CylinderGeometry(.11,.09,.44,12),pantsM,0,-.22,0);        // thigh
+  const knee=new THREE.Group();knee.position.y=-.44;hip.add(knee);
+  part(knee,new THREE.CylinderGeometry(.085,.07,.4,12),pantsM,0,-.2,0);        // shin
+  part(knee,new THREE.BoxGeometry(.13,.09,.3),darkM,0,-.44,.06);               // shoe
+  part(knee,new THREE.BoxGeometry(.135,.035,.31),new THREE.MeshBasicMaterial({color:0xf8fafc}),0,-.485,.06); // sole
+  return{hip,knee}}
+ const legL=makeLeg(-1),legR=makeLeg(1);
+ g.scale.setScalar(boss?1.35:1.02);
  const a=Math.random()*6.283,r=17+Math.random()*9;g.position.set(Math.cos(a)*r,0,Math.sin(a)*r);scene.add(g);
- const e={g,armL,armR,legL,legR,hp:boss?42:10+player.wave*2,boss,speed:(boss?1.15:1.7)+Math.random()*.7+player.wave*.08,atk:0,walk:Math.random()*9,dead:false};
+ const e={g,hips,torsoG,headG,armL,armR,legL,legR,hp:boss?42:10+player.wave*2,boss,
+  speed:(boss?1.15:1.7)+Math.random()*.7+player.wave*.08,atk:0,walk:Math.random()*9,dead:false,hitT:0,shootT:0,teamC};
  head.userData={enemy:e,head:true};g.traverse(o=>{if(o.isMesh&&!o.userData.enemy)o.userData.enemy=e});
  enemies.push(e);return e}
 function spawnWave(){for(let i=0;i<3+player.wave*2;i++)makeEnemy(false);if(player.wave%3===0)makeEnemy(true);showMsg('WAVE '+player.wave)}
@@ -617,7 +771,7 @@ function gunSVG(color,type){const c='#'+color.toString(16).padStart(6,'0'),uid=t
 function skinSVG(accent,body){const a=accent?'#'+accent.toString(16).padStart(6,'0'):'#e2e8f0',b=body?'#'+body.toString(16).padStart(6,'0'):'#1e293b';
  return '<div class="skinSwatch" style="background:linear-gradient(135deg,'+b+','+a+' 70%,#fff)">'
  +'<svg viewBox="0 0 96 56" style="position:absolute;inset:0;width:100%;height:100%"><path d="M6 32h52l18-4v7l-16 2-2 13H45l2-12H30l-4 12H14l5-13H6z" fill="rgba(2,6,23,.82)" stroke="'+a+'" stroke-width="2"/><path d="M10 28h66" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/></svg></div>'}
-const WEAPONS_JSON=[{"id": "pistol", "name": "পিস্তল", "type": "pistol", "icon": "weapons/pistol.webp", "damage": 24, "arenaDmg": 3, "rate": 260, "mag": 12, "reload": 900, "color": 2282478, "auto": false, "price": 0, "unlocked": true, "ds": "ড্যামেজ 24 · হেডশট 48 · 12 গুলি"}, {"id": "rifle", "name": "রাইফেল", "type": "rifle", "icon": "weapons/rifle.webp", "damage": 16, "arenaDmg": 2, "rate": 110, "mag": 30, "reload": 1300, "color": 10741301, "auto": true, "price": 0, "unlocked": true, "ds": "অটো ফায়ার · ড্যামেজ 16 · হেডশট 32"}, {"id": "sniper", "name": "স্নাইপার", "type": "sniper", "icon": "weapons/sniper.webp", "damage": 100, "arenaDmg": 14, "rate": 950, "mag": 5, "reload": 1800, "color": 16020150, "auto": false, "price": 0, "unlocked": true, "ds": "ড্যামেজ 100 · হেডশট 200 = এক শটে DOWN"}, {"id": "smg", "name": "SMG", "type": "smg", "icon": "weapons/smg.webp", "damage": 14, "arenaDmg": 2, "rate": 70, "mag": 40, "reload": 1100, "color": 16436245, "auto": true, "price": 800, "unlocked": false, "ds": "সবচেয়ে ফাস্ট অটো · ড্যামেজ 14 · 40 গুলি"}, {"id": "shotgun", "name": "শটগান", "type": "shotgun", "icon": "weapons/shotgun.webp", "damage": 60, "arenaDmg": 9, "rate": 800, "mag": 6, "reload": 1600, "color": 16486972, "auto": false, "price": 1200, "unlocked": false, "ds": "ড্যামেজ 60 · হেডশট 120 · কাছের জন্য"}, {"id": "nova", "name": "NOVA", "type": "rifle", "icon": "weapons/nova.webp", "damage": 28, "arenaDmg": 5, "rate": 170, "mag": 24, "reload": 1250, "color": 16347926, "auto": true, "price": 1500, "unlocked": false, "ds": "NOVA অগ্নি রাইফেল · ড্যামেজ 28 · হেডশট 56 · অটো"}, {"id": "echo", "name": "ECHO", "type": "smg", "icon": "weapons/echo.webp", "damage": 18, "arenaDmg": 3, "rate": 60, "mag": 45, "reload": 1050, "color": 2282478, "auto": true, "price": 1000, "unlocked": false, "ds": "ECHO সায়ান SMG · ড্যামেজ 18 · সবচেয়ে ফাস্ট · 45 গুলি"}, {"id": "vega", "name": "VEGA", "type": "sniper", "icon": "weapons/vega.webp", "damage": 120, "arenaDmg": 18, "rate": 1100, "mag": 4, "reload": 1900, "color": 12616956, "auto": false, "price": 2000, "unlocked": false, "ds": "VEGA পার্পল স্নাইপার · ড্যামেজ 120 · হেডশট 240"}, {"id": "halcyon", "name": "HALCYON", "type": "shotgun", "icon": "weapons/halcyon.webp", "damage": 80, "arenaDmg": 12, "rate": 720, "mag": 8, "reload": 1500, "color": 16436245, "auto": false, "price": 1800, "unlocked": false, "ds": "HALCYON গোল্ড শটগান · ড্যামেজ 80 · হেডশট 160"}];
+const WEAPONS_JSON=[{"id": "pistol", "name": "পিস্তল", "type": "pistol", "icon": "weapons/pistol.webp", "damage": 24, "arenaDmg": 3, "rate": 260, "mag": 12, "reload": 900, "color": 2282478, "auto": false, "price": 0, "unlocked": true, "ds": "ড্যামেজ 24 · হেডশট 48 · 12 গুলি"}, {"id": "rifle", "name": "রাইফেল", "type": "rifle", "icon": "weapons/rifle.webp", "damage": 16, "arenaDmg": 2, "rate": 110, "mag": 30, "reload": 1300, "color": 10741301, "auto": true, "price": 0, "unlocked": true, "ds": "অটো ফায়ার · ড্যামেজ 16 · হেডশট 32"}, {"id": "sniper", "name": "স্নাইপার", "type": "sniper", "icon": "weapons/sniper.webp", "damage": 100, "arenaDmg": 14, "rate": 950, "mag": 5, "reload": 1800, "color": 16020150, "auto": false, "price": 0, "unlocked": true, "ds": "ড্যামেজ 100 · হেডশট 200 = এক শটে DOWN"}, {"id": "smg", "name": "SMG", "type": "smg", "icon": "weapons/smg.webp", "damage": 14, "arenaDmg": 2, "rate": 70, "mag": 40, "reload": 1100, "color": 16436245, "auto": true, "price": 800, "unlocked": false, "ds": "সবচেয়ে ফাস্ট অটো · ড্যামেজ 14 · 40 গুলি"}, {"id": "shotgun", "name": "শটগান", "type": "shotgun", "icon": "weapons/shotgun.webp", "damage": 60, "arenaDmg": 9, "rate": 800, "mag": 6, "reload": 1600, "color": 16486972, "auto": false, "price": 1200, "unlocked": false, "ds": "ড্যামেজ 60 · হেডশট 120 · কাছের জন্য"}, {"id": "nova", "name": "NOVA", "type": "rifle", "icon": "weapons/nova.webp", "damage": 28, "arenaDmg": 5, "rate": 170, "mag": 24, "reload": 1250, "color": 16347926, "auto": true, "price": 1500, "unlocked": false, "ds": "NOVA অগ্নি রাইফেল · ড্যামেজ 28 · হেডশট 56 · অটো"}, {"id": "echo", "name": "ECHO", "type": "smg", "icon": "weapons/echo.webp", "damage": 18, "arenaDmg": 3, "rate": 60, "mag": 45, "reload": 1050, "color": 2282478, "auto": true, "price": 1000, "unlocked": false, "ds": "ECHO সায়ান SMG · ড্যামেজ 18 · সবচেয়ে ফাস্ট · 45 গুলি"}, {"id": "vega", "name": "VEGA", "type": "sniper", "icon": "weapons/vega.webp", "damage": 120, "arenaDmg": 18, "rate": 1100, "mag": 4, "reload": 1900, "color": 12616956, "auto": false, "price": 2000, "unlocked": false, "ds": "VEGA পার্পল স্নাইপার · ড্যামেজ 120 · হেডশট 240"}, {"id": "halcyon", "name": "HALCYON", "type": "shotgun", "icon": "weapons/halcyon.webp", "damage": 80, "arenaDmg": 12, "rate": 720, "mag": 8, "reload": 1500, "color": 16436245, "auto": false, "price": 1800, "unlocked": false, "ds": "HALCYON গোল্ড শটগান · ড্যামেজ 80 · হেডশট 160"},{"id": "tactical", "name": "TACTICAL PISTOL", "type": "pistol", "icon": "weapons/pistol.webp", "damage": 32, "arenaDmg": 4, "rate": 190, "mag": 15, "reload": 850, "color": 16753920, "auto": false, "price": 900, "unlocked": false, "ds": "ট্যাকটিক্যাল পিস্তল · ড্যামেজ 32 · স্লাইড অ্যানিমেশন"}, {"id": "autoshot", "name": "AUTO SHOTGUN", "type": "shotgun", "icon": "weapons/shotgun.webp", "damage": 55, "arenaDmg": 8, "rate": 520, "mag": 8, "reload": 1500, "color": 16711680, "auto": false, "price": 1600, "unlocked": false, "ds": "অটো শটগান · ড্যামেজ 55 · পাম্প অ্যানিমেশন"}, {"id": "pumpshot", "name": "PUMP SHOTGUN", "type": "shotgun", "icon": "weapons/halcyon.webp", "damage": 85, "arenaDmg": 13, "rate": 900, "mag": 6, "reload": 1700, "color": 65280, "auto": false, "price": 1400, "unlocked": false, "ds": "পাম্প শটগান · ড্যামেজ 85 · কাছের পাওয়ার"}, {"id": "marksman", "name": "MARKSMAN", "type": "sniper", "icon": "weapons/vega.webp", "damage": 110, "arenaDmg": 16, "rate": 1000, "mag": 6, "reload": 1750, "color": 65535, "auto": false, "price": 1700, "unlocked": false, "ds": "মার্কসম্যান স্নাইপার · বোল্ট অ্যানিমেশন · ড্যামেজ 110"}];
 const weapons=WEAPONS_JSON.map(w=>({...w,dmg:w.arenaDmg,camDmg:w.damage}));
 function weaponIcon(w){return (window.__CTH_ASSETS&&__CTH_ASSETS.weapons&&__CTH_ASSETS.weapons[w.id])||w.icon}
 function weaponImg(w){return '<img src="'+weaponIcon(w)+'" alt="'+w.name+'">'}
@@ -629,7 +783,7 @@ const skins=[{name:'ডিফল্ট',price:0,accent:null,body:null,ds:'গা
 {name:'রয়্যাল পার্পল',price:750,accent:0xc084fc,body:0x3b0764,ds:'রাজকীয় বেগুনি'}];
 const SAVE_KEY='cthLaserTagV22';
 let save={coins:500,owned:[0,1,2],skinsOwned:[0],skin:0,weapon:0,best:0,name:'SHADOW',daily:0,
- team:'red',camModeType:'team',settings:{quality:'med',sound:true,vib:true,sens:100,theme:'neon',fov:72,fps:false,sfxVol:80,aim:true,aimStr:100,crossColor:'#a3e635',crossSize:44,gaming:false}};
+ team:'red',camModeType:'team',settings:{quality:'med',sound:true,vib:true,sens:100,theme:'neon',fov:72,fps:false,sfxVol:80,aim:true,aimStr:100,crossColor:'#a3e635',crossSize:44,gaming:false,markers:true,minimap:true,hitFx:true}};
 try{const raw=localStorage.getItem(SAVE_KEY);if(raw){const d=JSON.parse(raw);
  save={...save,...d,settings:{...save.settings,...(d.settings||{})}}}}catch(e){}
 save.owned=[...new Set([...(save.owned||[]),...weapons.map((w,i)=>w.unlocked?i:-1).filter(i=>i>=0)])].filter(i=>weapons[i]);
@@ -728,7 +882,7 @@ function applySkin(){const sk=skins[save.skin];
 let realGun=null,realGunLoaded=false;
 function syncRealGun(){const use=realGunLoaded&&weapons[wi].type==='pistol';
  if(realGun)realGun.visible=use;
- gunBody.visible=!use;magGroup.visible=!use&&weapons[wi].type!=='shotgun';slideGroup.visible=!use&&(weapons[wi].type==='rifle'||weapons[wi].type==='smg'||weapons[wi].type==='sniper');
+ gunBody.visible=!use;magGroup.visible=!use&&weapons[wi].type!=='shotgun';slideGroup.visible=!use&&weapons[wi].type!=='shotgun';
  accent.visible=!use;flashMesh.visible=true;flashCore.visible=true}
 (async function loadRealPistol(){try{
  if(!window.__CTH_PISTOL_GLB)return;
@@ -759,7 +913,7 @@ function shoot(){
  if(now-lastShot<w.rate)return;lastShot=now;
  if(ammo<=0){sfxEmpty();reload();return}ammo--;
  sfxShot(w);save.settings.vib&&navigator.vibrate&&navigator.vibrate(18);
- flash.intensity=30;flashMesh.material.opacity=.95;flashCore.material.opacity=.95;flashMesh.scale.setScalar(.9+Math.random()*.35);vm.recoil=Math.min(1.4,vm.recoil+(w.type==='sniper'||w.type==='shotgun'?1.25:.75));
+ vm.shotStart=now;vm.shotType=w.type;flash.intensity=30;flashMesh.material.opacity=.95;flashCore.material.opacity=.95;flashMesh.scale.setScalar(.9+Math.random()*.35);vm.recoil=Math.min(1.4,vm.recoil+(w.type==='sniper'||w.type==='shotgun'?1.25:.75));
  if(mode==='camera'){camShoot(w);if(ammo===0)setTimeout(reload,250);hud();return}
  ray.setFromCamera({x:0,y:0},camera);
  const meshes=[];enemies.forEach(e=>{if(!e.dead)e.g.traverse(o=>{if(o.isMesh)meshes.push(o)})});
@@ -769,8 +923,13 @@ function shoot(){
  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([from,to]),new THREE.LineBasicMaterial({color:w.color,transparent:true,opacity:.9}));
  scene.add(line);setTimeout(()=>{scene.remove(line);line.geometry.dispose()},70);
  if(hit){const e=hit.object.userData.enemy,isHead=!!hit.object.userData.head,dmg=w.dmg*(isHead?2:1);e.hp-=dmg;
-  burst(hit.point,isHead?0xff2222:0xfbbf24,isHead?30:18);
+  e.hitT=1;burst(hit.point,isHead?0xff2222:0xfbbf24,isHead?30:18);
   showMsg(isHead?'HEADSHOT -'+dmg:'-'+dmg);sfxHit(isHead);
+  if(save.settings.hitFx!==false){const v=hit.point.clone().project(camera);
+   dmgPop((v.x*.5+.5)*innerWidth,(-v.y*.5+.5)*innerHeight-30,(isHead?'HEADSHOT -':'-')+dmg,
+    isHead?'#f87171':['#facc15','#22d3ee','#a3e635','#f472b6'][Math.floor(Math.random()*4)],isHead?32:25);
+   const hm=$('hitmark');hm.style.color=isHead?'#f87171':'#facc15';
+   hm.classList.remove('show');void hm.offsetWidth;hm.classList.add('show')}
   if(e.hp<=0&&!e.dead){e.dead=true;player.score+=e.boss?500:100;burst(e.g.position.clone().setY(1.4),0xf472b6,42);
    showMsg(e.boss?'BOSS DOWN +500':'+100');sfxKill();addCoins(e.boss?100:20,e.boss?'Boss kill':'Kill');scene.remove(e.g);
    if(enemies.every(x=>x.dead)){addCoins(50,'Wave clear');player.wave++;player.hp=Math.min(200,player.hp+50);enemies.length=0;setTimeout(spawnWave,900)}}}
@@ -778,14 +937,16 @@ function shoot(){
 $('fire').addEventListener('pointerdown',e=>{e.preventDefault();firing=true;shoot()});
 addEventListener('pointerup',()=>firing=false);
 $('jump').onclick=()=>{if(player.pos.y<=1.71)player.vy=5.2};
+$('crouch').onclick=()=>{crouching=!crouching;$('crouch').classList.toggle('on',crouching);showMsg(crouching?'CROUCH ON':'CROUCH OFF')};
 const keys={};
-addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space')shoot();if(e.key==='r'||e.key==='R')reload();if(e.key==='z'||e.key==='Z'){vm.aimTarget=vm.aimTarget?0:1;showMsg(vm.aimTarget?'AIM / SCOPE ON':'AIM OFF')}if(e.key>='1'&&e.key<='5'){const o=save.owned.slice().sort((a,b)=>a-b);if(o[+e.key-1]!==undefined)switchW(o[+e.key-1])}});
+addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space')shoot();if(e.key==='r'||e.key==='R')reload();if(e.key==='c'||e.key==='C')$('crouch').click();if(e.key==='z'||e.key==='Z'){vm.aimTarget=vm.aimTarget?0:1;showMsg(vm.aimTarget?'AIM / SCOPE ON':'AIM OFF')}if(e.key>='1'&&e.key<='5'){const o=save.owned.slice().sort((a,b)=>a-b);if(o[+e.key-1]!==undefined)switchW(o[+e.key-1])}});
 addEventListener('keyup',e=>keys[e.code]=false);
 let lookId=null,lx=0,ly=0;
 addEventListener('pointerdown',e=>{if(e.target.closest('button,#joy,#lobby,.panel,input,select,label'))return;lookId=e.pointerId;lx=e.clientX;ly=e.clientY});
 addEventListener('pointermove',e=>{if(e.pointerId!==lookId)return;
  const sf=.0045*save.settings.sens/100;player.yaw-=(e.clientX-lx)*sf;player.pitch=Math.max(-1.2,Math.min(1.2,player.pitch-(e.clientY-ly)*sf));lx=e.clientX;ly=e.clientY});
 addEventListener('pointerup',e=>{if(e.pointerId===lookId)lookId=null});
+let crouching=false;
 let joyVec={x:0,y:0},joyId=null;const joy=$('joy'),stick=$('stick');
 function joyMove(e){const r=joy.getBoundingClientRect();let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
  const d=Math.hypot(dx,dy),max=42;if(d>max){dx*=max/d;dy*=max/d}
@@ -1085,25 +1246,35 @@ function animate(){requestAnimationFrame(animate);
   else if(fpsEMA>57&&dynScale<1){dynScale=Math.min(1,dynScale+.1);applyQuality()}}
  if(save.settings.fps)$('fpsN').textContent=Math.round(fpsEMA);
  if(mode==='camera')drawTracks();
+ updateMarkers();drawMinimap();
  if(firing&&weapons[wi].auto)shoot();
  let mx=mode==='camera'?0:joyVec.x,mz=mode==='camera'?0:joyVec.y;
  if(keys.KeyW)mz-=1;if(keys.KeyS)mz+=1;if(keys.KeyA)mx-=1;if(keys.KeyD)mx+=1;
- const sp=keys.ShiftLeft?8:5.2,sin=Math.sin(player.yaw),cos=Math.cos(player.yaw);
+ const sp=crouching?2.6:(keys.ShiftLeft?8:5.2),sin=Math.sin(player.yaw),cos=Math.cos(player.yaw);
  player.pos.x+=(mx*cos+mz*sin)*sp*dt;
  player.pos.z+=(-mx*sin+mz*cos)*sp*dt;
  player.pos.x=Math.max(-40,Math.min(40,player.pos.x));player.pos.z=Math.max(-40,Math.min(40,player.pos.z));
  for(const c of colliders){const dx=player.pos.x-c.x,dz=player.pos.z-c.z,d=Math.hypot(dx,dz);
   if(d<c.r+.5&&d>.001){player.pos.x=c.x+dx/d*(c.r+.5);player.pos.z=c.z+dz/d*(c.r+.5)}}
- player.vy-=14*dt;player.pos.y+=player.vy*dt;if(player.pos.y<1.7){player.pos.y=1.7;player.vy=0}
+ player.vy-=14*dt;player.pos.y+=player.vy*dt;const groundY=crouching?1.12:1.7;if(player.pos.y<groundY){player.pos.y=groundY;player.vy=0}
  camera.position.copy(player.pos);camera.rotation.order='YXZ';camera.rotation.y=player.yaw;camera.rotation.x=player.pitch;
  vmAnimate(t,dt);
  flash.intensity*=.55;flashMesh.material.opacity*=.55;flashCore.material.opacity*=.5;
  beacon.scale.setScalar(1+Math.sin(t*4)*.18);glow.intensity=24+Math.sin(t*2)*8;
  if(playing&&mode==='arena')for(const e of enemies){if(e.dead)continue;
   const p=e.g.position,dx=player.pos.x-p.x,dz=player.pos.z-p.z,d=Math.hypot(dx,dz);
-  e.g.rotation.y=Math.atan2(dx,dz);e.walk+=dt*7;
-  e.armL.rotation.x=Math.sin(e.walk)*.7;e.armR.rotation.x=-Math.sin(e.walk)*.7;
-  e.legL.rotation.x=-Math.sin(e.walk)*.7;e.legR.rotation.x=Math.sin(e.walk)*.7;
+  e.g.rotation.y=Math.atan2(dx,dz);e.walk+=dt*(d>2.1?8.5:2.2);
+  const sw=Math.sin(e.walk),aiming=d<9;
+  e.legL.hip.rotation.x=sw*.75;e.legR.hip.rotation.x=-sw*.75;
+  e.legL.knee.rotation.x=Math.max(0,-Math.cos(e.walk))*.9;e.legR.knee.rotation.x=Math.max(0,Math.cos(e.walk))*.9;
+  e.hips.position.y=.98+Math.abs(Math.cos(e.walk))*.055;
+  e.torsoG.rotation.y=sw*.1;e.torsoG.rotation.x=aiming?.1:.05;
+  if(aiming){e.armR.sh.rotation.x=-1.25+Math.sin(t*2+e.walk)*.04;e.armR.el.rotation.x=-.25;
+   e.armL.sh.rotation.x=-1.05;e.armL.sh.rotation.z=.45;e.armL.el.rotation.x=-.55}
+  else{e.armR.sh.rotation.x=-sw*.65;e.armR.el.rotation.x=-.5-Math.max(0,sw)*.4;
+   e.armL.sh.rotation.x=sw*.65;e.armL.sh.rotation.z=-.12;e.armL.el.rotation.x=-.5-Math.max(0,-sw)*.4}
+  e.headG.rotation.y=Math.sin(t*.9+e.walk*.3)*.12;
+  if(e.hitT>0){e.hitT=Math.max(0,e.hitT-dt*3.2);e.torsoG.rotation.x-=e.hitT*.4;e.headG.rotation.x=-e.hitT*.35;e.hips.position.z=-e.hitT*.12}else{e.headG.rotation.x=0;e.hips.position.z=0}
   if(d>2.1){p.x+=dx/d*e.speed*dt;p.z+=dz/d*e.speed*dt}
   else{e.atk-=dt;if(e.atk<=0){e.atk=.9;player.hp-=e.boss?14:7;showMsg('আঘাত!');sfxHurt();dmgFlash();
    save.settings.vib&&navigator.vibrate&&navigator.vibrate(90);hud();
@@ -1113,10 +1284,93 @@ function animate(){requestAnimationFrame(animate);
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life-=dt;p.v.y-=9*dt;p.m.position.addScaledVector(p.v,dt);
   if(p.life<=0){scene.remove(p.m);parts.splice(i,1)}}
  renderer.render(scene,camera)}
+
+// ===== v2.9.0 Sidebar navigation + profile + game rail =====
+function setNav(name){document.querySelectorAll('#sideBar button').forEach(b=>b.classList.toggle('on',b.dataset.nav===name))}
+function closePanels(){document.querySelectorAll('.panel.open').forEach(p=>p.classList.remove('open'))}
+function syncProfile(){$('profName').textContent=save.name||'SHADOW';
+ $('profSub').textContent='Level '+(1+Math.floor(save.best/1000))+' · CYBER TEAM HELP · v2.9.0';
+ $('profCoins').textContent=save.coins;$('profBest').textContent=save.best;
+ $('profGuns').textContent=save.owned.length+' / '+weapons.length;
+ $('profWeapon').textContent=weapons[wi].name}
+document.querySelectorAll('#sideBar button').forEach(b=>b.onclick=()=>{const n=b.dataset.nav;beep(600,.05);
+ if(n==='home'||n==='play'){closePanels();setNav(n);
+  if(n==='play'){$('startMatch').scrollIntoView({behavior:'smooth',block:'center'});toast('মোড বাছো — START MATCH চাপো')}return}
+ if(n==='arena'){setNav(n);start(false);return}
+ if(n==='camera'){setNav(n);start(true);return}
+ closePanels();renderPanels();syncProfile();if($(n))$(n).classList.add('open');setNav(n)});
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>setNav('home')));
+$('cardArena').onclick=()=>start(false);
+$('cardCam').onclick=()=>start(true);
+$('profArena').onclick=()=>{closePanels();start(false)};
+$('profCam').onclick=()=>{closePanels();start(true)};
+$('profRoom').onclick=()=>{closePanels();renderPanels();$('room').classList.add('open');setNav('room')};
+$('profArmory').onclick=()=>{closePanels();renderPanels();$('gunbox').classList.add('open');setNav('gunbox')};
+$('railMenu').onclick=()=>{playing=false;mode='arena';stopCamera();setArenaVisible(true);applySkin();
+ $('lobby').classList.remove('hidden');document.body.classList.add('inLobby');setNav('home')};
+$('railAim').onclick=()=>{vm.aimTarget=vm.aimTarget?0:1;$('railAim').classList.toggle('on',!!vm.aimTarget);showMsg(vm.aimTarget?'AIM / SCOPE ON':'AIM OFF')};
+$('railWeapon').onclick=()=>{const o=save.owned.slice().sort((a,b)=>a-b);
+ const next=o[(o.indexOf(wi)+1)%o.length];if(next!==undefined)switchW(next)};
+
+// ===== v2.9.0 Enemy markers/distance + minimap =====
+const markerPool=[];
+function updateMarkers(){
+ const wrap=$('markers');
+ const show=playing&&mode==='arena'&&save.settings.markers!==false;
+ wrap.style.display=show?'block':'none';
+ if(!show)return;
+ const alive=enemies.filter(e=>!e.dead);
+ while(markerPool.length<alive.length){const d=document.createElement('div');d.className='enemyMark';
+  d.innerHTML='<div class="dist"></div><div class="dia"></div><div class="ehp"><i></i></div>';
+  wrap.appendChild(d);markerPool.push(d)}
+ markerPool.forEach((d,i)=>{
+  if(i>=alive.length){d.style.display='none';return}
+  const e=alive[i],pos=e.g.position.clone();pos.y+=e.boss?3.4:2.55;
+  const dist=Math.hypot(player.pos.x-e.g.position.x,player.pos.z-e.g.position.z);
+  const v=pos.project(camera);
+  if(v.z>1||v.x<-1.05||v.x>1.05||v.y<-1.05||v.y>1.05){d.style.display='none';return}
+  d.style.display='block';
+  d.style.left=((v.x*.5+.5)*innerWidth)+'px';
+  d.style.top=((-v.y*.5+.5)*innerHeight)+'px';
+  const col=e.boss?'#facc15':(e.teamC===0xdc2626?'#f87171':'#60a5fa');
+  d.style.color=col;d.querySelector('.dia').style.background=col;
+  d.querySelector('.dist').textContent=(e.boss?'BOSS ':'')+Math.round(dist)+'m';
+  const maxHp=e.boss?42:10+player.wave*2;
+  d.querySelector('.ehp i').style.width=Math.max(0,Math.min(100,e.hp/maxHp*100))+'%'})}
+function drawMinimap(){
+ const cv=$('minimap');
+ const show=playing&&mode==='arena'&&save.settings.minimap!==false;
+ cv.style.display=show?'block':'none';if(!show)return;
+ const ctx=cv.getContext('2d'),W=cv.width,C=W/2,R=C-8;
+ ctx.clearRect(0,0,W,W);
+ ctx.save();ctx.beginPath();ctx.arc(C,C,R,0,6.283);ctx.clip();
+ ctx.fillStyle='rgba(8,47,73,.55)';ctx.fillRect(0,0,W,W);
+ ctx.strokeStyle='rgba(34,211,238,.28)';ctx.lineWidth=2;
+ for(let i=1;i<4;i++){ctx.beginPath();ctx.arc(C,C,R*i/4,0,6.283);ctx.stroke()}
+ ctx.beginPath();ctx.moveTo(C,0);ctx.lineTo(C,W);ctx.moveTo(0,C);ctx.lineTo(W,C);ctx.stroke();
+ const scale=R/46,cos=Math.cos(player.yaw),sin=Math.sin(player.yaw);
+ function plot(x,z){const dx=x-player.pos.x,dz=z-player.pos.z;
+  return[C+(dx*cos-dz*sin)*scale,C+(dx*sin+dz*cos)*scale]}
+ ctx.fillStyle='rgba(148,163,184,.8)';
+ for(const c of colliders){const[px,py]=plot(c.x,c.z);ctx.fillRect(px-3,py-3,6,6)}
+ for(const e of enemies){if(e.dead)continue;const[px,py]=plot(e.g.position.x,e.g.position.z);
+  ctx.fillStyle=e.boss?'#facc15':(e.teamC===0xdc2626?'#ef4444':'#3b82f6');
+  ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=10;
+  ctx.beginPath();ctx.arc(px,py,e.boss?9:7,0,6.283);ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle='#fff';ctx.font='900 13px system-ui';ctx.textAlign='center';
+  const dist=Math.round(Math.hypot(player.pos.x-e.g.position.x,player.pos.z-e.g.position.z));
+  ctx.fillText(dist+'m',px,py-12)}
+ ctx.restore();
+ // player arrow center
+ ctx.fillStyle='#a3e635';ctx.shadowColor='#22c55e';ctx.shadowBlur=12;
+ ctx.beginPath();ctx.moveTo(C,C-15);ctx.lineTo(C+10,C+11);ctx.lineTo(C,C+5);ctx.lineTo(C-10,C+11);ctx.closePath();ctx.fill();
+ ctx.shadowBlur=0;ctx.fillStyle='#e0f2fe';ctx.font='900 17px system-ui';ctx.textAlign='center';ctx.fillText('N',C,24)}
+bindToggle('setMarkers','markers');bindToggle('setMinimap','minimap');bindToggle('setHitFx','hitFx');
+syncProfile();
 animate();hud();
 
-// ===== v2.8.0 Online room (PeerJS WebRTC host-relay + MQTT fallback), invite, update popup =====
-const APP_VERSION='2.8.0';
+// ===== v2.9.0 Online room (PeerJS WebRTC host-relay + MQTT fallback), invite, update popup =====
+const APP_VERSION='2.9.0';
 function dmgFlash(){const e=$('dmgFlash');if(!e)return;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,180)}
 function openExternal(url){try{if(window.AndroidBridge&&AndroidBridge.openUrl){AndroidBridge.openUrl(url);return}}catch(e){}
  try{window.open(url,'_blank')}catch(e){location.href=url}}
