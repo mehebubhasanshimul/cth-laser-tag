@@ -172,7 +172,7 @@ body[data-theme="gold"] h1{background:linear-gradient(90deg,#facc15,#fff7cc,#f59
 @media(orientation:landscape) and (max-height:520px){#roomCodeBig{font-size:28px}}
 
 /* ===== v3.3.0 Sidebar app shell ===== */
-#sideBar{position:fixed;left:0;top:0;bottom:0;width:104px;z-index:15;display:flex;flex-direction:column;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 10px) 8px calc(env(safe-area-inset-bottom,0px) + 10px);background:linear-gradient(180deg,rgba(2,6,23,.94),rgba(8,47,73,.88));border-right:1px solid rgba(34,211,238,.45);backdrop-filter:blur(14px)}
+#sideBar{position:fixed;left:0;top:0;bottom:0;width:104px;z-index:15;display:flex;flex-direction:column;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 10px) 8px calc(env(safe-area-inset-bottom,0px) + 10px);background:linear-gradient(180deg,rgba(2,6,23,.94),rgba(8,47,73,.88));border-right:1px solid rgba(34,211,238,.45);backdrop-filter:blur(14px);overflow-y:auto;scrollbar-width:none}
 #sideBar .sbLogo{width:52px;height:52px;border-radius:16px;margin:0 auto 4px;display:block;box-shadow:0 0 22px rgba(34,211,238,.5)}
 #sideBar .sbTitle{text-align:center;font-weight:1000;font-size:11px;letter-spacing:.08em;color:#a5f3fc;margin-bottom:6px}
 #sideBar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px;border:1px solid transparent;border-radius:16px;background:transparent;color:#cbd5e1;font-weight:900;font-size:12px;cursor:pointer}
@@ -252,6 +252,34 @@ body.inLobby #crouch{display:none}
  #rightPanel{max-height:none;width:100%}
  #homeCenter #logoImg{width:60px;height:60px}
 }
+#zoneChip{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 64px);z-index:6;padding:5px 14px;border-radius:999px;background:rgba(2,6,23,.62);border:1px solid rgba(34,211,238,.55);color:#a5f3fc;font-weight:800;font-size:13px;letter-spacing:.06em;pointer-events:none}body.inLobby #zoneChip,body.camMode #zoneChip{display:none}.seasonRow{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;margin:6px 0;border-radius:12px;background:rgba(15,23,42,.75);border:1px solid rgba(34,211,238,.3);color:#e2e8f0;font-size:14px}.seasonRow button{padding:5px 12px;border-radius:999px;border:0;background:linear-gradient(90deg,#0891b2,#65a30d);color:#fff;font-weight:800}.seasonRow button:disabled{opacity:.45}.xpBar{height:12px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}.xpBar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#a3e635,#facc15)}
+
+/* ===== v3.5.0 NEON KINGDOM theme (visible change) ===== */
+body{background:radial-gradient(900px 520px at 80% -10%,rgba(217,70,239,.35),transparent),radial-gradient(800px 500px at 10% 110%,rgba(34,211,238,.32),transparent),#070313}
+#lobby{background:linear-gradient(180deg,rgba(24,4,52,.38),rgba(10,2,36,.55) 45%,rgba(5,0,24,.94)),center/cover no-repeat}
+h1{background:linear-gradient(90deg,#f0abfc,#22d3ee,#a3e635,#facc15,#f0abfc);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 4px 22px rgba(217,70,239,.65))}
+#startMatch{background:linear-gradient(90deg,#a21caf,#db2777 45%,#f59e0b);box-shadow:0 0 34px rgba(217,70,239,.75),inset 0 1px 0 rgba(255,255,255,.5)}
+.big{background:linear-gradient(90deg,#7e22ce,#db2777 55%,#f59e0b)}
+.ghost{background:linear-gradient(160deg,rgba(88,28,135,.85),rgba(8,47,73,.85));border-color:rgba(240,171,252,.65)}
+.pill{background:linear-gradient(135deg,rgba(59,7,100,.72),rgba(8,47,73,.62));border:1px solid rgba(240,171,252,.75);box-shadow:0 0 16px rgba(217,70,239,.45)}
+.btn{border-color:rgba(240,171,252,.8);background:linear-gradient(160deg,rgba(88,28,135,.7),rgba(2,6,23,.7));box-shadow:0 0 18px rgba(217,70,239,.5)}
+#fire{background:radial-gradient(circle at 35% 30%,#f0abfc,#db2777 55%,#701a3d);border-color:#f0abfc;box-shadow:0 0 38px rgba(217,70,239,.9)}
+#joy{border-color:rgba(240,171,252,.7);background:radial-gradient(circle,rgba(88,28,135,.35),rgba(2,6,23,.5))}
+#stick{background:radial-gradient(circle at 35% 30%,#f0abfc,#a21caf)}
+#cross{color:#f0abfc;text-shadow:0 0 16px #d946ef}
+#hp{background:linear-gradient(90deg,#d946ef,#22d3ee,#a3e635)}
+#ammo{color:#f5d0fe;text-shadow:0 0 18px rgba(217,70,239,.9),0 2px 10px #000}
+#playerCard,#loadout{background:linear-gradient(135deg,rgba(88,28,135,.88),rgba(8,47,73,.88));border-color:rgba(240,171,252,.7)}
+#lobbyNav button{background:linear-gradient(160deg,rgba(88,28,135,.92),rgba(2,6,23,.92));border-color:rgba(240,171,252,.6)}
+.panel{background:linear-gradient(180deg,rgba(24,4,52,.96),rgba(5,0,24,.97))}
+.item,.feat,.setRow{background:linear-gradient(160deg,rgba(88,28,135,.55),rgba(8,47,73,.6));border-color:rgba(240,171,252,.45)}
+#sideBar{background:linear-gradient(180deg,rgba(59,7,100,.94),rgba(5,0,24,.96))!important;border-right:1px solid rgba(240,171,252,.55)}
+#zoneChip{background:linear-gradient(90deg,rgba(162,28,175,.85),rgba(8,47,73,.85))!important;border:1px solid rgba(240,171,252,.8);box-shadow:0 0 18px rgba(217,70,239,.6)}
+#updateBtnLobby{width:100%;max-width:640px;display:block;margin-left:auto;margin-right:auto;padding:13px;border:1px solid rgba(250,204,21,.85);background:linear-gradient(90deg,rgba(113,63,18,.92),rgba(88,28,135,.92));color:#fff;font-weight:1000;font-size:15px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);cursor:pointer;margin:6px 0}
+#updateBtnLobby .updDot{display:none;background:#ef4444;color:#fff;border-radius:99px;padding:1px 8px;font-size:11px;margin-left:6px}
+#updateBtnLobby.hasUpd .updDot{display:inline-block}
+#updBar{height:10px;background:#1e293b;border-radius:99px;overflow:hidden;margin:10px 0;display:none}
+#updFill{height:100%;width:0;background:linear-gradient(90deg,#d946ef,#22d3ee);transition:width .2s}
 </style></head><body class="inLobby">
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.7 12 20 12 20z"/></symbol>
@@ -288,7 +316,7 @@ body.inLobby #crouch{display:none}
 <button class="btn" id="fire" aria-label="Fire"><svg class="ic20" style="width:38px;height:38px;color:#fff"><use href="#i-target"/></svg></button><button class="btn" id="reload" aria-label="Reload"><svg class="ic20" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 3v5h-5"/></svg></button><button class="btn" id="jump" aria-label="Jump"><svg class="ic20" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
 
 <div id="markers"></div>
-<canvas id="minimap" width="256" height="256"></canvas>
+<canvas id="minimap" width="256" height="256"></canvas><div id="zoneChip">NEON CITY</div>
 <button class="btn" id="crouch" aria-label="Crouch"><svg class="ic20" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M12 4v11M5 12l7 7 7-7"/></svg></button>
 <div id="weapons"><button data-w="0" class="on">পিস্তল</button><button data-w="1">রাইফেল</button><button data-w="2">স্নাইপার</button></div>
 <div id="lobby">
@@ -300,6 +328,7 @@ body.inLobby #crouch{display:none}
 <button class="big" id="startMatch">START MATCH</button>
 <button class="ghost" id="play3d"><svg class="ic20"><use href="#i-play"/></svg> 3D ARENA খেলো</button>
 <button class="ghost" id="playZombie"><svg class="ic20"><use href="#i-eye"/></svg> জম্বি মোড<small>এক চাপেই জম্বি ওয়েভ সামনে আসবে</small></button>
+<button id="updateBtnLobby">⬆ আপডেট চেক / ডাউনলোড<span class="updDot">NEW</span></button>
 <button class="ghost" id="playCam"><svg class="ic20"><use href="#i-cam"/></svg> ক্যামেরা মোড</button>
 </div>
 <aside id="rightPanel">
@@ -311,10 +340,10 @@ body.inLobby #crouch{display:none}
 <div id="detStatus">মানুষ ডিটেকশন প্রস্তুত হচ্ছে...</div>
 <button class="ghost" id="openRoom" style="display:none">বন্ধু ইনভাইট</button>
 <button class="modeCard" id="cardArena" style="display:none">3D ARENA</button><button class="modeCard" id="cardCam" style="display:none">CAMERA TEAM</button>
-<div id="err"></div><div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v3.3.0</div>
+<div id="err"></div><div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v3.5.0</div>
 </aside>
 </div>
-<div id="lobbyNav"><button data-panel="gunbox"><svg class="ic20"><use href="#i-bag"/></svg> আর্মরি</button><button data-panel="market"><svg class="ic20"><use href="#i-cart"/></svg> মার্কেট</button><button data-panel="features"><svg class="ic20"><use href="#i-star"/></svg> ফিচার</button><button data-panel="settings"><svg class="ic20"><use href="#i-gear"/></svg> সেটিংস</button></div>
+<div id="lobbyNav"><button data-panel="gunbox"><svg class="ic20"><use href="#i-bag"/></svg> আর্মরি</button><button data-panel="market"><svg class="ic20"><use href="#i-cart"/></svg> মার্কেট</button><button data-panel="features"><svg class="ic20"><use href="#i-star"/></svg> ফিচার</button><button data-panel="settings"><svg class="ic20"><use href="#i-gear"/></svg> সেটিংস</button><button data-panel="season"><svg class="ic20"><use href="#i-star"/></svg> সিজন</button></div>
 </div>
 <div class="panel" id="gunbox"><div class="panelHead"><h2>ARMORY · আর্মরি</h2><div class="pill"><svg class="ic16" style="color:#facc15"><use href="#i-coin"/></svg> <span class="coinsP">0</span></div><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div class="panelBody"><div class="sec">সব গান — আনলক করে সিলেক্ট করো, লোডআউটে যাবে</div><div class="grid" id="boxGuns"></div>
@@ -339,7 +368,12 @@ body.inLobby #crouch{display:none}
 <div class="feat"><svg class="ic20"><use href="#i-eye"/></svg><b>Zombie Mode</b><span>অরিজিনাল সবুজ জম্বি ক্যারেক্টার — হাঁটা, দৌড়, হাত বাড়িয়ে আক্রমণ, গুলি খেয়ে পড়ে যাওয়ার অ্যানিমেশন, ওয়েভ সিস্টেম।</span></div>
 <div class="feat"><svg class="ic20"><use href="#i-shield"/></svg><b>Safe Play</b><span>শুধু সম্মত বন্ধুদের সাথে খেলো, সম্মতির বক্স বাধ্যতামূলক।</span></div>
 </div>
-<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · CTH Laser Tag 3D v3.3.0</span></div></div>
+<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · CTH Laser Tag 3D v3.5.0</span></div></div>
+</div></div>
+<div class="panel" id="season"><div class="panelHead"><h2>সিজন পাস · মিশন</h2><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="panelBody"><div id="seasonBody"></div>
+<button class="big" id="botMatch">অফলাইন BOT ম্যাচ খেলো</button>
+<p style="color:#94a3b8;font-size:13px">ম্যাচমেকিং সিমুলেশন: আসল লাইভ প্লেয়ার নয়, অফলাইন BOT শত্রুদের সাথে ম্যাচ। লিডারবোর্ড এই ফোনের লোকাল স্কোর।</p>
 </div></div>
 <div class="panel" id="settings"><div class="panelHead"><h2>সেটিংস</h2><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div class="panelBody">
@@ -364,7 +398,7 @@ body.inLobby #crouch{display:none}
 <div class="setRow"><div>Colorful Hit Effect<small>রঙিন ড্যামেজ নম্বর ও হিটমার্কার</small></div><button class="tgl" id="setHitFx"></button></div>
 <div class="setRow"><div>আপডেট চেক<small>GitHub-এ নতুন ভার্সন আছে কিনা দেখো</small></div><button class="closeBtn" id="checkUpdate" style="width:auto;border-radius:12px;padding:0 14px">চেক করো</button></div>
 <div class="setRow"><div>সেভ রিসেট<small>কয়েন/গান/স্কিন সব মুছে যাবে</small></div><button class="closeBtn" id="resetSave" style="width:auto;border-radius:12px;padding:0 14px">রিসেট</button></div>
-<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · v3.3.0 · Three.js (MIT)</span></div></div>
+<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · v3.5.0 · Three.js (MIT)</span></div></div>
 </div></div>
 
 <div class="panel" id="room"><div class="panelHead"><h2>অনলাইন রুম · ইনভাইট</h2><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -383,7 +417,7 @@ body.inLobby #crouch{display:none}
 </div></div>
 <div id="updateModal"><div class="upCard"><img src="icon.svg" class="logoSrc" alt="CTH logo">
 <h2>নতুন আপডেট এসেছে</h2><p id="updateTxt">CTH Laser Tag-এর নতুন ভার্সন তৈরি।</p>
-<button class="big" id="updateNow">এখনই আপডেট করো</button>
+<div id="updBar"><div id="updFill"></div></div><button class="big" id="updateNow">এখনই আপডেট করো</button>
 <button class="ghost" id="updateLater">পরে</button></div></div>
 <div id="toast"></div>
 <nav id="sideBar" aria-label="Main">
@@ -393,6 +427,7 @@ body.inLobby #crouch{display:none}
 <button data-nav="play"><svg class="ic20"><use href="#i-swords"/></svg>প্লে</button>
 <button data-nav="gunbox"><svg class="ic20"><use href="#i-bag"/></svg>আর্মরি</button>
 <button data-nav="market"><svg class="ic20"><use href="#i-cart"/></svg>মার্কেট</button>
+<button data-nav="season"><svg class="ic20"><use href="#i-star"/></svg>সিজন</button>
 <button data-nav="arena"><svg class="ic20"><use href="#i-target"/></svg>3D অ্যারিনা</button>
 <button data-nav="zombie"><svg class="ic20"><use href="#i-eye"/></svg>জম্বি মোড</button>
 <button data-nav="camera"><svg class="ic20"><use href="#i-cam"/></svg>ক্যামেরা</button>
@@ -400,7 +435,7 @@ body.inLobby #crouch{display:none}
 <div class="sbSpacer"></div>
 <button data-nav="profile"><svg class="ic20"><use href="#i-star"/></svg>প্রোফাইল</button>
 <button data-nav="settings"><svg class="ic20"><use href="#i-gear"/></svg>সেটিংস</button>
-<div class="sbVer">v3.3.0</div>
+<div class="sbVer">v3.5.0</div>
 </nav>
 <div id="gameRail">
 <button id="railMenu" title="মেনু" aria-label="Menu"><svg class="ic20" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -424,7 +459,7 @@ body.inLobby #crouch{display:none}
 <button class="modeCard" id="profArmory">ARMORY<small>গান সিলেক্ট / আনলক</small></button>
 <button class="modeCard" id="profZombie" style="border-color:rgba(163,230,53,.7);background:linear-gradient(160deg,rgba(54,83,20,.92),rgba(2,6,23,.92))">ZOMBIE MODE<small>জম্বি ওয়েভ · হাঁটা/দৌড়/আক্রমণ</small></button>
 </div>
-<div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v3.3.0</div>
+<div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v3.5.0</div>
 </div></div>
 
 <script type="module">
@@ -435,11 +470,11 @@ try{THREE=await import('./three.module.min.js')}catch(e){$('err').textContent='3
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance',stencil:false,depth:true});renderer.info.autoReset=true;
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;$('gl').appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x8ec9e8);scene.fog=new THREE.Fog(0xb7d6e8,55,135);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x2a1656);scene.fog=new THREE.Fog(0x4c1d95,55,135);
 const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,220);
 const player={pos:new THREE.Vector3(0,1.7,14),yaw:0,pitch:0,vy:0,hp:200,score:0,wave:1};
-scene.add(new THREE.HemisphereLight(0xeaf6ff,0x6b7a5e,2.0));
-const sun=new THREE.DirectionalLight(0xfff1d6,3.1);sun.position.set(28,42,18);sun.castShadow=true;
+scene.add(new THREE.HemisphereLight(0xf5d0fe,0x312e81,2.1));
+const sun=new THREE.DirectionalLight(0xfbcfe8,3.0);sun.position.set(28,42,18);sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-35,right:35,top:35,bottom:-35});scene.add(sun);
 const glow=new THREE.PointLight(0xffffff,0,45);glow.position.set(0,6,0);scene.add(glow);
 const mat=(c,r=.75,m=.1)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
@@ -591,6 +626,49 @@ const beacon=new THREE.Mesh(new THREE.SphereGeometry(.7,18,18),new THREE.MeshBas
   const lamp=new THREE.Mesh(new THREE.SphereGeometry(.28,14,12),new THREE.MeshStandardMaterial({color:0xe8e2d0,roughness:.4}));
   lamp.position.set(x+(x<0?.7:-.7),5.25,z);scene.add(lamp);colliders.push({x,z,r:.45})}
 }
+
+
+// ===== v3.5.0 Futuristic kingdom zones (original): bigger map areas =====
+{
+ const zoneCols=[0x22d3ee,0xf472b6,0xa3e635,0xfacc15];
+ function neonTower(x,z,h,c){const b=box(x,h/2,z,7,h,7,0x1e293b);
+  const edge=new THREE.Mesh(new THREE.BoxGeometry(7.3,.35,7.3),new THREE.MeshBasicMaterial({color:c}));
+  edge.position.set(x,h+.2,z);scene.add(edge);
+  for(let fy=3;fy<h-1;fy+=3.4){const ring=new THREE.Mesh(new THREE.TorusGeometry(4.6,.07,6,4),new THREE.MeshBasicMaterial({color:c}));
+   ring.position.set(x,fy,z);ring.rotation.x=Math.PI/2;ring.rotation.z=Math.PI/4;scene.add(ring)}
+  const tip=new THREE.Mesh(new THREE.ConeGeometry(1.6,3.4,6),new THREE.MeshBasicMaterial({color:c}));
+  tip.position.set(x,h+2,z);scene.add(tip);colliders.push({x,z,r:4.6})}
+ function gate(x,z,ry,c){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);
+  for(const sx of[-1,1]){const pil=new THREE.Mesh(new THREE.BoxGeometry(1.1,8,1.1),mat(0x334155,.6,.4));
+   pil.position.set(sx*5,4,0);pil.castShadow=true;g.add(pil);
+   const orb=new THREE.Mesh(new THREE.SphereGeometry(.55,16,12),new THREE.MeshBasicMaterial({color:c}));
+   orb.position.set(sx*5,8.6,0);g.add(orb)}
+  const beam=new THREE.Mesh(new THREE.BoxGeometry(11.4,.8,1),new THREE.MeshBasicMaterial({color:c}));
+  beam.position.y=7.8;g.add(beam)}
+ function plaza(x,z,c){const disc=new THREE.Mesh(new THREE.CylinderGeometry(11,11,.16,36),mat(0x1e293b,.9,0));
+  disc.position.set(x,.08,z);disc.receiveShadow=true;scene.add(disc);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(10.4,.14,8,48),new THREE.MeshBasicMaterial({color:c}));
+  ring.position.set(x,.2,z);ring.rotation.x=Math.PI/2;scene.add(ring);
+  const ob=new THREE.Mesh(new THREE.ConeGeometry(1.1,7,6),new THREE.MeshBasicMaterial({color:c}));
+  ob.position.set(x,3.6,z);scene.add(ob);colliders.push({x,z,r:1.4})}
+ // cross roads
+ for(const [w,d,x,z] of [[150,16,0,0],[16,60,0,-58],[16,60,0,58]]){
+  const r=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({color:0x27272a,roughness:.97}));
+  r.rotation.x=-Math.PI/2;r.position.set(x,.012,z);r.receiveShadow=true;scene.add(r)}
+ plaza(0,-58,zoneCols[0]);plaza(0,58,zoneCols[3]);plaza(-48,0,zoneCols[1]);plaza(48,0,zoneCols[2]);
+ gate(0,-44,0,zoneCols[0]);gate(0,44,0,zoneCols[3]);gate(-34,0,Math.PI/2,zoneCols[1]);gate(34,0,Math.PI/2,zoneCols[2]);
+ neonTower(-16,-60,22,zoneCols[0]);neonTower(16,-62,17,zoneCols[0]);neonTower(-18,60,19,zoneCols[3]);neonTower(18,62,24,zoneCols[3]);
+ neonTower(-56,-16,20,zoneCols[1]);neonTower(-58,16,15,zoneCols[1]);neonTower(56,-16,18,zoneCols[2]);neonTower(58,16,23,zoneCols[2]);
+ neonTower(-40,-40,14,zoneCols[1]);neonTower(40,40,14,zoneCols[2]);neonTower(40,-40,16,zoneCols[0]);neonTower(-40,40,16,zoneCols[3]);
+ for(let i=0;i<22;i++){const a=i/22*6.283,x=Math.cos(a)*(52+Math.random()*14),z=Math.sin(a)*(52+Math.random()*14);
+  const cr=box(x,.7,z,1.6,1.4,1.6,0x8a5a33);cr.castShadow=true;colliders.push({x,z,r:1.1})}
+ for(const [x,z] of [[-24,-52],[24,-52],[-24,52],[24,52],[-52,-24],[-52,24],[52,-24],[52,24]]){
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,5.6,10),mat(0x334155,.6,.5));
+  pole.position.set(x,2.8,z);scene.add(pole);
+  const lamp=new THREE.Mesh(new THREE.SphereGeometry(.34,14,12),new THREE.MeshBasicMaterial({color:0xa5f3fc}));
+  lamp.position.set(x,5.8,z);scene.add(lamp);colliders.push({x,z,r:.45})}
+}
+function zoneName(x,z){if(z<-44)return 'NEON PLAZA';if(z>44)return 'ROYAL GATE';if(x<-34)return 'CRYSTAL MARKET';if(x>34)return 'SKY FORT';return 'NEON CITY'}
 
 // ===== Gun viewmodel v3.3.0 tan tactical gloves + detailed pistol: full two hands + forearms, HQ procedural textures, reload rig =====
 const gun=new THREE.Group();camera.add(gun);scene.add(camera);gun.position.set(.30,-.32,-.70);gun.rotation.y=.05;
@@ -826,7 +904,7 @@ for(let i=0;i<4;i++)vmBox(spareMag,.07,.07,.095,vmMats.polymer,0,-.035-i*.065,.0
 vmBox(spareMag,.058,.02,.075,vmMats.brass,0,.01,0);
 const shellMesh=vmCyl(handL,.02,.02,.07,vmMats.brass,0,-.12,-.14,.4);shellMesh.visible=false;
 const flash=new THREE.PointLight(0xfbbf24,0,9);flash.position.set(0,.05,-1.15);gun.add(flash);
-const flashMesh=new THREE.Mesh(new THREE.ConeGeometry(.15,.5,12),new THREE.MeshBasicMaterial({color:0xfde047,transparent:true,opacity:0}));
+const flashMesh=new THREE.Mesh(new THREE.ConeGeometry(.07,.26,12),new THREE.MeshBasicMaterial({color:0xfde047,transparent:true,opacity:0}));
 flashMesh.rotation.x=-Math.PI/2;flashMesh.position.set(0,.045,-1.25);gun.add(flashMesh);
 const flashCore=new THREE.Mesh(new THREE.SphereGeometry(.07,14,12),new THREE.MeshBasicMaterial({color:0xfff7cc,transparent:true,opacity:0}));
 flashCore.position.set(0,.045,-1.12);gun.add(flashCore);
@@ -851,7 +929,7 @@ function syncWeaponShape(type){vmType=type;
  gunBody.position.z=isPistol?.16:0;
  slideGroup.scale.set(isPistol?.8:1,1,isPistol?.55:1);
  slideGroup.position.x=0;
- flashMesh.position.z=type==='sniper'?-1.62:isPistol?-.55:type==='smg'?-1.32:isLong?-1.42:-1.25;
+ flashMesh.userData.base=.8;flashMesh.position.z=type==='sniper'?-1.62:isPistol?-.55:type==='smg'?-1.32:isLong?-1.42:-1.25;
  flashCore.position.z=flashMesh.position.z+.13;flash.position.z=flashMesh.position.z+.1}
 // Viewmodel animation state
 const vm={reloadStart:0,reloadDur:1200,switchStart:0,recoil:0,aim:0,aimTarget:0,freeze:null,slideKick:0,shotStart:0,shotType:'rifle'};
@@ -1005,8 +1083,8 @@ function makeEnemy(boss,zombie=false){
   const [sideOff,fwdDist]=slots[slot%slots.length];
   const fx=-Math.sin(player.yaw),fz=-Math.cos(player.yaw),rx=Math.cos(player.yaw),rz=-Math.sin(player.yaw);
   g.position.set(
-   Math.max(-8,Math.min(8,player.pos.x+fx*fwdDist+rx*sideOff)),0,
-   Math.max(-38,Math.min(38,player.pos.z+fz*fwdDist+rz*sideOff)));
+   Math.max(-64,Math.min(64,player.pos.x+fx*fwdDist+rx*sideOff)),0,
+   Math.max(-64,Math.min(64,player.pos.z+fz*fwdDist+rz*sideOff)));
   scene.add(g);
  const e={g,hips,torsoG,headG,armL,armR,legL,legR,hp:zombie?(boss?70:14+player.wave*3):(boss?42:10+player.wave*2),maxHp:zombie?(boss?70:14+player.wave*3):(boss?42:10+player.wave*2),boss,zombie,deathT:0,
   speed:zombie?((boss?1.7:2.5)+Math.random()*.8+player.wave*.12):((boss?1.15:1.7)+Math.random()*.7+player.wave*.08),atk:0,walk:Math.random()*9,dead:false,hitT:0,shootT:0,teamC};
@@ -1053,7 +1131,7 @@ const skins=[{name:'ডিফল্ট',price:0,accent:null,body:null,ds:'গা
 {name:'রয়্যাল পার্পল',price:750,accent:0xc084fc,body:0x3b0764,ds:'রাজকীয় বেগুনি'}];
 const SAVE_KEY='cthLaserTagV22';
 let save={coins:500,owned:[0,1,2],skinsOwned:[0],skin:0,weapon:0,best:0,name:'SHADOW',daily:0,
- team:'red',camModeType:'team',settings:{quality:'med',sound:true,vib:true,sens:100,theme:'neon',fov:72,fps:false,sfxVol:80,aim:true,aimStr:100,crossColor:'#a3e635',crossSize:44,gaming:false,markers:true,minimap:true,hitFx:true}};
+ team:'red',camModeType:'team',xp:0,seasonClaimed:[],missions:{date:'',kills:0,headshots:0,waves:0,claimed:[]},scores:[],settings:{quality:'med',sound:true,vib:true,sens:100,theme:'neon',fov:72,fps:false,sfxVol:80,aim:true,aimStr:100,crossColor:'#a3e635',crossSize:44,gaming:false,markers:true,minimap:true,hitFx:true}};
 try{const raw=localStorage.getItem(SAVE_KEY);if(raw){const d=JSON.parse(raw);
  save={...save,...d,settings:{...save.settings,...(d.settings||{})}}}}catch(e){}
 save.owned=[...new Set([...(save.owned||[]),...weapons.map((w,i)=>w.unlocked?i:-1).filter(i=>i>=0)])].filter(i=>weapons[i]);
@@ -1189,12 +1267,12 @@ function syncGlbVM(){
  if(use){
   gunBody.visible=false;pistolVM.visible=false;magGroup.visible=false;slideGroup.visible=false;pumpGroup.visible=false;
   handR.visible=false;handL.visible=false;armR.visible=false;armL.visible=false;spareMag.visible=false;shellMesh.visible=false;
-  flashMesh.position.z=kind==='pistol'?-.62:-1.05;flashCore.position.z=flashMesh.position.z+.13;flash.position.z=flashMesh.position.z+.1;
+  flashMesh.position.set(kind==='pistol'?.13:.09,kind==='pistol'?-.15:-.19,kind==='pistol'?-.60:-.72);flashMesh.userData.base=kind==='pistol'?.45:.6;flashMesh.scale.setScalar(flashMesh.userData.base);flashCore.position.z=flashMesh.position.z+.13;flash.position.z=flashMesh.position.z+.1;
  }else{
   handR.visible=true;handL.visible=true;armR.visible=true;armL.visible=true;
  }
  return use}
-async function loadGlbVM(kind,url,targetLen,rotY,pos){
+async function loadGlbVM(kind,url,targetLen,rotY,pos,rotX=0){
  try{
   const {GLTFLoader}=await import('./gltf-loader.js');
   await loadScript(url); // base64 GLB in .js (text push + offline cache friendly)
@@ -1225,18 +1303,55 @@ async function loadGlbVM(kind,url,targetLen,rotY,pos){
   const sc=targetLen/Math.max(size.x,size.y,size.z);
   gltf.scene.scale.setScalar(sc);
   gltf.scene.position.set(-cen.x*sc,-cen.y*sc,-cen.z*sc);
-  inner.rotation.y=rotY;wrap.position.set(...pos);
+  inner.rotation.y=rotY;inner.rotation.x=rotX;wrap.position.set(...pos);
   glbVM[kind]={wrap,inner,mixer,actions,ready:true,current:null};
   playGlb(kind,'idle',1,true);syncRealGun();
  }catch(e){glbVM[kind]={ready:false,error:String(e&&e.message||e)}}}
-loadGlbVM('pistol','models/fps-pistol.js',.4,Math.PI,[.16,.1,-.02]);
-loadGlbVM('smg','models/pp19.js',.85,Math.PI,[-.08,-.04,-.12]);
+loadGlbVM('pistol','models/fps-pistol.js',.25,Math.PI,[.12,-.14,-.48],.3);
+loadGlbVM('smg','models/pp19.js',.49,Math.PI,[.10,-.16,-.50],.35);
 function updateGlbVM(dt){for(const k of['pistol','smg']){const v=glbVM[k];
  if(v&&v.ready&&v.wrap.visible)v.mixer.update(dt)}}
 window.__cthGLB={glbVM,syncGlbVM,playGlb,get active(){return glbVM.active}};
 
+
+// ===== v3.5.0 Season pass / daily missions / local leaderboard (original, offline) =====
+function todayStr(){return new Date().toDateString()}
+function ensureMissions(){if(!save.missions||save.missions.date!==todayStr())
+ save.missions={date:todayStr(),kills:0,headshots:0,waves:0,claimed:[]};
+ if(!Array.isArray(save.scores))save.scores=[];if(!Array.isArray(save.seasonClaimed))save.seasonClaimed=[]}
+ensureMissions();
+const SEASON_TIERS=[{xp:100,coins:100},{xp:300,coins:200},{xp:600,coins:350},{xp:1000,coins:500},{xp:1600,coins:800},{xp:2500,coins:1200}];
+const DAILY_MISSIONS=[{id:'kills',label:'আজ ১০টা কিল',goal:10,coins:80},{id:'headshots',label:'আজ ৫টা হেডশট',goal:5,coins:100},{id:'waves',label:'আজ ২টা ওয়েভ শেষ',goal:2,coins:120}];
+function gainXp(n){save.xp=(save.xp||0)+n;persist()}
+function renderSeason(){ensureMissions();const el=$('seasonBody');if(!el)return;
+ const lvl=1+Math.floor((save.xp||0)/250),into=(save.xp||0)%250;
+ let h='<div class="seasonRow"><span><b>'+(save.name||'SHADOW')+'</b> · Level '+lvl+'</span><span>XP '+(save.xp||0)+'</span></div>'
+  +'<div class="xpBar"><i style="width:'+Math.round(into/250*100)+'%"></i></div>'
+  +'<h3 style="color:#a5f3fc">সিজন পাস রিওয়ার্ড</h3>';
+ SEASON_TIERS.forEach((t,i)=>{const done=(save.xp||0)>=t.xp,claimed=save.seasonClaimed.includes(i);
+  h+='<div class="seasonRow"><span>Tier '+(i+1)+' · '+t.xp+' XP · +'+t.coins+' কয়েন</span>'
+   +'<button data-season="'+i+'" '+((!done||claimed)?'disabled':'')+'>'+(claimed?'নেওয়া হয়েছে':done?'নাও':'লক')+'</button></div>'});
+ h+='<h3 style="color:#a5f3fc">ডেইলি মিশন</h3>';
+ DAILY_MISSIONS.forEach(m=>{const cur=Math.min(m.goal,save.missions[m.id]||0),done=cur>=m.goal,claimed=save.missions.claimed.includes(m.id);
+  h+='<div class="seasonRow"><span>'+m.label+' · '+cur+'/'+m.goal+' · +'+m.coins+' কয়েন</span>'
+   +'<button data-mission="'+m.id+'" '+((!done||claimed)?'disabled':'')+'>'+(claimed?'নেওয়া হয়েছে':done?'নাও':'চলছে')+'</button></div>'});
+ h+='<h3 style="color:#a5f3fc">লিডারবোর্ড (লোকাল)</h3>';
+ const rows=[...(save.scores||[]).map(sc=>({name:save.name||'SHADOW',score:sc})),
+  {name:'BOT Nova',score:2400},{name:'BOT Echo',score:1800},{name:'BOT Vega',score:1200}]
+  .sort((a,b)=>b.score-a.score).slice(0,8);
+ rows.forEach((r,i)=>{h+='<div class="seasonRow"><span>#'+(i+1)+' '+r.name+'</span><span>'+r.score+'</span></div>'});
+ el.innerHTML=h;
+ el.querySelectorAll('[data-season]').forEach(b=>b.onclick=()=>{const i=+b.dataset.season;
+  save.seasonClaimed.push(i);addCoins(SEASON_TIERS[i].coins,'Season tier '+(i+1));beep(1000,.12);renderSeason()});
+ el.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{const m=DAILY_MISSIONS.find(x=>x.id===b.dataset.mission);
+  save.missions.claimed.push(m.id);persist();addCoins(m.coins,'Daily mission');beep(1000,.12);renderSeason()})}
+document.querySelectorAll('[data-panel="season"]').forEach(b=>b.addEventListener('click',renderSeason));
+$('botMatch').onclick=()=>{closePanels();toast('BOT ম্যাচ খোঁজা হচ্ছে… (অফলাইন সিমুলেশন)');beep(700,.08);
+ setTimeout(()=>{toast('BOT ম্যাচ পাওয়া গেছে — অফলাইন BOT শত্রু');arenaMode='arena';
+  enemies.forEach(x=>scene.remove(x.g));enemies.length=0;player.pos.set(0,1.7,14);player.yaw=0;start(false)},1400)};
+
 function buildWeaponBar(){const bar=$('weapons');bar.innerHTML='';
- save.owned.slice().sort((a,b)=>a-b).forEach(i=>{const b=document.createElement('button');
+ save.owned.slice().sort((a,b)=>{const p=i=>weapons[i].id==='fpspistol'?0:weapons[i].id==='pp19'?1:2;return p(a)-p(b)||a-b}).forEach(i=>{const b=document.createElement('button');
   b.innerHTML=gunSVG(weapons[i].color,weapons[i].type)+' '+weapons[i].name;b.className=i===wi?'on':'';
   b.onclick=()=>switchW(i);bar.appendChild(b)})}
 function syncLoadout(){const w=weapons[wi];const im=$('loImg');if(im)im.src=weaponIcon(w);const n=$('loName');if(n)n.textContent=w.name;const d=$('loDs');if(d)d.textContent='ড্যামেজ '+w.damage+' · হেডশট '+(w.damage*2)+' · '+w.mag+' গুলি'+(w.auto?' · অটো ফায়ার':'')}
@@ -1252,23 +1367,23 @@ const tracerPool=[];
 function spawnTracer(from,to,w){
  let tr=tracerPool.find(x=>!x.visible);
  if(!tr){if(tracerPool.length>=28)return;
-  tr=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,1,6,1,true),
+  tr=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,1,6,1,true),
    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));
   scene.add(tr);tracerPool.push(tr)}
  const dir=to.clone().sub(from),len=dir.length();
  tr.visible=true;tr.material.color.setHex(w.type==='shotgun'?0xffb020:w.color);
  tr.material.opacity=.95;
- tr.scale.set(w.type==='sniper'?2.2:1,len,1);
- tr.position.copy(from).addScaledVector(dir,.5);
+ tr.scale.set(w.type==='sniper'?1.7:w.type==='shotgun'?.8:1,Math.min(len,w.type==='shotgun'?14:42),1);
+ tr.position.copy(from).addScaledVector(dir,Math.min(len,w.type==='shotgun'?14:42)/2/len);
  tr.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
- clearTimeout(tr._t);tr._t=setTimeout(()=>{tr.visible=false},w.type==='sniper'?160:95)}
+ clearTimeout(tr._t);tr._t=setTimeout(()=>{tr.visible=false},w.type==='sniper'?130:70)}
 
 function shoot(){
  if(!playing||reloading)return;const now=performance.now(),w=weapons[wi];
  if(now-lastShot<w.rate)return;lastShot=now;
  if(ammo<=0){sfxEmpty();reload();return}ammo--;
  sfxShot(w);save.settings.vib&&navigator.vibrate&&navigator.vibrate(18);
- vm.shotStart=now;vm.shotType=w.type;{const k=glbKind();if(k&&glbVM[k]&&glbVM[k].ready&&glbVM[k].actions.fire)playGlb(k,'fire',Math.max(1,glbVM[k].actions.fire.getClip().duration/(w.rate/1000)*.9))}flash.intensity=30;flashMesh.material.opacity=.95;flashCore.material.opacity=.95;flashMesh.scale.setScalar(.9+Math.random()*.35);vm.recoil=Math.min(1.4,vm.recoil+(w.type==='sniper'||w.type==='shotgun'?1.25:.75));
+ vm.shotStart=now;vm.shotType=w.type;{const k=glbKind();if(k&&glbVM[k]&&glbVM[k].ready&&glbVM[k].actions.fire)playGlb(k,'fire',Math.max(1,glbVM[k].actions.fire.getClip().duration/(w.rate/1000)*.9))}flash.intensity=30;flashMesh.material.opacity=.95;flashCore.material.opacity=.95;flashMesh.scale.setScalar((flashMesh.userData.base||.8)*(.92+Math.random()*.16));vm.recoil=Math.min(1.4,vm.recoil+(w.type==='sniper'||w.type==='shotgun'?1.25:.75));
  if(mode==='camera'){camShoot(w);if(ammo===0)setTimeout(reload,250);hud();return}
  // v3.3.0 bullets: short-range shotgun/pistol spread + falloff, long-range tracer
  const pellets=w.type==='shotgun'?8:1;
@@ -1301,8 +1416,8 @@ function shoot(){
   for(const en of enemies)if(en.hp<=0&&!en.dead){en.dead=true;en.deathT=0;player.score+=en.boss?500:100;
    burst(en.g.position.clone().setY(1.4),en.zombie?0xa3e635:0xf472b6,42);
    showMsg(en.zombie?(en.boss?'ZOMBIE BOSS DOWN +500':'ZOMBIE DOWN +100'):(en.boss?'BOSS DOWN +500':'+100'));
-   sfxKill();addCoins(en.boss?100:20,en.boss?'Boss kill':'Kill')}
-  if(enemies.length&&enemies.every(x=>x.dead)){addCoins(50,'Wave clear');player.wave++;player.hp=Math.min(200,player.hp+50);
+   sfxKill();addCoins(en.boss?100:20,en.boss?'Boss kill':'Kill');ensureMissions();save.missions.kills++;if(anyHead)save.missions.headshots++;gainXp(en.boss?60:15);persist()}
+  if(enemies.length&&enemies.every(x=>x.dead)){addCoins(50,'Wave clear');ensureMissions();save.missions.waves++;gainXp(40);save.scores=[...(save.scores||[]),player.score].sort((a,b)=>b-a).slice(0,10);persist();beep(880,.12);setTimeout(()=>beep(1174,.14),130);player.wave++;player.hp=Math.min(200,player.hp+50);
    setTimeout(()=>{enemies.forEach(x=>scene.remove(x.g));enemies.length=0;spawnWave()},1400)}}
  if(ammo===0)setTimeout(reload,250);hud()}
 $('fire').addEventListener('pointerdown',e=>{e.preventDefault();firing=true;shoot()});
@@ -1330,7 +1445,7 @@ joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',jo
 // ===== Camera mode: camera background only, hands+gun overlay, person detection =====
 function setArenaVisible(v){
  for(const o of scene.children){if(o===camera||o.isLight)continue;o.visible=v}
- scene.background=v?new THREE.Color(0x8ec9e8):null;scene.fog=v?new THREE.Fog(0xb7d6e8,55,135):null;
+ scene.background=v?new THREE.Color(0x2a1656):null;scene.fog=v?new THREE.Fog(0x4c1d95,55,135):null;
  renderer.shadowMap.enabled=v&&save.settings.quality!=='low';
  renderer.setClearColor(0x000000,v?1:0)}
 function camStatus(t){const el=$('camStatus');el.textContent=t;el.style.display=t?'block':'none'}
@@ -1447,7 +1562,7 @@ function camShoot(w){const cx=innerWidth/2,cy=innerHeight/2,now=performance.now(
  const muzzleX=innerWidth*.59,muzzleY=innerHeight*.73;
  const pellets=w.type==='shotgun'?6:1;
  for(let i=0;i<pellets;i++){const spread=pellets>1?(Math.random()-.5)*54:0,spreadY=pellets>1?(Math.random()-.5)*38:0;
-  camFx.push({type:'tracer',x1:muzzleX,y1:muzzleY,x2:cx+spread,y2:cy+spreadY,t0:now+i*12,life:150,width:w.type==='sniper'?5:3,color:'#'+w.color.toString(16).padStart(6,'0')})}
+  camFx.push({type:'tracer',x1:muzzleX,y1:muzzleY,x2:cx+spread,y2:cy+spreadY,t0:now+i*12,life:120,width:w.type==='sniper'?3.5:2,color:'#'+w.color.toString(16).padStart(6,'0')})}
  camFx.push({type:'shell',x:innerWidth*.63,y:innerHeight*.7,t0:now,life:620});
  const candidates=tracks.filter(x=>now-x.seen<1200&&now>=x.downUntil)
   .map(x=>{const r=x.box,d=trackBox(x);
@@ -1635,14 +1750,14 @@ function animate(){requestAnimationFrame(animate);
   else if(fpsEMA>57&&dynScale<1){dynScale=Math.min(1,dynScale+.1);applyQuality()}}
  if(save.settings.fps)$('fpsN').textContent=Math.round(fpsEMA);
  if(mode==='camera')drawTracks();
- updateMarkers();drawMinimap();
+ updateMarkers();drawMinimap();{const zc=$('zoneChip');if(zc&&playing){const zn=zoneName(player.pos.x,player.pos.z);if(zc.textContent!==zn){zc.textContent=zn;showMsg(zn)}}}
  if(firing&&weapons[wi].auto)shoot();
  let mx=mode==='camera'?0:joyVec.x,mz=mode==='camera'?0:joyVec.y;
  if(keys.KeyW)mz-=1;if(keys.KeyS)mz+=1;if(keys.KeyA)mx-=1;if(keys.KeyD)mx+=1;
  const sp=crouching?2.6:(keys.ShiftLeft?8:5.2),sin=Math.sin(player.yaw),cos=Math.cos(player.yaw);
  player.pos.x+=(mx*cos+mz*sin)*sp*dt;
  player.pos.z+=(-mx*sin+mz*cos)*sp*dt;
- player.pos.x=Math.max(-40,Math.min(40,player.pos.x));player.pos.z=Math.max(-40,Math.min(40,player.pos.z));
+ player.pos.x=Math.max(-72,Math.min(72,player.pos.x));player.pos.z=Math.max(-72,Math.min(72,player.pos.z));
  for(const c of colliders){const dx=player.pos.x-c.x,dz=player.pos.z-c.z,d=Math.hypot(dx,dz);
   if(d<c.r+.5&&d>.001){player.pos.x=c.x+dx/d*(c.r+.5);player.pos.z=c.z+dz/d*(c.r+.5)}}
  player.vy-=14*dt;player.pos.y+=player.vy*dt;const groundY=crouching?1.12:1.7;if(player.pos.y<groundY){player.pos.y=groundY;player.vy=0}
@@ -1673,7 +1788,15 @@ function animate(){requestAnimationFrame(animate);
    e.armL.sh.rotation.x=sw*.65;e.armL.sh.rotation.z=-.12;e.armL.el.rotation.x=-.5-Math.max(0,-sw)*.4}
   e.headG.rotation.y=Math.sin(t*.9+e.walk*.3)*.12;
   if(e.hitT>0){e.hitT=Math.max(0,e.hitT-dt*3.2);e.torsoG.rotation.x-=e.hitT*.4;e.headG.rotation.x=-e.hitT*.35;e.hips.position.z=-e.hitT*.12}else{e.headG.rotation.x=0;e.hips.position.z=0}
-  if(d>2.1){p.x+=dx/d*e.speed*dt;p.z+=dz/d*e.speed*dt}
+  if(d>2.1){const strafe=e.zombie?0:Math.sin(t*1.3+e.walk*2)*.55;
+   const lunge=(e.zombie&&d<6&&d>2.4)?1.7:1;
+   p.x+=(dx/d-strafe*dz/d)*e.speed*lunge*dt;p.z+=(dz/d+strafe*dx/d)*e.speed*lunge*dt;
+   p.x=Math.max(-70,Math.min(70,p.x));p.z=Math.max(-70,Math.min(70,p.z))}
+  if(!e.zombie&&d>4&&d<26){e.shootT-=dt;
+   if(e.shootT<=0){e.shootT=1.4+Math.random()*1.6;
+    if(typeof spawnTracer==='function')spawnTracer(p.clone().setY(1.45),player.pos.clone(),{type:'rifle',color:0xf87171});
+    beep(320,.05,'square',.04);
+    if(Math.random()<.34){player.hp-=e.boss?9:5;showMsg('শত্রুর গুলি লেগেছে!');sfxHurt();dmgFlash();hud()}}}
   else{e.atk-=dt;if(e.zombie){e.torsoG.rotation.x=.55+Math.sin(t*9)*.12}
    if(e.atk<=0){e.atk=e.zombie?.7:.9;player.hp-=e.zombie?(e.boss?20:11):(e.boss?14:7);showMsg('আঘাত!');sfxHurt();dmgFlash();
    save.settings.vib&&navigator.vibrate&&navigator.vibrate(90);hud();
@@ -1688,7 +1811,7 @@ function animate(){requestAnimationFrame(animate);
 function setNav(name){document.querySelectorAll('#sideBar button').forEach(b=>b.classList.toggle('on',b.dataset.nav===name))}
 function closePanels(){document.querySelectorAll('.panel.open').forEach(p=>p.classList.remove('open'))}
 function syncProfile(){$('profName').textContent=save.name||'SHADOW';
- $('profSub').textContent='Level '+(1+Math.floor(save.best/1000))+' · CYBER TEAM HELP · v3.3.0';
+ $('profSub').textContent='Level '+(1+Math.floor(save.best/1000))+' · CYBER TEAM HELP · v3.5.0';
  $('profCoins').textContent=save.coins;$('profBest').textContent=save.best;
  $('profGuns').textContent=save.owned.length+' / '+weapons.length;
  $('profWeapon').textContent=weapons[wi].name}
@@ -1698,7 +1821,7 @@ document.querySelectorAll('#sideBar button').forEach(b=>b.onclick=()=>{const n=b
  if(n==='arena'){setNav(n);arenaMode='arena';enemies.forEach(x=>scene.remove(x.g));enemies.length=0;start(false);return}
  if(n==='zombie'){setNav(n);startZombie();return}
  if(n==='camera'){setNav(n);start(true);return}
- closePanels();renderPanels();syncProfile();if($(n))$(n).classList.add('open');setNav(n)});
+ closePanels();renderPanels();syncProfile();if(n==='season'&&typeof renderSeason==='function')renderSeason();if($(n))$(n).classList.add('open');setNav(n)});
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>setNav('home')));
 $('cardArena').onclick=()=>{arenaMode='arena';start(false)};
 $('cardCam').onclick=()=>start(true);
@@ -1772,7 +1895,7 @@ syncProfile();
 animate();hud();
 
 // ===== v3.3.0 Online room (PeerJS WebRTC host-relay + MQTT fallback), invite, update popup =====
-const APP_VERSION='3.3.0';
+const APP_VERSION='3.5.0';
 function dmgFlash(){const e=$('dmgFlash');if(!e)return;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,180)}
 function openExternal(url){try{if(window.AndroidBridge&&AndroidBridge.openUrl){AndroidBridge.openUrl(url);return}}catch(e){}
  try{window.open(url,'_blank')}catch(e){location.href=url}}
@@ -1781,28 +1904,62 @@ async function shareText(text,url){try{if(window.AndroidBridge&&AndroidBridge.sh
  try{await navigator.clipboard.writeText(text);toast('ইনভাইট কপি হয়েছে — WhatsApp-এ পেস্ট করো');return true}catch(e){}
  toast('কপি হয়নি — কোডটা নিজে পাঠাও');return false}
 
-// ---- update popup: GitHub latest release, once per version ----
+// ---- v3.5.0 update system: web version check + GitHub APK, in-app download, no reinstall ----
 let pendingUpdate=null;
-function verCmp(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);
+function verCmp(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);
  for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0)}return 0}
-async function checkUpdate(manual){try{
- const r=await fetch('https://api.github.com/repos/mehebubhasanshimul/cth-laser-tag/releases/latest',
-  {headers:{Accept:'application/vnd.github+json'}});
- if(!r.ok)throw new Error('gh');const j=await r.json();
- const latest=(j.tag_name||'').replace(/^v/,'');
+const inApp=!!(window.AndroidBridge);
+async function checkUpdate(manual){
+ let latest=null,apkUrl=null,webUrl=null;
+ // 1) web version file (cache-busted) — web/PWA updates without reinstall
+ try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});
+  if(r.ok){const j=await r.json();if(j.version){latest=j.version;webUrl=j.url||location.href.split('?')[0]}}}catch(e){}
+ // 2) GitHub release APK (Android app update)
+ try{const r=await fetch('https://api.github.com/repos/mehebubhasanshimul/cth-laser-tag/releases/latest',
+   {headers:{Accept:'application/vnd.github+json'}});
+  if(r.ok){const j=await r.json();const tag=(j.tag_name||'').replace(/^v/,'');
+   const apk=(j.assets||[]).find(a=>/\.apk$/i.test(a.name));
+   if(tag&&(!latest||verCmp(tag,latest)>0))latest=tag;
+   if(apk)apkUrl=apk.browser_download_url}}catch(e){}
  if(latest&&verCmp(latest,APP_VERSION)>0){
-  const apk=(j.assets||[]).find(a=>/\.apk$/i.test(a.name));
-  pendingUpdate={version:latest,url:apk?apk.browser_download_url:j.html_url};
+  pendingUpdate={version:latest,apkUrl,webUrl};
+  const b=$('updateBtnLobby');if(b)b.classList.add('hasUpd');
   let dismissed='';try{dismissed=localStorage.getItem('cthUpdateDismissed')||''}catch(e){}
   if(manual||dismissed!==latest){
-   $('updateTxt').textContent='CTH Laser Tag v'+latest+' তৈরি (তুমি আছো v'+APP_VERSION+')। আপডেট করলে নতুন ফিচার পাবে।';
+   $('updateTxt').textContent='CTH Laser Tag v'+latest+' তৈরি (তুমি আছো v'+APP_VERSION+')। '+(inApp?'অ্যাপ থেকেই ডাউনলোড করে আপডেট হবে — আনইনস্টল লাগবে না।':'এক চাপে নতুন ভার্সন লোড হবে — আবার ইনস্টল লাগবে না।');
+   $('updateNow').textContent=inApp?'⬇ ডাউনলোড করে আপডেট করো':'⬆ এখনই আপডেট করো';
    $('updateModal').classList.add('show')}
  }else if(manual)toast('তুমি সর্বশেষ ভার্সনে আছো · v'+APP_VERSION);
-}catch(e){if(manual)toast('আপডেট চেক হয়নি — ইন্টারনেট চেক করো')}}
-$('updateNow').onclick=()=>{if(pendingUpdate)openExternal(pendingUpdate.url);$('updateModal').classList.remove('show')};
+ else if(!latest&&manual)toast('আপডেট চেক হয়নি — ইন্টারনেট চেক করো')}
+async function doUpdate(){
+ if(!pendingUpdate){checkUpdate(true);return}
+ // Web: clear caches + cache-bust reload = update in place, no reinstall
+ if(!inApp){
+  try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}
+   if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}}catch(e){}
+  location.replace(location.href.split('?')[0]+'?v='+pendingUpdate.version+'&t='+Date.now());return}
+ // Android app: download APK inside app with progress, then install prompt
+ if(!pendingUpdate.apkUrl){toast('APK লিংক পাওয়া যায়নি — পরে আবার চেষ্টা করো');return}
+ const bar=$('updBar'),fill=$('updFill'),btn=$('updateNow');
+ bar.style.display='block';btn.disabled=true;btn.textContent='ডাউনলোড হচ্ছে… 0%';
+ try{
+  const r=await fetch(pendingUpdate.apkUrl);if(!r.ok)throw new Error('dl');
+  const total=+r.headers.get('Content-Length')||0;const reader=r.body.getReader();const chunks=[];let got=0;
+  for(;;){const{done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.length;
+   const pc=total?Math.round(got/total*100):0;fill.style.width=pc+'%';btn.textContent='ডাউনলোড হচ্ছে… '+pc+'%'}
+  const blob=new Blob(chunks,{type:'application/vnd.android.package-archive'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cth-laser-tag-v'+pendingUpdate.version+'.apk';
+  document.body.appendChild(a);a.click();a.remove();
+  btn.textContent='ডাউনলোড শেষ — ইনস্টল করো (আনইনস্টল লাগবে না)';
+  toast('APK ডাউনলোড হয়েছে — ফাইলে চাপ দিয়ে আপডেট ইনস্টল করো');
+ }catch(e){ // fallback: native download via bridge/browser
+  btn.disabled=false;btn.textContent='⬇ ডাউনলোড করে আপডেট করো';bar.style.display='none';
+  openExternal(pendingUpdate.apkUrl)}}
+$('updateNow').onclick=doUpdate;
 $('updateLater').onclick=()=>{if(pendingUpdate)try{localStorage.setItem('cthUpdateDismissed',pendingUpdate.version)}catch(e){}
  $('updateModal').classList.remove('show')};
 $('checkUpdate').onclick=()=>checkUpdate(true);
+const _ub=$('updateBtnLobby');if(_ub)_ub.onclick=()=>checkUpdate(true);
 setTimeout(()=>checkUpdate(false),2500);
 
 // ---- online room state ----
