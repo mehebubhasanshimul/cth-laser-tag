@@ -171,7 +171,7 @@ body[data-theme="gold"] h1{background:linear-gradient(90deg,#facc15,#fff7cc,#f59
 .setRow input[type=color]{width:52px;height:38px;border:0;background:transparent}
 @media(orientation:landscape) and (max-height:520px){#roomCodeBig{font-size:28px}}
 
-/* ===== v3.2.0 Sidebar app shell ===== */
+/* ===== v3.3.0 Sidebar app shell ===== */
 #sideBar{position:fixed;left:0;top:0;bottom:0;width:104px;z-index:15;display:flex;flex-direction:column;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 10px) 8px calc(env(safe-area-inset-bottom,0px) + 10px);background:linear-gradient(180deg,rgba(2,6,23,.94),rgba(8,47,73,.88));border-right:1px solid rgba(34,211,238,.45);backdrop-filter:blur(14px)}
 #sideBar .sbLogo{width:52px;height:52px;border-radius:16px;margin:0 auto 4px;display:block;box-shadow:0 0 22px rgba(34,211,238,.5)}
 #sideBar .sbTitle{text-align:center;font-weight:1000;font-size:11px;letter-spacing:.08em;color:#a5f3fc;margin-bottom:6px}
@@ -199,7 +199,7 @@ body.inLobby #gameRail{display:none}
 .modeCard small{display:block;color:#bae6fd;font-weight:700;margin-top:3px;font-size:11.5px}
 .modeCard:active{transform:scale(.97)}
 
-/* ===== v3.2.0 HUD: markers, minimap, crouch, colorful hits ===== */
+/* ===== v3.3.0 HUD: markers, minimap, crouch, colorful hits ===== */
 #markers{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
 .enemyMark{position:absolute;transform:translate(-50%,-100%);text-align:center;font-weight:1000;font-size:11px;color:#fff;text-shadow:0 2px 8px #000;white-space:nowrap}
 .enemyMark .dia{width:13px;height:13px;margin:0 auto 2px;transform:rotate(45deg);border:2px solid #fff;box-shadow:0 0 12px currentColor}
@@ -218,7 +218,7 @@ body.inLobby #crouch{display:none}
 #hitmark{filter:drop-shadow(0 0 10px #f472b6)}
 @media(max-width:640px){#minimap{width:96px;height:96px;top:58px}}
 
-/* ===== v3.2.0 Home layout: center 3 buttons + right panel ===== */
+/* ===== v3.3.0 Home layout: center 3 buttons + right panel ===== */
 #lobbyMid{max-width:none;width:100%;display:grid;grid-template-columns:minmax(300px,1fr) 320px;gap:18px;align-items:center;text-align:center;padding:6px 4px}
 #homeCenter{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0}
 #homeCenter #logoImg{width:72px;height:72px;margin:0}
@@ -311,7 +311,7 @@ body.inLobby #crouch{display:none}
 <div id="detStatus">মানুষ ডিটেকশন প্রস্তুত হচ্ছে...</div>
 <button class="ghost" id="openRoom" style="display:none">বন্ধু ইনভাইট</button>
 <button class="modeCard" id="cardArena" style="display:none">3D ARENA</button><button class="modeCard" id="cardCam" style="display:none">CAMERA TEAM</button>
-<div id="err"></div><div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v3.2.0</div>
+<div id="err"></div><div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v3.3.0</div>
 </aside>
 </div>
 <div id="lobbyNav"><button data-panel="gunbox"><svg class="ic20"><use href="#i-bag"/></svg> আর্মরি</button><button data-panel="market"><svg class="ic20"><use href="#i-cart"/></svg> মার্কেট</button><button data-panel="features"><svg class="ic20"><use href="#i-star"/></svg> ফিচার</button><button data-panel="settings"><svg class="ic20"><use href="#i-gear"/></svg> সেটিংস</button></div>
@@ -339,7 +339,7 @@ body.inLobby #crouch{display:none}
 <div class="feat"><svg class="ic20"><use href="#i-eye"/></svg><b>Zombie Mode</b><span>অরিজিনাল সবুজ জম্বি ক্যারেক্টার — হাঁটা, দৌড়, হাত বাড়িয়ে আক্রমণ, গুলি খেয়ে পড়ে যাওয়ার অ্যানিমেশন, ওয়েভ সিস্টেম।</span></div>
 <div class="feat"><svg class="ic20"><use href="#i-shield"/></svg><b>Safe Play</b><span>শুধু সম্মত বন্ধুদের সাথে খেলো, সম্মতির বক্স বাধ্যতামূলক।</span></div>
 </div>
-<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · CTH Laser Tag 3D v3.2.0</span></div></div>
+<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · CTH Laser Tag 3D v3.3.0</span></div></div>
 </div></div>
 <div class="panel" id="settings"><div class="panelHead"><h2>সেটিংস</h2><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div class="panelBody">
@@ -364,7 +364,7 @@ body.inLobby #crouch{display:none}
 <div class="setRow"><div>Colorful Hit Effect<small>রঙিন ড্যামেজ নম্বর ও হিটমার্কার</small></div><button class="tgl" id="setHitFx"></button></div>
 <div class="setRow"><div>আপডেট চেক<small>GitHub-এ নতুন ভার্সন আছে কিনা দেখো</small></div><button class="closeBtn" id="checkUpdate" style="width:auto;border-radius:12px;padding:0 14px">চেক করো</button></div>
 <div class="setRow"><div>সেভ রিসেট<small>কয়েন/গান/স্কিন সব মুছে যাবে</small></div><button class="closeBtn" id="resetSave" style="width:auto;border-radius:12px;padding:0 14px">রিসেট</button></div>
-<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · v3.2.0 · Three.js (MIT)</span></div></div>
+<div class="devCard"><img src="icon.svg" class="logoSrc" alt="CTH logo"><div><b>Developer: MEHEBUB HASAN SHIMUL</b><br><span style="color:#bae6fd;font-size:13px">CYBER TEAM HELP · v3.3.0 · Three.js (MIT)</span></div></div>
 </div></div>
 
 <div class="panel" id="room"><div class="panelHead"><h2>অনলাইন রুম · ইনভাইট</h2><button class="closeBtn" data-close aria-label="Close"><svg class="ic20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -400,7 +400,7 @@ body.inLobby #crouch{display:none}
 <div class="sbSpacer"></div>
 <button data-nav="profile"><svg class="ic20"><use href="#i-star"/></svg>প্রোফাইল</button>
 <button data-nav="settings"><svg class="ic20"><use href="#i-gear"/></svg>সেটিংস</button>
-<div class="sbVer">v3.2.0</div>
+<div class="sbVer">v3.3.0</div>
 </nav>
 <div id="gameRail">
 <button id="railMenu" title="মেনু" aria-label="Menu"><svg class="ic20" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -424,7 +424,7 @@ body.inLobby #crouch{display:none}
 <button class="modeCard" id="profArmory">ARMORY<small>গান সিলেক্ট / আনলক</small></button>
 <button class="modeCard" id="profZombie" style="border-color:rgba(163,230,53,.7);background:linear-gradient(160deg,rgba(54,83,20,.92),rgba(2,6,23,.92))">ZOMBIE MODE<small>জম্বি ওয়েভ · হাঁটা/দৌড়/আক্রমণ</small></button>
 </div>
-<div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v3.2.0</div>
+<div class="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP · v3.3.0</div>
 </div></div>
 
 <script type="module">
@@ -488,7 +488,7 @@ const leafTex=arenaTex(256,(x,s)=>{x.fillStyle='#2e6b34';x.fillRect(0,0,s,s);
   x.beginPath();x.ellipse(Math.random()*s,Math.random()*s,4+Math.random()*8,2+Math.random()*4,Math.random()*3,0,7);x.fill()}},3,3);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({map:concreteTex,roughness:.96,metalness:0}));
 ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-const grid=new THREE.GridHelper(90,45,0x22d3ee,0x155e75);grid.visible=false;scene.add(grid); // v3.2.0 grid floor removed
+const grid=new THREE.GridHelper(90,45,0x22d3ee,0x155e75);grid.visible=false;scene.add(grid); // v3.3.0 grid floor removed
 {const cloudM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.92});
  for(let i=0;i<9;i++){const cl=new THREE.Group();const cx=(Math.random()-.5)*150,cy=34+Math.random()*16,cz=-60-Math.random()*50;
   for(let j=0;j<5;j++){const puff=new THREE.Mesh(new THREE.SphereGeometry(3.4+Math.random()*3.4,14,10),cloudM);
@@ -516,7 +516,7 @@ for(let i=0;i<14;i++){const x=(Math.random()<.5?-1:1)*(10.5+Math.random()*16),z=
  colliders.push({x,z,r:.6})}
 {const tower=box(-13,5,-18,7,10,7,0xc9b8a3);const tf=new THREE.Mesh(new THREE.PlaneGeometry(6.6,9.4),facadeMats[0]);tf.position.set(-13,5,-14.44);scene.add(tf)}
 const beacon=new THREE.Mesh(new THREE.SphereGeometry(.7,18,18),new THREE.MeshBasicMaterial({color:0xf472b6}));beacon.position.set(0,9,-15);beacon.visible=false;scene.add(beacon);
-// ===== v3.2.0 Original city arena map: street, buildings, bus, barriers, crates =====
+// ===== v3.3.0 Original city arena map: street, buildings, bus, barriers, crates =====
 {
  const roadTex=asphaltTex.clone();roadTex.needsUpdate=true;roadTex.repeat.set(3,16);
  const road=new THREE.Mesh(new THREE.PlaneGeometry(18,92),new THREE.MeshStandardMaterial({map:roadTex,roughness:.97,metalness:0}));
@@ -592,7 +592,7 @@ const beacon=new THREE.Mesh(new THREE.SphereGeometry(.7,18,18),new THREE.MeshBas
   lamp.position.set(x+(x<0?.7:-.7),5.25,z);scene.add(lamp);colliders.push({x,z,r:.45})}
 }
 
-// ===== Gun viewmodel v3.2.0 tan tactical gloves + detailed pistol: full two hands + forearms, HQ procedural textures, reload rig =====
+// ===== Gun viewmodel v3.3.0 tan tactical gloves + detailed pistol: full two hands + forearms, HQ procedural textures, reload rig =====
 const gun=new THREE.Group();camera.add(gun);scene.add(camera);gun.position.set(.30,-.32,-.70);gun.rotation.y=.05;
 // Viewmodel lighting: key + rim + fill so hands/gun stay clear in camera + arena mode
 const vmKeyLight=new THREE.DirectionalLight(0xfff2e0,3.6);vmKeyLight.position.set(-1.2,1.6,.8);camera.add(vmKeyLight);
@@ -741,7 +741,7 @@ vmBox(magGroup,.06,.02,.08,vmMats.brass,0,.005,0);
 const pumpGroup=new THREE.Group();gun.add(pumpGroup);
 vmCyl(pumpGroup,.052,.052,.2,vmMats.polymer,0,-.035,-.72,Math.PI/2);
 for(let i=0;i<5;i++)vmAdd(pumpGroup,new THREE.TorusGeometry(.053,.006,8,20),vmMats.rubber,0,-.035,-.8+i*.04);
-// ===== v3.2.0 Original detailed pistol viewmodel (tan gloves grip, iron sights, serrations) =====
+// ===== v3.3.0 Original detailed pistol viewmodel (tan gloves grip, iron sights, serrations) =====
 const pistolVM=new THREE.Group();pistolVM.visible=false;gun.add(pistolVM);
 const pistolSlide=new THREE.Group();pistolVM.add(pistolSlide);
 vmBox(pistolSlide,.082,.085,.46,vmMats.metal,0,.115,-.22);                    // slide
@@ -862,6 +862,7 @@ function vmKeyframe(p,keys){ // keys: [phase,x,y,z] -> interpolated offset
   const t=vmSmooth(a[0],b[0],p);return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,a[3]+(b[3]-a[3])*t]}}
  return keys[keys.length-1].slice(1)}
 function vmAnimate(t,dt){
+ if(typeof updateGlbVM==='function')updateGlbVM(dt);
  const cam=mode==='camera';
  const base=vmType==='pistol'?(cam?[.1,-.13,-.54]:[.17,-.15,-.56]):(cam?[.18,-.24,-.7]:[.28,-.26,-.72]);
  let px=base[0]+Math.sin(t*1.6)*.006,py=base[1]+Math.sin(t*2.1)*.009,pz=base[2];
@@ -1040,7 +1041,7 @@ function gunSVG(color,type){const c='#'+color.toString(16).padStart(6,'0'),uid=t
 function skinSVG(accent,body){const a=accent?'#'+accent.toString(16).padStart(6,'0'):'#e2e8f0',b=body?'#'+body.toString(16).padStart(6,'0'):'#1e293b';
  return '<div class="skinSwatch" style="background:linear-gradient(135deg,'+b+','+a+' 70%,#fff)">'
  +'<svg viewBox="0 0 96 56" style="position:absolute;inset:0;width:100%;height:100%"><path d="M6 32h52l18-4v7l-16 2-2 13H45l2-12H30l-4 12H14l5-13H6z" fill="rgba(2,6,23,.82)" stroke="'+a+'" stroke-width="2"/><path d="M10 28h66" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/></svg></div>'}
-const WEAPONS_JSON=[{"id": "pistol", "name": "পিস্তল", "type": "pistol", "icon": "weapons/pistol.webp", "damage": 24, "arenaDmg": 3, "rate": 260, "mag": 12, "reload": 900, "color": 2282478, "auto": false, "price": 0, "unlocked": true, "ds": "ড্যামেজ 24 · হেডশট 48 · 12 গুলি"}, {"id": "rifle", "name": "রাইফেল", "type": "rifle", "icon": "weapons/rifle.webp", "damage": 16, "arenaDmg": 2, "rate": 110, "mag": 30, "reload": 1300, "color": 10741301, "auto": true, "price": 0, "unlocked": true, "ds": "অটো ফায়ার · ড্যামেজ 16 · হেডশট 32"}, {"id": "sniper", "name": "স্নাইপার", "type": "sniper", "icon": "weapons/sniper.webp", "damage": 100, "arenaDmg": 14, "rate": 950, "mag": 5, "reload": 1800, "color": 16020150, "auto": false, "price": 0, "unlocked": true, "ds": "ড্যামেজ 100 · হেডশট 200 = এক শটে DOWN"}, {"id": "smg", "name": "SMG", "type": "smg", "icon": "weapons/smg.webp", "damage": 14, "arenaDmg": 2, "rate": 70, "mag": 40, "reload": 1100, "color": 16436245, "auto": true, "price": 800, "unlocked": false, "ds": "সবচেয়ে ফাস্ট অটো · ড্যামেজ 14 · 40 গুলি"}, {"id": "shotgun", "name": "শটগান", "type": "shotgun", "icon": "weapons/shotgun.webp", "damage": 60, "arenaDmg": 9, "rate": 800, "mag": 6, "reload": 1600, "color": 16486972, "auto": false, "price": 1200, "unlocked": false, "ds": "ড্যামেজ 60 · হেডশট 120 · কাছের জন্য"}, {"id": "nova", "name": "NOVA", "type": "rifle", "icon": "weapons/nova.webp", "damage": 28, "arenaDmg": 5, "rate": 170, "mag": 24, "reload": 1250, "color": 16347926, "auto": true, "price": 1500, "unlocked": false, "ds": "NOVA অগ্নি রাইফেল · ড্যামেজ 28 · হেডশট 56 · অটো"}, {"id": "echo", "name": "ECHO", "type": "smg", "icon": "weapons/echo.webp", "damage": 18, "arenaDmg": 3, "rate": 60, "mag": 45, "reload": 1050, "color": 2282478, "auto": true, "price": 1000, "unlocked": false, "ds": "ECHO সায়ান SMG · ড্যামেজ 18 · সবচেয়ে ফাস্ট · 45 গুলি"}, {"id": "vega", "name": "VEGA", "type": "sniper", "icon": "weapons/vega.webp", "damage": 120, "arenaDmg": 18, "rate": 1100, "mag": 4, "reload": 1900, "color": 12616956, "auto": false, "price": 2000, "unlocked": false, "ds": "VEGA পার্পল স্নাইপার · ড্যামেজ 120 · হেডশট 240"}, {"id": "halcyon", "name": "HALCYON", "type": "shotgun", "icon": "weapons/halcyon.webp", "damage": 80, "arenaDmg": 12, "rate": 720, "mag": 8, "reload": 1500, "color": 16436245, "auto": false, "price": 1800, "unlocked": false, "ds": "HALCYON গোল্ড শটগান · ড্যামেজ 80 · হেডশট 160"},{"id": "tactical", "name": "TACTICAL PISTOL", "type": "pistol", "icon": "weapons/pistol.webp", "damage": 32, "arenaDmg": 4, "rate": 190, "mag": 15, "reload": 850, "color": 16753920, "auto": false, "price": 900, "unlocked": false, "ds": "ট্যাকটিক্যাল পিস্তল · ড্যামেজ 32 · স্লাইড অ্যানিমেশন"}, {"id": "autoshot", "name": "AUTO SHOTGUN", "type": "shotgun", "icon": "weapons/shotgun.webp", "damage": 55, "arenaDmg": 8, "rate": 520, "mag": 8, "reload": 1500, "color": 16711680, "auto": false, "price": 1600, "unlocked": false, "ds": "অটো শটগান · ড্যামেজ 55 · পাম্প অ্যানিমেশন"}, {"id": "pumpshot", "name": "PUMP SHOTGUN", "type": "shotgun", "icon": "weapons/halcyon.webp", "damage": 85, "arenaDmg": 13, "rate": 900, "mag": 6, "reload": 1700, "color": 65280, "auto": false, "price": 1400, "unlocked": false, "ds": "পাম্প শটগান · ড্যামেজ 85 · কাছের পাওয়ার"}, {"id": "marksman", "name": "MARKSMAN", "type": "sniper", "icon": "weapons/vega.webp", "damage": 110, "arenaDmg": 16, "rate": 1000, "mag": 6, "reload": 1750, "color": 65535, "auto": false, "price": 1700, "unlocked": false, "ds": "মার্কসম্যান স্নাইপার · বোল্ট অ্যানিমেশন · ড্যামেজ 110"}];
+const WEAPONS_JSON=[{"id": "pistol", "name": "পিস্তল", "type": "pistol", "icon": "weapons/pistol.webp", "damage": 24, "arenaDmg": 3, "rate": 260, "mag": 12, "reload": 900, "color": 2282478, "auto": false, "price": 0, "unlocked": true, "ds": "ড্যামেজ 24 · হেডশট 48 · 12 গুলি"}, {"id": "rifle", "name": "রাইফেল", "type": "rifle", "icon": "weapons/rifle.webp", "damage": 16, "arenaDmg": 2, "rate": 110, "mag": 30, "reload": 1300, "color": 10741301, "auto": true, "price": 0, "unlocked": true, "ds": "অটো ফায়ার · ড্যামেজ 16 · হেডশট 32"}, {"id": "sniper", "name": "স্নাইপার", "type": "sniper", "icon": "weapons/sniper.webp", "damage": 100, "arenaDmg": 14, "rate": 950, "mag": 5, "reload": 1800, "color": 16020150, "auto": false, "price": 0, "unlocked": true, "ds": "ড্যামেজ 100 · হেডশট 200 = এক শটে DOWN"}, {"id": "smg", "name": "SMG", "type": "smg", "icon": "weapons/smg.webp", "damage": 14, "arenaDmg": 2, "rate": 70, "mag": 40, "reload": 1100, "color": 16436245, "auto": true, "price": 800, "unlocked": false, "ds": "সবচেয়ে ফাস্ট অটো · ড্যামেজ 14 · 40 গুলি"}, {"id": "shotgun", "name": "শটগান", "type": "shotgun", "icon": "weapons/shotgun.webp", "damage": 60, "arenaDmg": 9, "rate": 800, "mag": 6, "reload": 1600, "color": 16486972, "auto": false, "price": 1200, "unlocked": false, "ds": "ড্যামেজ 60 · হেডশট 120 · কাছের জন্য"}, {"id": "nova", "name": "NOVA", "type": "rifle", "icon": "weapons/nova.webp", "damage": 28, "arenaDmg": 5, "rate": 170, "mag": 24, "reload": 1250, "color": 16347926, "auto": true, "price": 1500, "unlocked": false, "ds": "NOVA অগ্নি রাইফেল · ড্যামেজ 28 · হেডশট 56 · অটো"}, {"id": "echo", "name": "ECHO", "type": "smg", "icon": "weapons/echo.webp", "damage": 18, "arenaDmg": 3, "rate": 60, "mag": 45, "reload": 1050, "color": 2282478, "auto": true, "price": 1000, "unlocked": false, "ds": "ECHO সায়ান SMG · ড্যামেজ 18 · সবচেয়ে ফাস্ট · 45 গুলি"}, {"id": "vega", "name": "VEGA", "type": "sniper", "icon": "weapons/vega.webp", "damage": 120, "arenaDmg": 18, "rate": 1100, "mag": 4, "reload": 1900, "color": 12616956, "auto": false, "price": 2000, "unlocked": false, "ds": "VEGA পার্পল স্নাইপার · ড্যামেজ 120 · হেডশট 240"}, {"id": "halcyon", "name": "HALCYON", "type": "shotgun", "icon": "weapons/halcyon.webp", "damage": 80, "arenaDmg": 12, "rate": 720, "mag": 8, "reload": 1500, "color": 16436245, "auto": false, "price": 1800, "unlocked": false, "ds": "HALCYON গোল্ড শটগান · ড্যামেজ 80 · হেডশট 160"},{"id": "tactical", "name": "TACTICAL PISTOL", "type": "pistol", "icon": "weapons/pistol.webp", "damage": 32, "arenaDmg": 4, "rate": 190, "mag": 15, "reload": 850, "color": 16753920, "auto": false, "price": 900, "unlocked": false, "ds": "ট্যাকটিক্যাল পিস্তল · ড্যামেজ 32 · স্লাইড অ্যানিমেশন"}, {"id": "autoshot", "name": "AUTO SHOTGUN", "type": "shotgun", "icon": "weapons/shotgun.webp", "damage": 55, "arenaDmg": 8, "rate": 520, "mag": 8, "reload": 1500, "color": 16711680, "auto": false, "price": 1600, "unlocked": false, "ds": "অটো শটগান · ড্যামেজ 55 · পাম্প অ্যানিমেশন"}, {"id": "pumpshot", "name": "PUMP SHOTGUN", "type": "shotgun", "icon": "weapons/halcyon.webp", "damage": 85, "arenaDmg": 13, "rate": 900, "mag": 6, "reload": 1700, "color": 65280, "auto": false, "price": 1400, "unlocked": false, "ds": "পাম্প শটগান · ড্যামেজ 85 · কাছের পাওয়ার"}, {"id": "marksman", "name": "MARKSMAN", "type": "sniper", "icon": "weapons/vega.webp", "damage": 110, "arenaDmg": 16, "rate": 1000, "mag": 6, "reload": 1750, "color": 65535, "auto": false, "price": 1700, "unlocked": false, "ds": "মার্কসম্যান স্নাইপার · বোল্ট অ্যানিমেশন · ড্যামেজ 110"},{"id": "fpspistol", "name": "FPS PISTOL", "type": "pistol", "icon": "weapons/pistol.webp", "damage": 30, "arenaDmg": 4, "rate": 220, "mag": 15, "reload": 1400, "color": 16753920, "auto": false, "price": 0, "unlocked": true, "ds": "আসল FPS হাত+পিস্তল মডেল · শর্ট গুলি · রিলোড অ্যানিমেশন"},{"id": "pp19", "name": "PP-19", "type": "smg", "icon": "weapons/smg.webp", "damage": 20, "arenaDmg": 3, "rate": 85, "mag": 64, "reload": 2200, "color": 2282478, "auto": true, "price": 0, "unlocked": true, "ds": "PP-19 আসল হাত+গান মডেল · লং গুলি ট্রেসার · 64 গুলি"}];
 const weapons=WEAPONS_JSON.map(w=>({...w,dmg:w.arenaDmg,camDmg:w.damage}));
 function weaponIcon(w){return (window.__CTH_ASSETS&&__CTH_ASSETS.weapons&&__CTH_ASSETS.weapons[w.id])||w.icon}
 function weaponImg(w){return '<img src="'+weaponIcon(w)+'" alt="'+w.name+'">'}
@@ -1149,8 +1150,9 @@ function applySkin(){const sk=skins[save.skin];
  gun.scale.set(base,base*(wt==='sniper'?1.03:1),base*(wt==='sniper'?1.16:wt==='shotgun'?1.08:wt==='pistol'?.86:1))}
 // Real CC0 pistol GLB viewmodel (fallback: procedural gun if load fails/offline)
 let realGun=null,realGunLoaded=false;
-function syncRealGun(){const use=false; // v3.2.0 original detailed pistolVM replaces GLB overlay
+function syncRealGun(){const use=false;
  if(realGun)realGun.visible=use;
+ if(typeof syncGlbVM==='function'&&syncGlbVM())return;
  gunBody.visible=weapons[wi].type!=='pistol';magGroup.visible=weapons[wi].type!=='shotgun'&&weapons[wi].type!=='pistol';slideGroup.visible=weapons[wi].type!=='shotgun'&&weapons[wi].type!=='pistol';pistolVM.visible=weapons[wi].type==='pistol';
  accent.visible=false;flashMesh.visible=true;flashCore.visible=true}
 (async function loadRealPistol(){try{
@@ -1165,6 +1167,74 @@ function syncRealGun(){const use=false; // v3.2.0 original detailed pistolVM rep
   if(o.material){o.material.roughness=.38;o.material.metalness=.6}}});
  gun.add(realGun);realGunLoaded=true;syncRealGun();
 }catch(e){realGunLoaded=false}})();
+
+// ===== v3.3.0 Real GLB FPS hands+weapon viewmodels (user supplied, optimized) =====
+// fps-pistol.glb: Idle/Walk/Fire/Reload clips. pp19.glb: Idle/Reload/Take/Shoot clips.
+// Lazy-loaded; procedural viewmodel stays as fallback until a model is ready.
+const glbVM={pistol:null,smg:null,active:null};
+function glbKind(){const t=weapons[wi].type;return t==='pistol'?'pistol':t==='smg'?'smg':null}
+function playGlb(kind,clip,timeScale=1,loop=false){
+ const v=glbVM[kind];if(!v||!v.actions[clip])return;
+ const a=v.actions[clip];
+ if(v.current&&v.current!==a)v.current.fadeOut(.08);
+ a.reset();a.setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:1);
+ a.clampWhenFinished=!loop;a.timeScale=timeScale;a.fadeIn(.05).play();v.current=a;
+ if(!loop){const back=()=>{if(v.current===a)playGlb(kind,'idle',1,true);v.mixer.removeEventListener('finished',back)};
+  v.mixer.addEventListener('finished',back)}}
+function syncGlbVM(){
+ const kind=glbKind(),v=kind?glbVM[kind]:null;
+ const use=!!(v&&v.ready);
+ for(const k of['pistol','smg'])if(glbVM[k])glbVM[k].wrap.visible=use&&k===kind;
+ glbVM.active=use?kind:null;
+ if(use){
+  gunBody.visible=false;pistolVM.visible=false;magGroup.visible=false;slideGroup.visible=false;pumpGroup.visible=false;
+  handR.visible=false;handL.visible=false;armR.visible=false;armL.visible=false;spareMag.visible=false;shellMesh.visible=false;
+  flashMesh.position.z=kind==='pistol'?-.62:-1.05;flashCore.position.z=flashMesh.position.z+.13;flash.position.z=flashMesh.position.z+.1;
+ }else{
+  handR.visible=true;handL.visible=true;armR.visible=true;armL.visible=true;
+ }
+ return use}
+async function loadGlbVM(kind,url,targetLen,rotY,pos){
+ try{
+  const {GLTFLoader}=await import('./gltf-loader.js');
+  await loadScript(url); // base64 GLB in .js (text push + offline cache friendly)
+  const b64=window[url.includes('pp19')?'__CTH_PP19_GLB':'__CTH_FPS_PISTOL_GLB'];
+  if(!b64)throw new Error('model data missing');
+  const bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const gltf=await new GLTFLoader().parseAsync(bytes.buffer,'');
+  const wrap=new THREE.Group();wrap.visible=false;gun.add(wrap);
+  const inner=new THREE.Group();wrap.add(inner);inner.add(gltf.scene);
+  gltf.scene.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;o.frustumCulled=false;
+   if(o.material){o.material.roughness=Math.min(.85,o.material.roughness??.6);o.material.metalness=Math.min(.6,o.material.metalness??.1)}}});
+  const mixer=new THREE.AnimationMixer(gltf.scene);
+  const actions={};
+  for(const clip of gltf.animations){
+   const n=clip.name.toLowerCase();
+   const key=/idle/.test(n)?'idle':/fire|shoot/.test(n)?'fire':/reload/.test(n)?(actions.reload?'reloadFull':'reload'):/take/.test(n)?'take':/walk/.test(n)?'walk':null;
+   if(key&&!actions[key])actions[key]=mixer.clipAction(clip)}
+  // normalize size/center in idle pose
+  if(actions.idle){actions.idle.play();mixer.update(.01)}
+  gltf.scene.updateMatrixWorld(true);
+  const box=new THREE.Box3();
+  gltf.scene.traverse(o=>{if(o.isSkinnedMesh&&o.computeBoundingBox){o.computeBoundingBox();
+    box.union(o.boundingBox.clone().applyMatrix4(o.matrixWorld))}
+   else if(o.isMesh&&o.geometry){o.geometry.computeBoundingBox();
+    box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))}});
+  const size=box.getSize(new THREE.Vector3()),cen=box.getCenter(new THREE.Vector3());
+  const sc=targetLen/Math.max(size.x,size.y,size.z);
+  gltf.scene.scale.setScalar(sc);
+  gltf.scene.position.set(-cen.x*sc,-cen.y*sc,-cen.z*sc);
+  inner.rotation.y=rotY;wrap.position.set(...pos);
+  glbVM[kind]={wrap,inner,mixer,actions,ready:true,current:null};
+  playGlb(kind,'idle',1,true);syncRealGun();
+ }catch(e){glbVM[kind]={ready:false,error:String(e&&e.message||e)}}}
+loadGlbVM('pistol','models/fps-pistol.js',.4,Math.PI,[.16,.1,-.02]);
+loadGlbVM('smg','models/pp19.js',.85,Math.PI,[-.08,-.04,-.12]);
+function updateGlbVM(dt){for(const k of['pistol','smg']){const v=glbVM[k];
+ if(v&&v.ready&&v.wrap.visible)v.mixer.update(dt)}}
+window.__cthGLB={glbVM,syncGlbVM,playGlb,get active(){return glbVM.active}};
+
 function buildWeaponBar(){const bar=$('weapons');bar.innerHTML='';
  save.owned.slice().sort((a,b)=>a-b).forEach(i=>{const b=document.createElement('button');
   b.innerHTML=gunSVG(weapons[i].color,weapons[i].type)+' '+weapons[i].name;b.className=i===wi?'on':'';
@@ -1172,39 +1242,68 @@ function buildWeaponBar(){const bar=$('weapons');bar.innerHTML='';
 function syncLoadout(){const w=weapons[wi];const im=$('loImg');if(im)im.src=weaponIcon(w);const n=$('loName');if(n)n.textContent=w.name;const d=$('loDs');if(d)d.textContent='ড্যামেজ '+w.damage+' · হেডশট '+(w.damage*2)+' · '+w.mag+' গুলি'+(w.auto?' · অটো ফায়ার':'')}
 function switchW(i){if(!save.owned.includes(i)){toast('আগে মার্কেট থেকে আনলক করো');return}
  wi=i;save.weapon=i;persist();ammo=weapons[i].mag;reloading=false;applySkin();syncRealGun();buildWeaponBar();syncLoadout();
- vm.switchStart=performance.now();hud();beep(520,.06)}
-function reload(){if(reloading||ammo===weapons[wi].mag)return;reloading=true;vm.reloadStart=performance.now();vm.reloadDur=weapons[wi].reload;hud();sfxReload(weapons[wi]);
+ vm.switchStart=performance.now();{const k=glbKind();if(k&&glbVM[k]&&glbVM[k].ready)playGlb(k,glbVM[k].actions.take?'take':'idle',1,!glbVM[k].actions.take)}hud();beep(520,.06)}
+function reload(){if(reloading||ammo===weapons[wi].mag)return;reloading=true;{const k=glbKind();if(k&&glbVM[k]&&glbVM[k].ready){const clip=glbVM[k].actions.reload;playGlb(k,'reload',clip?clip.getClip().duration/(weapons[wi].reload/1000):1)}}vm.reloadStart=performance.now();vm.reloadDur=weapons[wi].reload;hud();sfxReload(weapons[wi]);
  setTimeout(()=>{ammo=weapons[wi].mag;reloading=false;hud()},weapons[wi].reload)}
 $('reload').onclick=reload;
 const ray=new THREE.Raycaster();
+// v3.3.0 glowing tracer bullets (pooled cylinders, phone-light)
+const tracerPool=[];
+function spawnTracer(from,to,w){
+ let tr=tracerPool.find(x=>!x.visible);
+ if(!tr){if(tracerPool.length>=28)return;
+  tr=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,1,6,1,true),
+   new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));
+  scene.add(tr);tracerPool.push(tr)}
+ const dir=to.clone().sub(from),len=dir.length();
+ tr.visible=true;tr.material.color.setHex(w.type==='shotgun'?0xffb020:w.color);
+ tr.material.opacity=.95;
+ tr.scale.set(w.type==='sniper'?2.2:1,len,1);
+ tr.position.copy(from).addScaledVector(dir,.5);
+ tr.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
+ clearTimeout(tr._t);tr._t=setTimeout(()=>{tr.visible=false},w.type==='sniper'?160:95)}
+
 function shoot(){
  if(!playing||reloading)return;const now=performance.now(),w=weapons[wi];
  if(now-lastShot<w.rate)return;lastShot=now;
  if(ammo<=0){sfxEmpty();reload();return}ammo--;
  sfxShot(w);save.settings.vib&&navigator.vibrate&&navigator.vibrate(18);
- vm.shotStart=now;vm.shotType=w.type;flash.intensity=30;flashMesh.material.opacity=.95;flashCore.material.opacity=.95;flashMesh.scale.setScalar(.9+Math.random()*.35);vm.recoil=Math.min(1.4,vm.recoil+(w.type==='sniper'||w.type==='shotgun'?1.25:.75));
+ vm.shotStart=now;vm.shotType=w.type;{const k=glbKind();if(k&&glbVM[k]&&glbVM[k].ready&&glbVM[k].actions.fire)playGlb(k,'fire',Math.max(1,glbVM[k].actions.fire.getClip().duration/(w.rate/1000)*.9))}flash.intensity=30;flashMesh.material.opacity=.95;flashCore.material.opacity=.95;flashMesh.scale.setScalar(.9+Math.random()*.35);vm.recoil=Math.min(1.4,vm.recoil+(w.type==='sniper'||w.type==='shotgun'?1.25:.75));
  if(mode==='camera'){camShoot(w);if(ammo===0)setTimeout(reload,250);hud();return}
- ray.setFromCamera({x:0,y:0},camera);
+ // v3.3.0 bullets: short-range shotgun/pistol spread + falloff, long-range tracer
+ const pellets=w.type==='shotgun'?8:1;
+ const spread=w.type==='shotgun'?.055:w.type==='pistol'?.012:w.type==='smg'?.02:w.type==='sniper'?.001:.008;
+ const maxRange=(w.type==='shotgun'||w.type==='pistol')?26:90;
  const meshes=[];enemies.forEach(e=>{if(!e.dead)e.g.traverse(o=>{if(o.isMesh)meshes.push(o)})});
- const hit=ray.intersectObjects(meshes,false)[0];
  const from=new THREE.Vector3();flashMesh.getWorldPosition(from);
- const to=hit?hit.point:ray.ray.at(60,new THREE.Vector3());
- const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([from,to]),new THREE.LineBasicMaterial({color:w.color,transparent:true,opacity:.9}));
- scene.add(line);setTimeout(()=>{scene.remove(line);line.geometry.dispose()},70);
- if(hit){const e=hit.object.userData.enemy,isHead=!!hit.object.userData.head,dmg=w.dmg*(isHead?2:1);e.hp-=dmg;
-  e.hitT=1;burst(hit.point,e.zombie?0xa3e635:(isHead?0xff2222:0xfbbf24),isHead?30:18);
-  showMsg(isHead?'HEADSHOT -'+dmg:'-'+dmg);sfxHit(isHead);
-  if(save.settings.hitFx!==false){const v=hit.point.clone().project(camera);
-   dmgPop((v.x*.5+.5)*innerWidth,(-v.y*.5+.5)*innerHeight-30,(isHead?'HEADSHOT -':'-')+dmg,
-    isHead?'#f87171':['#facc15','#22d3ee','#a3e635','#f472b6'][Math.floor(Math.random()*4)],isHead?32:25);
-   const hm=$('hitmark');hm.style.color=isHead?'#f87171':'#facc15';
+ let totalDmg=0,anyHead=false,lastHit=null;
+ for(let pi=0;pi<pellets;pi++){
+  ray.setFromCamera({x:(Math.random()-.5)*2*spread,y:(Math.random()-.5)*2*spread},camera);
+  ray.far=maxRange;
+  const hit=ray.intersectObjects(meshes,false)[0];
+  const to=hit?hit.point:ray.ray.at(maxRange,new THREE.Vector3());
+  spawnTracer(from,to,w);
+  if(hit){const e=hit.object.userData.enemy,isHead=!!hit.object.userData.head;
+   const dist=hit.distance;
+   let fall=1;
+   if(w.type==='shotgun')fall=dist<8?1:Math.max(.18,1-(dist-8)/16);
+   else if(w.type==='pistol')fall=dist<14?1:Math.max(.35,1-(dist-14)/22);
+   const dmg=Math.max(1,Math.round((w.dmg/pellets)*(isHead?2:1)*fall*(w.type==='shotgun'?2.2:1)));
+   e.hp-=dmg;totalDmg+=dmg;anyHead=anyHead||isHead;lastHit={e,point:hit.point,isHead};
+   e.hitT=1;burst(hit.point,e.zombie?0xa3e635:(isHead?0xff2222:0xfbbf24),isHead?22:10)}}
+ if(lastHit){const e=lastHit.e;
+  showMsg(anyHead?'HEADSHOT -'+totalDmg:'-'+totalDmg);sfxHit(anyHead);
+  if(save.settings.hitFx!==false){const v=lastHit.point.clone().project(camera);
+   dmgPop((v.x*.5+.5)*innerWidth,(-v.y*.5+.5)*innerHeight-30,(anyHead?'HEADSHOT -':'-')+totalDmg,
+    anyHead?'#f87171':['#facc15','#22d3ee','#a3e635','#f472b6'][Math.floor(Math.random()*4)],anyHead?32:25);
+   const hm=$('hitmark');hm.style.color=anyHead?'#f87171':'#facc15';
    hm.classList.remove('show');void hm.offsetWidth;hm.classList.add('show')}
-  if(e.hp<=0&&!e.dead){e.dead=true;e.deathT=0;player.score+=e.boss?500:100;
-   burst(e.g.position.clone().setY(1.4),e.zombie?0xa3e635:0xf472b6,42);
-   showMsg(e.zombie?(e.boss?'ZOMBIE BOSS DOWN +500':'ZOMBIE DOWN +100'):(e.boss?'BOSS DOWN +500':'+100'));
-   sfxKill();addCoins(e.boss?100:20,e.boss?'Boss kill':'Kill');
-   if(enemies.every(x=>x.dead)){addCoins(50,'Wave clear');player.wave++;player.hp=Math.min(200,player.hp+50);
-    setTimeout(()=>{enemies.forEach(x=>scene.remove(x.g));enemies.length=0;spawnWave()},1400)}}}
+  for(const en of enemies)if(en.hp<=0&&!en.dead){en.dead=true;en.deathT=0;player.score+=en.boss?500:100;
+   burst(en.g.position.clone().setY(1.4),en.zombie?0xa3e635:0xf472b6,42);
+   showMsg(en.zombie?(en.boss?'ZOMBIE BOSS DOWN +500':'ZOMBIE DOWN +100'):(en.boss?'BOSS DOWN +500':'+100'));
+   sfxKill();addCoins(en.boss?100:20,en.boss?'Boss kill':'Kill')}
+  if(enemies.length&&enemies.every(x=>x.dead)){addCoins(50,'Wave clear');player.wave++;player.hp=Math.min(200,player.hp+50);
+   setTimeout(()=>{enemies.forEach(x=>scene.remove(x.g));enemies.length=0;spawnWave()},1400)}}
  if(ammo===0)setTimeout(reload,250);hud()}
 $('fire').addEventListener('pointerdown',e=>{e.preventDefault();firing=true;shoot()});
 addEventListener('pointerup',()=>firing=false);
@@ -1243,7 +1342,7 @@ async function loadDetector(){
  if(detModel)return detModel;
  try{return await loadDetectorOnce()}catch(e){await new Promise(r=>setTimeout(r,700));return loadDetectorOnce()}}
 async function loadDetectorOnce(){
- // v3.2.0: libs bundled locally (offline), model bundled in APK / cached on web
+ // v3.3.0: libs bundled locally (offline), model bundled in APK / cached on web
  if(!window.tf)await loadScript('tf.min.js');
  if(!window.cocoSsd)await loadScript('coco-ssd.min.js');
  try{await tf.setBackend('webgl');await tf.ready();
@@ -1585,11 +1684,11 @@ function animate(){requestAnimationFrame(animate);
   if(p.life<=0){scene.remove(p.m);parts.splice(i,1)}}
  renderer.render(scene,camera)}
 
-// ===== v3.2.0 Sidebar navigation + profile + game rail =====
+// ===== v3.3.0 Sidebar navigation + profile + game rail =====
 function setNav(name){document.querySelectorAll('#sideBar button').forEach(b=>b.classList.toggle('on',b.dataset.nav===name))}
 function closePanels(){document.querySelectorAll('.panel.open').forEach(p=>p.classList.remove('open'))}
 function syncProfile(){$('profName').textContent=save.name||'SHADOW';
- $('profSub').textContent='Level '+(1+Math.floor(save.best/1000))+' · CYBER TEAM HELP · v3.2.0';
+ $('profSub').textContent='Level '+(1+Math.floor(save.best/1000))+' · CYBER TEAM HELP · v3.3.0';
  $('profCoins').textContent=save.coins;$('profBest').textContent=save.best;
  $('profGuns').textContent=save.owned.length+' / '+weapons.length;
  $('profWeapon').textContent=weapons[wi].name}
@@ -1615,7 +1714,7 @@ $('railAim').onclick=()=>{vm.aimTarget=vm.aimTarget?0:1;$('railAim').classList.t
 $('railWeapon').onclick=()=>{const o=save.owned.slice().sort((a,b)=>a-b);
  const next=o[(o.indexOf(wi)+1)%o.length];if(next!==undefined)switchW(next)};
 
-// ===== v3.2.0 Enemy markers/distance + minimap =====
+// ===== v3.3.0 Enemy markers/distance + minimap =====
 const markerPool=[];
 function updateMarkers(){
  const wrap=$('markers');
@@ -1672,8 +1771,8 @@ bindToggle('setMarkers','markers');bindToggle('setMinimap','minimap');bindToggle
 syncProfile();
 animate();hud();
 
-// ===== v3.2.0 Online room (PeerJS WebRTC host-relay + MQTT fallback), invite, update popup =====
-const APP_VERSION='3.2.0';
+// ===== v3.3.0 Online room (PeerJS WebRTC host-relay + MQTT fallback), invite, update popup =====
+const APP_VERSION='3.3.0';
 function dmgFlash(){const e=$('dmgFlash');if(!e)return;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,180)}
 function openExternal(url){try{if(window.AndroidBridge&&AndroidBridge.openUrl){AndroidBridge.openUrl(url);return}}catch(e){}
  try{window.open(url,'_blank')}catch(e){location.href=url}}

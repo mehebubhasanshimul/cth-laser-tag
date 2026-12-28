@@ -1,5 +1,5 @@
-// CTH Laser Tag offline cache v3.2.0
-const CACHE='cth-laser-v311';
+// CTH Laser Tag offline cache v3.3.0
+const CACHE='cth-laser-v330';
 const SHELL=['./','index.html','assets.js','pistol-model.js','three.module.min.js','tf.min.js','coco-ssd.min.js','peerjs.min.js','gltf-loader.js','buffer-geometry-utils.js','manifest.json','icon.svg','weapons.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
